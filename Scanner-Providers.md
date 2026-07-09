@@ -1,0 +1,103 @@
+# Scanner Providers
+
+As of **v1.118.0** the scanner ships **59 adapters — 54 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+
+## The two registries (read this first)
+
+Adding an EN board touches **two** registries:
+
+1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 54` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+
+RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
+
+## EN adapters (54)
+
+Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
+
+| id (`value`) | Label | Kind | Notes |
+|---|---|---|---|
+| `greenhouse` | Greenhouse | per-tenant | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` |
+| `ashby` | Ashby | per-tenant | `api.ashbyhq.com/posting-api/job-board/<slug>` |
+| `lever` | Lever | per-tenant | `api.lever.co/v0/postings/<slug>`; **v1.118.0:** detects EU boards `jobs.eu.lever.co` → `api.eu.lever.co` |
+| `workable` | Workable | per-tenant | |
+| `smartrecruiters` | SmartRecruiters | per-tenant | |
+| `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results |
+| `recruitee` | Recruitee | per-tenant | |
+| `teamtailor` | Teamtailor | per-tenant | Feed-based |
+| `personio` | Personio | per-tenant | |
+| `breezy` | Breezy HR | per-tenant | |
+| `bamboohr` | BambooHR | per-tenant | |
+| `rippling` | Rippling | per-tenant | `ats.rippling.com/<slug>` |
+| `pinpoint` | Pinpoint | per-tenant | |
+| `comeet` | Comeet | per-tenant | careers-api URL |
+| `avature` | Avature | per-tenant | |
+| `successfactors` | SAP SuccessFactors | per-tenant | |
+| `jibeapply` | JibeApply (iCIMS) | per-tenant | Paginated (max 50 pages) — v1.117.0 |
+| `softgarden` | softgarden | per-tenant | Cap 1000 jobs — v1.117.0 |
+| `csod` | Cornerstone | per-tenant | 25/page pagination — v1.118.0 |
+| `phenom` | Phenom | per-tenant | 100/page widget API — v1.118.0 |
+| `radancy` | Radancy | per-tenant | Branded hosts carry no vendor token → `provider:`-selected only, endpoint-shape checked — v1.118.0 |
+| `beesite` | beesite (GJB) | single-company | jobs.mercedes-benz.com backend, 100/page — v1.117.0 |
+| `deutschebahn` | Deutsche Bahn | single-company | `db.jobs` (anchored host regex) — v1.118.0 |
+| `tkms` | TKMS | single-company | `jobs.tkmsgroup.com` — v1.118.0 |
+| `hecklerkoch` | Heckler & Koch | single-company | v1.118.0 |
+| `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
+| `dassault` | Dassault Systèmes | single-company | Exalead feed |
+| `amazon` | Amazon | single-company | |
+| `ibm` | IBM | single-company | |
+| `arbeitsagentur` | Arbeitsagentur | board-wide | German federal job board |
+| `arbeitnow` | Arbeitnow | board-wide | |
+| `remoteok` | RemoteOK | board-wide | |
+| `remotive` | Remotive | board-wide | |
+| `weworkremotely` | We Work Remotely | board-wide | |
+| `workingnomads` | Working Nomads | board-wide | |
+| `nodesk` | NoDesk | board-wide | |
+| `himalayas` | Himalayas | board-wide | |
+| `jobicy` | Jobicy | board-wide | |
+| `jobspresso` | Jobspresso | board-wide | |
+| `4dayweek` | 4 Day Week | board-wide | |
+| `justjoin` | JustJoin.it | board-wide | Polish IT board |
+| `nofluffjobs` | NoFluffJobs | board-wide | Polish IT board |
+| `solidjobs` | SolidJobs | board-wide | Polish IT board |
+| `thehub` | The Hub | board-wide | Nordic startups |
+| `landingjobs` | Landing.jobs | board-wide | |
+| `getonbrd` | Get on Board | board-wide | LatAm |
+| `glints` | Glints | board-wide | SE Asia |
+| `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ |
+| `themuse` | The Muse | board-wide | |
+| `echojobs` | EchoJobs | board-wide | v1.118.0 |
+| `larajobs` | LaraJobs | board-wide | RSS — v1.118.0 |
+| `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
+| `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
+| `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |
+
+## RU sources (5)
+
+Dispatched by `ru-scanner.mjs::RU_DISPATCH` and configured under `russian_portals:` in `portals.yml` (`sources: ["hh", "habr", "trudvsem", "getmatch", "geekjob"]` is the default).
+
+| id | Label | configKey | Notes |
+|---|---|---|---|
+| `hh.ru` | hh.ru | `hh` | HTML scrape of `hh.ru/search/vacancy` (the JSON API 403s programmatic clients) |
+| `habr-career` | Habr Career | `habr` | `career.habr.com/api/...` |
+| `trudvsem` | Trudvsem | `trudvsem` | Russian federal job board |
+| `getmatch` | GetMatch | `getmatch` | |
+| `geekjob` | GeekJob | `geekjob` | |
+
+## How to add a new provider
+
+The full walkthrough lives in the in-app help guide §17 ("How to add a new job-portal source"). Summary:
+
+1. **Create `server/lib/sources/<slug>.mjs`** exporting `meta = { value, label, region: 'en'|'ru', configKey? }` and a `search<Name>(query, opts)` returning normalized job objects: `{ id, title, company, url, salary, location, isRemote, workplaceType, relocates, date, snippet, source }`. It auto-registers at boot — no registry edit.
+2. **EN boards:** add `server/lib/portals/adapters/<slug>.mjs` implementing the adapter contract — `matches(url)` and `buildEndpoint(...)` (**must return a string or null**, never an object) — and register it in `server/lib/portals/registry.mjs::ALL_ADAPTERS`. Update the count assertions in `tests/adapter-registry.test.mjs` and `tests/scan-sources-endpoint.test.mjs`.
+3. **RU sources:** add a `RU_DISPATCH` row in `ru-scanner.mjs`.
+4. **SSRF host-pinning (mandatory):** every adapter pins its hostname with an **anchored** regex (e.g. `/(^|\.)justjoin\.it$/i` — so `justjoin.it.evil.com` can't spoof) and rejects `http:`. Adapters with no stable vendor host (e.g. Radancy) validate the endpoint path shape and are selected only via an explicit `provider:` key in `portals.yml`. Parity tests must cover: evil host rejected, `http:` rejected, suffix-spoof rejected, parse happy path, pagination stop condition.
+5. **Config-driven providers:** POST/GraphQL/paginated boards thread `opts.company` through `buildEndpoint`; keep `buildEndpoint` returning a string.
+6. Add a parity test suite (`tests/sources-parity-*.test.mjs`, stubbed transport — no network), bump the registry counts, and fan out docs ×16 per the [[Release Process|Release-Process]].
+
+## Scan behavior
+
+- Entry point: `GET /api/stream/scan?source=ats|regional|both` (SSE, one `done` per phase, `final:true` on the last).
+- `dryRun=1` skips writes to `data/scan-history.tsv` / `data/last-scan.json`; `company=<slug>` narrows the ATS walk.
+- Results are deduped against `data/scan-history.tsv`, sanitized (`scan-sanitize.mjs`), quarantine-filtered (`scan-quarantine.mjs`), location-filtered, and matched against your target roles / two-pager (`◎` badge).
+- Client disconnect aborts in-flight upstream fetches (`AbortSignal`).

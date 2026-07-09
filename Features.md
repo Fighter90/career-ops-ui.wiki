@@ -1,0 +1,105 @@
+# Features
+
+Every view in the SPA (`public/js/views/*.js`), what it does, and the API routes backing it. Routes live in `server/lib/routes/<module>.mjs` — see [[API Reference|API-Reference]] for the full contracts.
+
+## Core pipeline
+
+### `#/` — Dashboard
+Command center: application counts, status histogram, average score, recent applications/pipeline URLs, last report, quick-action tiles. Backed by `GET /api/dashboard` and `GET /api/health`.
+
+### `#/scan` — Portal scanner
+Zero-token, in-process scanning of 59 sources (54 EN + 5 RU). Source dropdown built dynamically from `GET /api/scan/sources`; results stream over `GET /api/stream/scan?source=ats|regional|both` (SSE, multi-phase `done` events); results table from `GET /api/scan-results`; RU config via `GET /api/scan/regional/config`. Supports `dryRun=1` and per-company narrowing. A `◎` fit badge marks postings matching your two-pager.
+
+### `#/pipeline` — URL inbox
+Pending JD URLs from `data/pipeline.md` with a split-pane preview. `GET/POST/DELETE /api/pipeline` (URL gated by `isValidJobUrl`, file-locked) + the SSRF-safe `GET /api/pipeline/preview?url=`. The server-side auto-pipeline (evaluate → report → tracker) streams via the `auto-pipeline` module's SSE endpoint.
+
+### `#/evaluate` — Offer evaluation
+Paste a JD → six-dimension 0.0–5.0 evaluation. `POST /api/evaluate` (live with a key, manual prompt otherwise; `save:true` persists the JD under `jds/`). Smoke tests: `POST /api/evaluate/test-gemini` / `test-anthropic`.
+
+### `#/tracker` — Application tracker
+Parses `data/applications.md`. `GET /api/tracker` (optional `?page=&pageSize=&status=` pagination + whole-history `funnel`), `POST /api/tracker` (dedup by company+role, status whitelist). **v1.118.0:** canonical **`Hired`** status with a celebratory badge and a 🎉 job-landed banner; funnel and conversion charts count Hired as advanced through every stage.
+
+### `#/reports` — Evaluation reports
+Lists and renders `reports/*.md`. `GET /api/reports`, `GET /api/reports/:slug`.
+
+### `#/batch` — Batch evaluate
+Parallel batch evaluations via the `batch` route module.
+
+### `#/deep` — Deep company research
+`POST /api/deep { company, role?, run? }` — live via the provider cascade (persists to `interview-prep/`), or a manual prompt.
+
+### `#/apply`, `#/cover`, `#/contacto`, `#/training`, `#/project`, `#/patterns`, `#/followup` — Mode pages
+Generic surfaces over the parent's slash-command modes via `POST /api/mode/:slug` (allowlist: `batch, contacto, followup, interview-prep, patterns, project, training`). The apply checklist includes a knock-out pre-scan (visa/degree/salary disqualifiers). **`#/followup`** additionally opens with a cadence board — per-application urgency (🔴/🟠/🟡/🔵) from `GET /api/followup` (relays the parent's `followup-cadence.mjs`) and a Seed button (`POST /api/followup/seed`).
+
+## CV & documents
+
+### `#/cv` — CV editor
+`GET /api/cv`, `PUT /api/cv` (sanitized via `stripDangerousMarkdown`, 1 MB cap).
+
+### `#/cv-studio` — CV Studio
+Four AI/deterministic tools: **Humanize** (`POST /api/cv-studio/humanize` — voice-match rewrite), **Tailor** (`POST /api/cv-studio/tailor` — JD-tailored CV + cover letter behind a recruiter-checklist gate), **Add to CV** (`POST /api/cv-studio/add-entry` — URL or pasted text → ATS bullets, suggestions only, SSRF-guarded), plus two pure client libs: `cv-diagnostics.js` (deterministic résumé score) and `cv-privacy.js` (in-browser PII masking). No server writes.
+
+### PDF / DOCX export
+`GET /api/stream/pdf` (spawns the parent's `generate-pdf.mjs`, requires Playwright), `GET /api/output/pdfs` + download, and `POST /api/export/docx` (dependency-free `server/lib/docx.mjs`, stateless).
+
+## Interview & career toolkit
+
+### `#/interview-prep`
+Company briefs in `interview-prep/*.md`: `GET/DELETE /api/interview-prep*` + generation via `POST /api/mode/interview-prep`.
+
+### `#/mock-interview`
+Live mock interview (v1.90.0): turn/save/sessions endpoints in the `interview` route module.
+
+### `#/networking`
+Networking planner (v1.91.0) — writes user-layer `networking/net-*.md`.
+
+### `#/career-plan`
+`GET/PUT /api/career-plan` (user-layer `config/career-plan.md`) + `POST /api/career-plan/generate` (AI plan from CV+profile+two-pager+memory, horizon + focus).
+
+### `#/orientation`
+`POST /api/orientation/generate` — career-orientation profile (archetype vectors, roles, strengths, working style); reflection-not-test framing, no writes.
+
+### `#/two-pager`
+Candidate two-pager: `GET/PUT /api/two-pager` (`config/two-pager.yml`) + `POST /api/two-pager/draft` (`{run:true}` auto-fills the form via the live cascade). Inlined into eval prompts; powers the scan `◎` badge.
+
+### `#/memory`
+About-me note: `GET/PUT /api/memory` + suggest — writes `config/memory.md`, inlined into `bundleProjectContext` so it reaches every AI request.
+
+## Statistics & observability
+
+### `#/stats` — Statistics (five tabs)
+1. **AI market report** — `POST /api/stats/market` (salary/market report by target roles + region + currency).
+2. **My pipeline** — own-pipeline analytics from the tracker.
+3. **Target-role trend** — `POST /api/stats/snapshot` (append `data/role-stats.jsonl`) + `GET /api/stats/trend`.
+4. **Rejection patterns** — `GET /api/stats/patterns` (read-only relay of the parent's `analyze-patterns.mjs`, incl. per-ATS-vendor advance rate).
+5. **Lifetime** (v1.118.0) — `GET /api/stats/lifetime` (parent `stats.mjs`: lifetime funnel, scanner totals, portal coverage) + `GET /api/stats/salary-gap` (`salary-gap.mjs`: desired vs advertised vs actual compensation). Zero-token shell-outs, fail-soft `{available:false}` without the parent.
+
+Markdown/PDF/DOCX export via the shared `report-export.js` (also used by career-plan, orientation, two-pager).
+
+### `#/usage` + sidebar usage HUD
+`GET /api/usage` rolls up `data/llm-usage.jsonl` into per-provider token totals + estimated USD over 24h/7d/30d/all. The `usage-hud.js` widget pins a live-refreshing `<tokens> · <cost>` meter to the sidebar bottom.
+
+### `#/activity`
+`GET /api/activity?limit=&type=` — the append-only journal of every state-changing request (secrets redacted).
+
+### `#/health`
+`GET /api/health` — liveness + setup readiness (Node version, parent resolution, keys, Playwright) + `GET /api/status/providers` (LLM readiness, no secrets).
+
+## Configuration & help
+
+### `#/config` — App Settings
+Parent `.env` round-trip: `GET/POST /api/config` (only `KNOWN_KEYS`, secrets masked). Includes the **AI CLI tools** tab (`GET /api/cli-detect` — read-only PATH scan for Claude Code/Codex/Gemini/OpenCode/Copilot/Qwen/Antigravity; never executes a found binary) and the OpenRouter model dropdown (`GET /api/openrouter/models`).
+
+### `#/portals`
+Portal config viewer (`GET /api/portals`) + `POST /api/portals/health` — probes each tracked company's `careers_url` via SSRF-safe `safeGet` to flag dead ATS slugs (read-only).
+
+### `#/docs-assistant` + floating Ask-the-docs button
+`POST /api/docs-assistant/ask` — answers how-to questions grounded ONLY in the in-app help guide (`docs/help/<lang>.md`); keyword retrieval picks top sections; the model answers from them or says the guide doesn't cover it. Never reads CV/profile/tracker. The `docs-fab.js` launcher floats on every page.
+
+### Help (`#/help`)
+`GET /api/help/:lang` — the full in-app guide, 28 H2 / 103 H3 sections, translated into all 16 locales.
+
+### Extras
+- **In-app bug reporter** (`bug-report.js`) — privacy-floored diagnostic snapshot → preview → pre-filled GitHub issue. No server route.
+- **Company logos** — `GET /api/logo?domain=` proxies a company's favicon from its own domain (SSRF-safe, size-capped, LRU-cached, opt-in).
+- **Runners** — `POST /api/run/{doctor,verify,normalize,dedup,merge,sync-check,reconcile}` buffered shell-outs to parent maintenance scripts; `GET /api/stream/{scan,liveness,pdf}` streaming ones.
