@@ -56,7 +56,7 @@ The REST + SSE surface, grouped by route module (`server/lib/routes/<module>.mjs
 
 ### scan (in-process — no shell-out)
 | `GET /api/stream/scan?source=ats\|regional\|both` | SSE scan; multi-phase `done` (`final:false` then `final:true`); `dryRun=1`, `company=` | W (history) |
-| `GET /api/scan/sources` | The 59-entry source registry `{value,label,region,configKey?}` | R |
+| `GET /api/scan/sources` | The 61-entry source registry `{value,label,region,configKey?}` | R |
 | `GET /api/scan/regional/config` | Effective `russian_portals:` config | R |
 | `GET /api/scan-results` | `data/last-scan.json` + `workdayFallback` | R |
 

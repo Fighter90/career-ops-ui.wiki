@@ -1,17 +1,17 @@
 # Scanner Providers
 
-As of **v1.118.0** the scanner ships **59 adapters — 54 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.119.1** the scanner ships **61 adapters — 56 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 54` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 56` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (54)
+## EN adapters (56)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
@@ -22,7 +22,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `lever` | Lever | per-tenant | `api.lever.co/v0/postings/<slug>`; **v1.118.0:** detects EU boards `jobs.eu.lever.co` → `api.eu.lever.co` |
 | `workable` | Workable | per-tenant | |
 | `smartrecruiters` | SmartRecruiters | per-tenant | |
-| `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results |
+| `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results; **v1.119.0:** browser-like headers (UA/accept-language/origin/referer derived from the CXS URL) clear Cloudflare-gated tenants |
 | `recruitee` | Recruitee | per-tenant | |
 | `teamtailor` | Teamtailor | per-tenant | Feed-based |
 | `personio` | Personio | per-tenant | |
@@ -42,6 +42,8 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `deutschebahn` | Deutsche Bahn | single-company | `db.jobs` (anchored host regex) — v1.118.0 |
 | `tkms` | TKMS | single-company | `jobs.tkmsgroup.com` — v1.118.0 |
 | `hecklerkoch` | Heckler & Koch | single-company | v1.118.0 |
+| `meituan` | Meituan | single-company | zhaopin.meituan.com JSON API; per-entry `keywords`/`max_pages`, empty-page retry — v1.119.0 |
+| `tencent` | Tencent | single-company | careers.tencent.com Query API; per-entry `keywords`/`max_pages` — v1.119.0 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |
@@ -101,3 +103,5 @@ The full walkthrough lives in the in-app help guide §17 ("How to add a new job-
 - `dryRun=1` skips writes to `data/scan-history.tsv` / `data/last-scan.json`; `company=<slug>` narrows the ATS walk.
 - Results are deduped against `data/scan-history.tsv`, sanitized (`scan-sanitize.mjs`), quarantine-filtered (`scan-quarantine.mjs`), location-filtered, and matched against your target roles / two-pager (`◎` badge).
 - Client disconnect aborts in-flight upstream fetches (`AbortSignal`).
+
+Since **v1.119.1** the `#/scan` Source dropdown's offline fallback (`FALLBACK_SOURCES` in `public/js/views/scan.js`) is gated by `tests/scan-fallback-sources.test.mjs` — exact value+label parity with the source registry, so a new adapter can't ship without the client list.

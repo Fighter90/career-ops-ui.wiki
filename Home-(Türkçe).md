@@ -2,7 +2,7 @@
 
 **Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
-> Güncel sürüm: **v1.118.0** · Node ≥ 18 · Express 4 + saf JS SPA · 59 tarayıcı adaptörü · 31 rota modülü · 16 arayüz dili · 1817 birim testi.
+> Güncel sürüm: **v1.119.1** · Node ≥ 18 · Express 4 + saf JS SPA · 61 tarayıcı adaptörü · 31 rota modülü · 16 arayüz dili · 1845 birim testi.
 >
 > _Resmî olmayan arayüz — career-ops / santifer ile bağlantılı değildir ve onlar tarafından onaylanmamıştır._
 
@@ -14,7 +14,7 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 
 ## Temel yetenekler
 
-- **Sıfır token ile portal taraması** — kendi kendine kaydolan 59 adaptör (54 EN + 5 RU) herkese açık iş ilanı API'lerini doğrudan çağırır; LLM maliyeti yoktur.
+- **Sıfır token ile portal taraması** — kendi kendine kaydolan 61 adaptör (56 EN + 5 RU) herkese açık iş ilanı API'lerini doğrudan çağırır; LLM maliyeti yoktur.
 - **İlan değerlendirme ve raporlar** — altı boyutlu 0.0–5.0 değerlendirme ölçütü, derinlemesine şirket araştırması, PDF/DOCX özgeçmiş üretimi.
 - **Başvuru takipçisi** — kurallı `Hired` durumu ve «işi kaptın» afişiyle eksiksiz huni.
 - **CV Studio** — kendi sesinizle yeniden yazım, ilana özel CV + ön yazı, özgeçmiş tanılama, tarayıcı içinde kişisel veri maskeleme.
@@ -33,7 +33,7 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 | [Architecture](Architecture) | Express orkestratörü + 31 rota modülü, SPA, iki tarayıcı kayıt defteri, veri akışları. |
 | [Features](Features) | Her `#/` görünümü ve onu destekleyen API rotaları. |
 | [API-Reference](API-Reference) | Modüle göre gruplanmış REST + SSE yüzeyi. |
-| [Scanner-Providers](Scanner-Providers) | 54 EN adaptörü + 5 RU kaynağı, yeni adaptör ekleme. |
+| [Scanner-Providers](Scanner-Providers) | 56 EN adaptörü + 5 RU kaynağı, yeni adaptör ekleme. |
 | [Security](Security) | CSP, SSRF koruması, XSS sınırları, hız sınırlama. |
 | [Testing-and-QA](Testing-and-QA) | Test piramidi, CI kapıları, QA metodolojisi. |
 | [Localization](Localization) | 16 dil, sözlük dosyaları, RTL, yardım eşitliği. |
