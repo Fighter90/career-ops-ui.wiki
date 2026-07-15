@@ -1,10 +1,10 @@
 # Testing and QA
 
-## The test pyramid (v1.119.1 baseline)
+## The test pyramid (v1.120.0 baseline)
 
 | Layer | Count | Command | What it covers |
 |---|---|---|---|
-| Unit / integration | **1845** | `npm test` (`node --test tests/*.test.mjs tests/acceptance/*.test.mjs`) | In-process `createApp()` hit with `fetch` on an ephemeral port; registry invariants; sanitizers; provider parity suites (stubbed transport, no network) |
+| Unit / integration | **1850** | `npm test` (`node --test tests/*.test.mjs tests/acceptance/*.test.mjs`) | In-process `createApp()` hit with `fetch` on an ephemeral port; registry invariants; sanitizers; provider parity suites (stubbed transport, no network) |
 | Playwright browser | 70+ | `npm run test:e2e:browser` | Smoke, full-cycle, forms, locale sweep, theme toggle, persistent widgets (docs FAB + usage HUD) |
 | Smoke E2E | 20 | `npm run test:e2e` (`tests/e2e.mjs`) | Real server in a child process, every route walked |
 | Comprehensive E2E | 23 | `npm run test:e2e:full` (`tests/e2e-comprehensive.mjs`) | Long full-surface pass — catches SPA regressions unit tests can't |
@@ -22,7 +22,7 @@
 2. `scripts/check-changelog-parity.mjs` — all 15 translated CHANGELOGs at the current version.
 3. `tools/i18n-audit.mjs` — locale dictionary integrity.
 
-Plus in the workflow matrix: Node 18/20/22 runs, CodeQL, and the Playwright suites. Key i18n/docs parity tests: `tests/i18n-locale-files.test.mjs`, `tests/i18n-coverage.test.mjs` (snapshot at `tests/fixtures/i18n-dict.snapshot.json`), `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs` (help bundle 28 H2 / 103 H3 structure gates).
+Plus in the workflow matrix: Node 18/20/22 runs, CodeQL, and the Playwright suites. Key i18n/docs parity tests: `tests/i18n-locale-files.test.mjs`, `tests/i18n-coverage.test.mjs` (snapshot at `tests/fixtures/i18n-dict.snapshot.json`), `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs`, `tests/manifesto-link.test.mjs` (help bundle 29 H2 / 105 H3 structure gates).
 
 **The hard gate is `ci.yml`, not the pre-commit hook.** The pre-commit AI review is advisory; a green pre-commit with a red CI is possible — watch the CI run.
 
