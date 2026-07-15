@@ -2,7 +2,7 @@
 
 **Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
-> Güncel sürüm: **v1.121.0** · Node ≥ 18 · Express 4 + saf JS SPA · 61 tarayıcı adaptörü · 31 rota modülü · 16 arayüz dili · 1856 birim testi.
+> Güncel sürüm: **v1.122.0** · Node ≥ 18 · Express 4 + saf JS SPA · 61 tarayıcı adaptörü · 31 rota modülü · 16 arayüz dili · 1856 birim testi.
 >
 > _Resmî olmayan arayüz — career-ops / santifer ile bağlantılı değildir ve onlar tarafından onaylanmamıştır._
 
@@ -36,7 +36,7 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 | [Scanner-Providers](Scanner-Providers) | 56 EN adaptörü + 5 RU kaynağı, yeni adaptör ekleme. |
 | [Security](Security) | CSP, SSRF koruması, XSS sınırları, hız sınırlama. |
 | [Testing-and-QA](Testing-and-QA) | Test piramidi, CI kapıları, QA metodolojisi. |
-| [Localization](Localization) | 16 dil, sözlük dosyaları, RTL, yardım eşitliği. |
+| [Localization](Localization) | 17 dil, sözlük dosyaları, RTL, yardım eşitliği. |
 | [Release-Process](Release-Process) | Sürüm yükseltme, ×16 eşitlik, etiket → sürüm → yayınlama. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Sık karşılaşılan sorunlar ve zor kazanılmış dersler. |
 

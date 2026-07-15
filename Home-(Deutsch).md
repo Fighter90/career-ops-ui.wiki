@@ -2,7 +2,7 @@
 
 **Eine klare Weboberfläche im Dokumentationsstil für die KI-Jobsuche-Pipeline [career-ops](https://github.com/Fighter90/career-ops).** Suchen, bewerten, tiefgehend recherchieren, bewerben und jede Stelle verfolgen — alles in einem einzigen Browser-Tab.
 
-> Aktuelles Release: **v1.121.0** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 61 Scanner-Adapter · 31 Routenmodule · 16 UI-Sprachen · 1856 Unit-Tests.
+> Aktuelles Release: **v1.122.0** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 61 Scanner-Adapter · 31 Routenmodule · 16 UI-Sprachen · 1856 Unit-Tests.
 >
 > _Inoffizielle Oberfläche — nicht mit career-ops / santifer verbunden und nicht von ihnen unterstützt._
 
@@ -36,7 +36,7 @@ Die CLI bleibt für Slash-Befehle und das Ausfüllen von Formularen zuständig; 
 | [Scanner-Providers](Scanner-Providers) | Die 56 EN-Adapter + 5 RU-Quellen und wie man einen neuen hinzufügt. |
 | [Security](Security) | CSP, SSRF-Schutz, XSS-Grenzen, Ratenbegrenzung. |
 | [Testing-and-QA](Testing-and-QA) | Testpyramide, CI-Gates, QA-Methodik. |
-| [Localization](Localization) | 16 Sprachen, Wörterbuchdateien, RTL, Hilfe-Parität. |
+| [Localization](Localization) | 17 Sprachen, Wörterbuchdateien, RTL, Hilfe-Parität. |
 | [Release-Process](Release-Process) | Versions-Bump, ×16-Parität, Tag → Release → Veröffentlichung. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Häufige Probleme und hart erarbeitete Lektionen. |
 

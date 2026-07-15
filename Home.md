@@ -2,7 +2,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.121.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 61 scanner adapters · 31 route modules · 16 UI locales · 1856 unit tests.
+> Current release: **v1.122.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 61 scanner adapters · 31 route modules · 17 UI locales · 1856 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 
@@ -38,7 +38,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 | **[[Scanner Providers\|Scanner-Providers]]** | All 56 EN adapters + 5 RU sources, how to add one, the two-registry rule, SSRF host-pinning. |
 | **[[Security]]** | CSP, SSRF guard, XSS boundaries, rate limiting, secrets hygiene, CodeQL posture. |
 | **[[Testing and QA\|Testing-and-QA]]** | The test pyramid, CI gates, CI-isolation rules, QA methodology. |
-| **[[Localization]]** | 16 locales, dict files + assembler, adding keys/locales, RTL, help-bundle parity. |
+| **[[Localization]]** | 17 locales, dict files + assembler, adding keys/locales, RTL, help-bundle parity. |
 | **[[Release Process\|Release-Process]]** | Version bump, ×16 CHANGELOG/help parity, tag → release → publish. |
 | **[[Troubleshooting & FAQ\|Troubleshooting-FAQ]]** | Common issues and hard-won lessons. |
 
@@ -54,6 +54,6 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 
 ## Languages
 
-This Home page is available in: [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+This Home page is available in: [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe)) · [हिन्दी](Home-(हिन्दी))
 
 > The detailed reference pages (Architecture, API, Security, …) are maintained in **English** only.

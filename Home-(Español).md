@@ -2,7 +2,7 @@
 
 **Una interfaz web limpia, al estilo de documentación, para el pipeline de búsqueda de empleo con IA [career-ops](https://github.com/Fighter90/career-ops).** Busca, evalúa, investiga a fondo, aplica y haz seguimiento de cada oferta desde una sola pestaña del navegador.
 
-> Versión actual: **v1.121.0** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 61 adaptadores de escaneo · 31 módulos de rutas · 16 idiomas de interfaz · 1856 tests unitarios.
+> Versión actual: **v1.122.0** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 61 adaptadores de escaneo · 31 módulos de rutas · 17 idiomas de interfaz · 1856 tests unitarios.
 >
 > _Interfaz no oficial — sin afiliación ni respaldo de career-ops / santifer._
 
@@ -36,7 +36,7 @@ La CLI sigue siendo dueña de los comandos slash y el rellenado de formularios; 
 | [Scanner-Providers](Scanner-Providers) | Los 56 adaptadores EN + 5 fuentes RU, cómo añadir uno. |
 | [Security](Security) | CSP, guardia SSRF, fronteras XSS, limitación de tasa. |
 | [Testing-and-QA](Testing-and-QA) | Pirámide de tests, puertas de CI, metodología QA. |
-| [Localization](Localization) | 16 idiomas, diccionarios, RTL, paridad de la ayuda. |
+| [Localization](Localization) | 17 idiomas, diccionarios, RTL, paridad de la ayuda. |
 | [Release-Process](Release-Process) | Bump de versión, paridad ×16, tag → release → publish. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Problemas comunes y lecciones aprendidas. |
 

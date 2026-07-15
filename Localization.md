@@ -1,6 +1,6 @@
 # Localization
 
-The UI ships in **16 locales**: `en, es, pt-BR, ko, ja, ru, zh-CN, zh-TW, fr, pl, uk, da, ar, de, it, tr`. No build step, no fetch — everything loads via `<script src>`.
+The UI ships in **17 locales**: `en, es, pt-BR, ko, ja, ru, zh-CN, zh-TW, fr, pl, uk, da, ar, de, it, tr`. No build step, no fetch — everything loads via `<script src>`.
 
 ## Architecture (per-locale split, I18N-SPLIT v1.60.0)
 
@@ -27,7 +27,7 @@ Touches, in one PR: the new locale file · the assembler's `LANGS`/`TABLES` · `
 
 ## Help bundles (29 H2 / 105 H3)
 
-The in-app help guide lives at `docs/help/<lang>.md`, fully translated in all 16 locales and served by `GET /api/help/:lang` (fallback to `en`). Structure parity is **test-gated**:
+The in-app help guide lives at `docs/help/<lang>.md`, fully translated in all 17 locales and served by `GET /api/help/:lang` (fallback to `en`). Structure parity is **test-gated**:
 
 - **28 `##` sections / 103 `###` subsections** as of v1.118.0 (§26 "Lifetime & compensation" added the 103rd H3).
 - Gates: `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs`. Adding an H2 means bumping the count in `canonical-docs-coverage` + `help-ui`; adding an H3 means bumping `help-ru-config-section`.
