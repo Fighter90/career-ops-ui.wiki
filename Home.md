@@ -2,7 +2,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.120.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 61 scanner adapters · 31 route modules · 16 UI locales · 1850 unit tests.
+> Current release: **v1.121.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 61 scanner adapters · 31 route modules · 16 UI locales · 1856 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 
@@ -49,6 +49,8 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 - **Releases:** https://github.com/Fighter90/career-ops-ui/releases
 - **Issues:** https://github.com/Fighter90/career-ops-ui/issues
 - **The CareerOps Manifesto:** https://career-ops.org/manifesto — the practice this toolchain implements (surfaced in-app since v1.120.0: sidebar-footer link + help §29)
+- **Methodology:** https://career-ops.org/methodology — how career-ops scores job listings (six dimensions, the 4.0 threshold); localized summary at https://cvstart.org/methodology/
+- **Docs:** https://career-ops.org/docs — quick start, FAQ, modes reference, glossary
 
 ## Languages
 
