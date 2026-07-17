@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.120.0** the scanner ships **61 adapters — 56 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.123.0** the scanner ships **62 adapters — 57 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
@@ -44,6 +44,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `hecklerkoch` | Heckler & Koch | single-company | v1.118.0 |
 | `meituan` | Meituan | single-company | zhaopin.meituan.com JSON API; per-entry `keywords`/`max_pages`, empty-page retry — v1.119.0 |
 | `tencent` | Tencent | single-company | careers.tencent.com Query API; per-entry `keywords`/`max_pages` — v1.119.0 |
+| `oraclecloud` | Oracle Cloud (ORC) | per-tenant | `recruitingCEJobRequisitions` REST API of `*.fa[.<region>][.ocs].oraclecloud.com` tenants (JPMC, Oracle, BNY Mellon, Amex, …); siteNumber from `careers_url`, WAF-aware UA — v1.123.0 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |
