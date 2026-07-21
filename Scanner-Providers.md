@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.123.0** the scanner ships **62 adapters — 57 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.124.0** the scanner ships **67 adapters — 62 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
@@ -45,6 +45,11 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `meituan` | Meituan | single-company | zhaopin.meituan.com JSON API; per-entry `keywords`/`max_pages`, empty-page retry — v1.119.0 |
 | `tencent` | Tencent | single-company | careers.tencent.com Query API; per-entry `keywords`/`max_pages` — v1.119.0 |
 | `oraclecloud` | Oracle Cloud (ORC) | per-tenant | `recruitingCEJobRequisitions` REST API of `*.fa[.<region>][.ocs].oraclecloud.com` tenants (JPMC, Oracle, BNY Mellon, Amex, …); siteNumber from `careers_url`, WAF-aware UA — v1.123.0 |
+| `wttj` | Welcome to the Jungle | board-wide | public Algolia index (`wttj_jobs_production_en`), rotating creds bootstrapped from `/api/env`; explicit `wttj: { queries: [...] }` config required — v1.124.0 |
+| `agenticjobs` | Agentic Jobs | board-wide | agentic-engineering-jobs.com server-rendered listing, parsed in-process — v1.124.0 |
+| `jobvite` | Jobvite | per-tenant | zero-auth `jobs.jobvite.com/api/company/<slug>/jobs`; slug from `careers_url` — v1.124.0 |
+| `gem` | Gem | per-tenant | public GraphQL batch endpoint `jobs.gem.com/api/public/graphql/batch`, `?board=` per company — v1.124.0 |
+| `alibaba` | Alibaba | single-company | `talent.alibaba.com/position/search` JSON API (double-submit CSRF, no login); per-entry `keywords`/`max_pages` — v1.124.0 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |

@@ -2,7 +2,7 @@
 
 **Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter90/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
 
-> Aktualne wydanie: **v1.123.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 62 adaptery skanera · 31 modułów tras · 17 języków interfejsu · 1874 testów jednostkowych.
+> Aktualne wydanie: **v1.124.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 67 adapterów skanera · 31 modułów tras · 17 języków interfejsu · 1945 testów jednostkowych.
 >
 > _Nieoficjalny interfejs — bez powiązań i bez rekomendacji career-ops / santifer._
 

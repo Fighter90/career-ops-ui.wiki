@@ -2,7 +2,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.123.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 62 scanner adapters · 31 route modules · 17 UI locales · 1874 unit tests.
+> Current release: **v1.124.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 67 scanner adapters · 31 route modules · 17 UI locales · 1945 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 
@@ -18,7 +18,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 
 ## Key capabilities
 
-- **Zero-token portal scanning** — 62 self-registering adapters (57 EN-region ATS/boards + 5 RU sources) hit public job-board APIs directly, in-process, at zero LLM cost.
+- **Zero-token portal scanning** — 67 self-registering adapters (62 EN-region ATS/boards + 5 RU sources) hit public job-board APIs directly, in-process, at zero LLM cost.
 - **Offer evaluation & reports** — six-dimension 0.0–5.0 rubric evaluations, deep company research, and generated PDF/DOCX résumés.
 - **Application tracker** — full pipeline funnel with the canonical `Hired` status and a job-landed banner.
 - **CV Studio** — voice-match humanize, JD-tailored CV + cover letter, résumé diagnostics, in-browser PII masking, add-to-CV from a URL.
@@ -35,7 +35,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 | **[[Architecture]]** | The Express orchestrator + `server/lib` + 31 route modules, the SPA, the two scanner registries, the parent read-only contract, data flows. |
 | **[[Features]]** | Every `#/` view and the API routes behind it. |
 | **[[API Reference\|API-Reference]]** | The REST + SSE surface grouped by route module, read vs write, fail-soft contracts. |
-| **[[Scanner Providers\|Scanner-Providers]]** | All 57 EN adapters + 5 RU sources, how to add one, the two-registry rule, SSRF host-pinning. |
+| **[[Scanner Providers\|Scanner-Providers]]** | All 62 EN adapters + 5 RU sources, how to add one, the two-registry rule, SSRF host-pinning. |
 | **[[Security]]** | CSP, SSRF guard, XSS boundaries, rate limiting, secrets hygiene, CodeQL posture. |
 | **[[Testing and QA\|Testing-and-QA]]** | The test pyramid, CI gates, CI-isolation rules, QA methodology. |
 | **[[Localization]]** | 17 locales, dict files + assembler, adding keys/locales, RTL, help-bundle parity. |
