@@ -32,7 +32,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `pinpoint` | Pinpoint | per-tenant | |
 | `comeet` | Comeet | per-tenant | careers-api URL |
 | `avature` | Avature | per-tenant | |
-| `successfactors` | SAP SuccessFactors | per-tenant | |
+| `successfactors` | SAP SuccessFactors (multi-brand RMK brand paths preserved — v1.125.1) | per-tenant | |
 | `jibeapply` | JibeApply (iCIMS) | per-tenant | Paginated (max 50 pages) — v1.117.0 |
 | `softgarden` | softgarden | per-tenant | Cap 1000 jobs — v1.117.0 |
 | `csod` | Cornerstone | per-tenant | 25/page pagination — v1.118.0 |
