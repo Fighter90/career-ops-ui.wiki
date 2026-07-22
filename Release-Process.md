@@ -19,7 +19,7 @@ Every release ships all of the following:
 3. **README ×16** — release banner, badges (tests count), and breadcrumb updated in all 16 READMEs.
 4. **Help ×16** — every help-guide section touched by the release updated in all 16 `docs/help/<lang>.md` bundles; H2/H3 count gates bumped if sections were added.
 5. **i18n keys ×16** — new UI strings in all 16 locale dicts + regenerated snapshot.
-6. **Tests** — new coverage for the change; all four suite baselines (unit / Playwright / smoke E2E / comprehensive E2E) kept ≥ the previous floor (unit: 1957 at v1.125.2).
+6. **Tests** — new coverage for the change; all four suite baselines (unit / Playwright / smoke E2E / comprehensive E2E) kept ≥ the previous floor (unit: 1969 at v1.125.3).
 7. **QA prompt** — a new `qa/QA-REGRESSION-PROMPT-v<version>.md` delta driver (see [[Testing and QA|Testing-and-QA]]).
 8. **Docs/SDD** — `docs/architecture/*` updated in the same PR when routes/flows changed.
 9. **Playwright live verify** against the running server.
