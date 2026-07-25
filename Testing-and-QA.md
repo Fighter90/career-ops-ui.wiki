@@ -1,6 +1,6 @@
 # Testing and QA
 
-## The test pyramid (v1.126.0 baseline)
+## The test pyramid (v1.126.1 baseline)
 
 | Layer | Count | Command | What it covers |
 |---|---|---|---|
