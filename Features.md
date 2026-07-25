@@ -88,7 +88,7 @@ Markdown/PDF/DOCX export via the shared `report-export.js` (also used by career-
 ## Configuration & help
 
 ### `#/config` — App Settings
-Parent `.env` round-trip: `GET/POST /api/config` (only `KNOWN_KEYS`, secrets masked). Includes the **AI CLI tools** tab (`GET /api/cli-detect` — read-only PATH scan for Claude Code/Codex/Gemini/OpenCode/Copilot/Qwen/Antigravity; never executes a found binary) and the OpenRouter model dropdown (`GET /api/openrouter/models`).
+Parent `.env` round-trip: `GET/POST /api/config` (only `KNOWN_KEYS`, secrets masked). Includes the **AI CLI tools** tab (`GET /api/cli-detect` — read-only PATH scan for Claude Code/Codex/Gemini/OpenCode/Copilot/Qwen/Antigravity/Grok Build/Kimi; never executes a found binary) and the OpenRouter model dropdown (`GET /api/openrouter/models`).
 
 ### `#/portals`
 Portal config viewer (`GET /api/portals`) + `POST /api/portals/health` — probes each tracked company's `careers_url` via SSRF-safe `safeGet` to flag dead ATS slugs (read-only).

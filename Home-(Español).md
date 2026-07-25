@@ -2,7 +2,7 @@
 
 **Una interfaz web limpia, al estilo de documentación, para el pipeline de búsqueda de empleo con IA [career-ops](https://github.com/Fighter90/career-ops).** Busca, evalúa, investiga a fondo, aplica y haz seguimiento de cada oferta desde una sola pestaña del navegador.
 
-> Versión actual: **v1.125.4** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 67 adaptadores de escaneo · 31 módulos de rutas · 17 idiomas de interfaz · 1969 tests unitarios.
+> Versión actual: **v1.126.0** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 67 adaptadores de escaneo · 31 módulos de rutas · 17 idiomas de interfaz · 1969 tests unitarios.
 >
 > _Interfaz no oficial — sin afiliación ni respaldo de career-ops / santifer._
 
