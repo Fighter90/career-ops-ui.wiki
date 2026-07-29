@@ -8,7 +8,7 @@ Every view in the SPA (`public/js/views/*.js`), what it does, and the API routes
 Command center: application counts, status histogram, average score, recent applications/pipeline URLs, last report, quick-action tiles. Backed by `GET /api/dashboard` and `GET /api/health`.
 
 ### `#/scan` — Portal scanner
-Zero-token, in-process scanning of 61 sources (56 EN + 5 RU). Source dropdown built dynamically from `GET /api/scan/sources`; results stream over `GET /api/stream/scan?source=ats|regional|both` (SSE, multi-phase `done` events); results table from `GET /api/scan-results`; RU config via `GET /api/scan/regional/config`. Supports `dryRun=1` and per-company narrowing. A `◎` fit badge marks postings matching your two-pager.
+Zero-token, in-process scanning of 70 sources (65 EN + 5 RU). Source dropdown built dynamically from `GET /api/scan/sources`; results stream over `GET /api/stream/scan?source=ats|regional|both` (SSE, multi-phase `done` events); results table from `GET /api/scan-results`; RU config via `GET /api/scan/regional/config`. Supports `dryRun=1` and per-company narrowing. A `◎` fit badge marks postings matching your two-pager.
 
 ### `#/pipeline` — URL inbox
 Pending JD URLs from `data/pipeline.md` with a split-pane preview. `GET/POST/DELETE /api/pipeline` (URL gated by `isValidJobUrl`, file-locked) + the SSRF-safe `GET /api/pipeline/preview?url=`. The server-side auto-pipeline (evaluate → report → tracker) streams via the `auto-pipeline` module's SSE endpoint.
@@ -17,7 +17,7 @@ Pending JD URLs from `data/pipeline.md` with a split-pane preview. `GET/POST/DEL
 Paste a JD → six-dimension 0.0–5.0 evaluation. `POST /api/evaluate` (live with a key, manual prompt otherwise; `save:true` persists the JD under `jds/`). Smoke tests: `POST /api/evaluate/test-gemini` / `test-anthropic`.
 
 ### `#/tracker` — Application tracker
-Parses `data/applications.md`. `GET /api/tracker` (optional `?page=&pageSize=&status=` pagination + whole-history `funnel`), `POST /api/tracker` (dedup by company+role, status whitelist). **v1.118.0:** canonical **`Hired`** status with a celebratory badge and a 🎉 job-landed banner; funnel and conversion charts count Hired as advanced through every stage.
+Parses `data/applications.md`. `GET /api/tracker` (optional `?page=&pageSize=&status=` pagination + whole-history `funnel`), `POST /api/tracker` (dedup by company+role). **v1.118.0:** canonical **`Hired`** status with a celebratory badge and a 🎉 job-landed banner; funnel and conversion charts count Hired as advanced through every stage. **v1.128.0 (parent web/ port):** the status vocabulary is no longer hardcoded — `server/lib/states.mjs` reads `templates/states.yml` live (with a CI fallback), so POST folds any label/id/alias (Spanish/legacy, e.g. `contratada`→`Hired`) to its canonical label and the funnel buckets by canonical status; score cells use a finer 4-tier tone (`public/js/lib/score-tone.js`). Company logos on ATS-hosted rows resolve via a name→domain map (`company-logo.js` `domainFromName()`).
 
 ### `#/reports` — Evaluation reports
 Lists and renders `reports/*.md`. `GET /api/reports`, `GET /api/reports/:slug`.
@@ -88,7 +88,7 @@ Markdown/PDF/DOCX export via the shared `report-export.js` (also used by career-
 ## Configuration & help
 
 ### `#/config` — App Settings
-Parent `.env` round-trip: `GET/POST /api/config` (only `KNOWN_KEYS`, secrets masked). Includes the **AI CLI tools** tab (`GET /api/cli-detect` — read-only PATH scan for Claude Code/Codex/Gemini/OpenCode/Copilot/Qwen/Antigravity/Grok Build/Kimi; never executes a found binary) and the OpenRouter model dropdown (`GET /api/openrouter/models`).
+Parent `.env` round-trip: `GET/POST /api/config` (only `KNOWN_KEYS`, secrets masked). Includes the **AI CLI tools** tab (`GET /api/cli-detect` — read-only PATH scan for Claude Code/Cursor/Codex/Gemini/OpenCode/Copilot/Qwen/Antigravity/Grok Build/Kimi — 10 tools, **v1.127.0** re-added Cursor per parent #2115; never executes a found binary) and the OpenRouter model dropdown (`GET /api/openrouter/models`).
 
 ### `#/portals`
 Portal config viewer (`GET /api/portals`) + `POST /api/portals/health` — probes each tracked company's `careers_url` via SSRF-safe `safeGet` to flag dead ATS slugs (read-only).

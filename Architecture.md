@@ -61,8 +61,8 @@ Styling is hand-written CSS with docs-style tokens in `public/css/app.css`, them
 
 Adding an EN job board touches **two** registries — this is deliberate:
 
-1. **`server/lib/sources/<slug>.mjs`** — the **source meta registry**. Exports `export const meta = { value, label, region, configKey? }`. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs`, collecting each `meta` block (P-14, v1.69.0). This drives `GET /api/scan/sources` and the `#/scan` source dropdown. **61 files** = 56 EN + 5 RU.
-2. **`server/lib/portals/adapters/<slug>.mjs`** + **`server/lib/portals/registry.mjs`** (`ALL_ADAPTERS`) — the **fetch-walk registry**. **56 EN adapters** that actually perform the HTTP fetch/parse walk. `ALL_ADAPTERS.length === 56` is asserted by `tests/adapter-registry.test.mjs` with the exact sorted id list.
+1. **`server/lib/sources/<slug>.mjs`** — the **source meta registry**. Exports `export const meta = { value, label, region, configKey? }`. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs`, collecting each `meta` block (P-14, v1.69.0). This drives `GET /api/scan/sources` and the `#/scan` source dropdown. **70 files** = 65 EN + 5 RU.
+2. **`server/lib/portals/adapters/<slug>.mjs`** + **`server/lib/portals/registry.mjs`** (`ALL_ADAPTERS`) — the **fetch-walk registry**. **65 EN adapters** that actually perform the HTTP fetch/parse walk. `ALL_ADAPTERS.length === 65` is asserted by `tests/adapter-registry.test.mjs` with the exact sorted id list.
 
 RU sources additionally need a `RU_DISPATCH` row in `ru-scanner.mjs`. See [[Scanner Providers|Scanner-Providers]] for the full walkthrough.
 
