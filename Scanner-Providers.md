@@ -50,6 +50,9 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `jobvite` | Jobvite | per-tenant | zero-auth `jobs.jobvite.com/api/company/<slug>/jobs`; slug from `careers_url` — v1.124.0 |
 | `gem` | Gem | per-tenant | public GraphQL batch endpoint `jobs.gem.com/api/public/graphql/batch`, `?board=` per company — v1.124.0 |
 | `alibaba` | Alibaba | single-company | `talent.alibaba.com/position/search` JSON API (double-submit CSRF, no login); per-entry `keywords`/`max_pages` — v1.124.0 |
+| `flowxtra` | Flowxtra | board-wide | no-auth cross-tenant aggregator `app.flowxtra.com/api/central/jobs` (paginated) — v1.127.0 |
+| `vdab` | VDAB | board-wide | Flanders public employment service `vindeenjob` JSON API (`www.vdab.be`), keyword-driven, recall-first — v1.127.0 |
+| `icims` | iCIMS | per-tenant | hosted-portal search pages `careers-<tenant>.icims.com/jobs/search`, auto-detected from any `*.icims.com` careers_url (distinct from `jibeapply`) — v1.127.0 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |
