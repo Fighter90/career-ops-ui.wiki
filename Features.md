@@ -8,7 +8,7 @@ Every view in the SPA (`public/js/views/*.js`), what it does, and the API routes
 Command center: application counts, status histogram, average score, recent applications/pipeline URLs, last report, quick-action tiles. Backed by `GET /api/dashboard` and `GET /api/health`.
 
 ### `#/scan` — Portal scanner
-Zero-token, in-process scanning of 70 sources (65 EN + 5 RU). Source dropdown built dynamically from `GET /api/scan/sources`; results stream over `GET /api/stream/scan?source=ats|regional|both` (SSE, multi-phase `done` events); results table from `GET /api/scan-results`; RU config via `GET /api/scan/regional/config`. Supports `dryRun=1` and per-company narrowing. A `◎` fit badge marks postings matching your two-pager.
+Zero-token, in-process scanning of 70 sources (65 EN + 5 RU). Source dropdown built dynamically from `GET /api/scan/sources`; results stream over `GET /api/stream/scan?source=ats|regional|both` (SSE, multi-phase `done` events); results table from `GET /api/scan-results`; RU config via `GET /api/scan/regional/config`. Supports `dryRun=1` and per-company narrowing. A `◎` fit badge marks postings matching your two-pager. **v1.129.0:** a **Seniority** filter facet (lead/staff/senior/mid/junior/intern, auto-populated from results like the Country facet, via `job-facets.js`), a Seniority badge column, and a zero-token **Age** freshness column (`today`/`Nd`).
 
 ### `#/pipeline` — URL inbox
 Pending JD URLs from `data/pipeline.md` with a split-pane preview. `GET/POST/DELETE /api/pipeline` (URL gated by `isValidJobUrl`, file-locked) + the SSRF-safe `GET /api/pipeline/preview?url=`. The server-side auto-pipeline (evaluate → report → tracker) streams via the `auto-pipeline` module's SSE endpoint.
@@ -97,7 +97,7 @@ Portal config viewer (`GET /api/portals`) + `POST /api/portals/health` — probe
 `POST /api/docs-assistant/ask` — answers how-to questions grounded ONLY in the in-app help guide (`docs/help/<lang>.md`); keyword retrieval picks top sections; the model answers from them or says the guide doesn't cover it. Never reads CV/profile/tracker. The `docs-fab.js` launcher floats on every page.
 
 ### Help (`#/help`)
-`GET /api/help/:lang` — the full in-app guide, 28 H2 / 103 H3 sections, translated into all 16 locales.
+`GET /api/help/:lang` — the full in-app guide, 29 H2 / 105 H3 sections, translated into all 17 locales.
 
 ### Extras
 - **In-app bug reporter** (`bug-report.js`) — privacy-floored diagnostic snapshot → preview → pre-filled GitHub issue. No server route.
