@@ -1,17 +1,17 @@
 # Scanner Providers
 
-As of **v1.129.1** the scanner ships **70 adapters — 65 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.130.0** the scanner ships **72 adapters — 67 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 65` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 67` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (65)
+## EN adapters (67)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
@@ -37,7 +37,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `softgarden` | softgarden | per-tenant | Cap 1000 jobs — v1.117.0 |
 | `csod` | Cornerstone | per-tenant | 25/page pagination — v1.118.0 |
 | `phenom` | Phenom | per-tenant | 100/page widget API — v1.118.0 |
-| `radancy` | Radancy | per-tenant | Branded hosts carry no vendor token → `provider:`-selected only, endpoint-shape checked — v1.118.0 |
+| `radancy` | Radancy | per-tenant | Branded hosts carry no vendor token → `provider:`-selected only, endpoint-shape checked — v1.118.0; legacy TalentBrew markup + JSON results-fragment transport — v1.130.0 |
 | `beesite` | beesite (GJB) | single-company | jobs.mercedes-benz.com backend, 100/page — v1.117.0 |
 | `deutschebahn` | Deutsche Bahn | single-company | `db.jobs` (anchored host regex) — v1.118.0 |
 | `tkms` | TKMS | single-company | `jobs.tkmsgroup.com` — v1.118.0 |
@@ -53,6 +53,8 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `flowxtra` | Flowxtra | board-wide | no-auth cross-tenant aggregator `app.flowxtra.com/api/central/jobs` (paginated) — v1.129.1 |
 | `vdab` | VDAB | board-wide | Flanders public employment service `vindeenjob` JSON API (`www.vdab.be`), keyword-driven, recall-first — v1.129.1 |
 | `icims` | iCIMS | per-tenant | hosted-portal search pages `careers-<tenant>.icims.com/jobs/search`, auto-detected from any `*.icims.com` careers_url (distinct from `jibeapply`) — v1.129.1 |
+| `a16z-speedrun-talent` | a16z Speedrun | board-wide | a16z Speedrun talent-network board feed; host-pinned `speedrun-talent-network.com` JSON API, HTTPS-only, 0-indexed pagination + page cap, per-company `q`/config threading — v1.130.0 |
+| `cryptocurrencyjobs` | Cryptocurrency Jobs | board-wide | Web3 board `cryptocurrencyjobs.co` via public RSS 2.0 (zero-auth); two-pass XML-entity decode, remote-only, employer from the `"… at <Company>"` title tail — v1.130.0 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |
@@ -77,7 +79,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `glints` | Glints | board-wide | SE Asia |
 | `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ |
 | `themuse` | The Muse | board-wide | |
-| `echojobs` | EchoJobs | board-wide | v1.118.0 |
+| `echojobs` | EchoJobs | board-wide | v1.118.0; hybrid roles kept distinct from remote ("City · Hybrid", never collapsed to Remote) — v1.130.0 |
 | `larajobs` | LaraJobs | board-wide | RSS — v1.118.0 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
