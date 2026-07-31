@@ -19,7 +19,7 @@
 `npm run test:ci` = `npm test` + three deterministic gates:
 
 1. `scripts/check-no-also-leftovers.mjs` — doc-hygiene check.
-2. `scripts/check-changelog-parity.mjs` — all 15 translated CHANGELOGs at the current version.
+2. `scripts/check-changelog-parity.mjs` — all 16 translated CHANGELOGs at the current version.
 3. `tools/i18n-audit.mjs` — locale dictionary integrity.
 
 Plus in the workflow matrix: Node 18/20/22 runs, CodeQL, and the Playwright suites. Key i18n/docs parity tests: `tests/i18n-locale-files.test.mjs`, `tests/i18n-coverage.test.mjs` (snapshot at `tests/fixtures/i18n-dict.snapshot.json`), `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs`, `tests/manifesto-link.test.mjs` (help bundle 29 H2 / 105 H3 structure gates).
