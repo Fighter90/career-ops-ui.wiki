@@ -53,8 +53,8 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `flowxtra` | Flowxtra | board-wide | no-auth cross-tenant aggregator `app.flowxtra.com/api/central/jobs` (paginated) — v1.129.1 |
 | `vdab` | VDAB | board-wide | Flanders public employment service `vindeenjob` JSON API (`www.vdab.be`), keyword-driven, recall-first — v1.129.1 |
 | `icims` | iCIMS | per-tenant | hosted-portal search pages `careers-<tenant>.icims.com/jobs/search`, auto-detected from any `*.icims.com` careers_url (distinct from `jibeapply`) — v1.129.1 |
-| `a16z-speedrun-talent` | a16z Speedrun | board-wide | a16z Speedrun talent-network board feed; host-pinned `speedrun-talent-network.com` JSON API, HTTPS-only, 0-indexed pagination + page cap, per-company `q`/config threading — v1.130.0 |
-| `cryptocurrencyjobs` | Cryptocurrency Jobs | board-wide | Web3 board `cryptocurrencyjobs.co` via public RSS 2.0 (zero-auth); two-pass XML-entity decode, remote-only, employer from the `"… at <Company>"` title tail — v1.130.0 |
+| `a16z-speedrun-talent` | a16z Speedrun | board-wide | a16z Speedrun talent-network board feed; host-pinned `speedrun-talent-network.com` JSON API, HTTPS-only, 0-indexed pagination + page cap, per-company `q`/config threading — v1.130.0; adapter override host-pinned (exact host, HTTPS) with fallback to the canonical feed — v1.131.1 |
+| `cryptocurrencyjobs` | Cryptocurrency Jobs | board-wide | Web3 board `cryptocurrencyjobs.co` via public RSS 2.0 (zero-auth); two-pass XML-entity decode, remote-only, employer from the `"… at <Company>"` title tail; parser `cleanUrl` uses the exact-match host guard (no subdomains) — v1.131.1 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |
