@@ -37,7 +37,7 @@
 | [Security](Security) | CSP، حماية SSRF، حدود XSS، تحديد المعدل. |
 | [Testing-and-QA](Testing-and-QA) | هرم الاختبارات، بوابات CI، منهجية ضمان الجودة. |
 | [Localization](Localization) | 16 لغة، ملفات القواميس، الكتابة من اليمين لليسار، تكافؤ المساعدة. |
-| [Release-Process](Release-Process) | رفع الإصدار، تكافؤ ×16، وسم → إصدار → نشر. |
+| [Release-Process](Release-Process) | رفع الإصدار، تكافؤ ×17، وسم → إصدار → نشر. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | المشكلات الشائعة والدروس المكتسبة. |
 
 ## روابط

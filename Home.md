@@ -39,7 +39,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 | **[[Security]]** | CSP, SSRF guard, XSS boundaries, rate limiting, secrets hygiene, CodeQL posture. |
 | **[[Testing and QA\|Testing-and-QA]]** | The test pyramid, CI gates, CI-isolation rules, QA methodology. |
 | **[[Localization]]** | 17 locales, dict files + assembler, adding keys/locales, RTL, help-bundle parity. |
-| **[[Release Process\|Release-Process]]** | Version bump, ×16 CHANGELOG/help parity, tag → release → publish. |
+| **[[Release Process\|Release-Process]]** | Version bump, ×17 CHANGELOG/help parity, tag → release → publish. |
 | **[[Troubleshooting & FAQ\|Troubleshooting-FAQ]]** | Common issues and hard-won lessons. |
 
 ## Links

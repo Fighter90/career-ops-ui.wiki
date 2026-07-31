@@ -37,7 +37,7 @@
 | [Security](Security) | CSP、SSRF ガード、XSS 境界、レート制限。 |
 | [Testing-and-QA](Testing-and-QA) | テストピラミッド、CI ゲート、QA 方法論。 |
 | [Localization](Localization) | 16 ロケール、辞書ファイル、RTL、ヘルプのパリティ。 |
-| [Release-Process](Release-Process) | バージョンバンプ、×16 パリティ、タグ → リリース → 公開。 |
+| [Release-Process](Release-Process) | バージョンバンプ、×17 パリティ、タグ → リリース → 公開。 |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | よくある問題と得られた教訓。 |
 
 ## リンク

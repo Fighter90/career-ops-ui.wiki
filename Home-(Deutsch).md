@@ -37,7 +37,7 @@ Die CLI bleibt für Slash-Befehle und das Ausfüllen von Formularen zuständig; 
 | [Security](Security) | CSP, SSRF-Schutz, XSS-Grenzen, Ratenbegrenzung. |
 | [Testing-and-QA](Testing-and-QA) | Testpyramide, CI-Gates, QA-Methodik. |
 | [Localization](Localization) | 17 Sprachen, Wörterbuchdateien, RTL, Hilfe-Parität. |
-| [Release-Process](Release-Process) | Versions-Bump, ×16-Parität, Tag → Release → Veröffentlichung. |
+| [Release-Process](Release-Process) | Versions-Bump, ×17-Parität, Tag → Release → Veröffentlichung. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Häufige Probleme und hart erarbeitete Lektionen. |
 
 ## Links

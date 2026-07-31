@@ -37,7 +37,7 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 | [Security](Security) | CSP, ochrona SSRF, granice XSS, limitowanie żądań. |
 | [Testing-and-QA](Testing-and-QA) | Piramida testów, bramki CI, metodologia QA. |
 | [Localization](Localization) | 16 języków, słowniki, RTL, parytet pomocy. |
-| [Release-Process](Release-Process) | Podbicie wersji, parytet ×16, tag → release → publikacja. |
+| [Release-Process](Release-Process) | Podbicie wersji, parytet ×17, tag → release → publikacja. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Typowe problemy i wyciągnięte wnioski. |
 
 ## Linki

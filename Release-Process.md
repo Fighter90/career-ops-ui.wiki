@@ -15,10 +15,10 @@ The default cadence is **one change per release**, sequenced HIGH → MEDIUM →
 Every release ships all of the following:
 
 1. **Version bump** in `package.json`.
-2. **CHANGELOG ×16** — the English entry plus all 15 translated CHANGELOGs at the new version. Gate: `scripts/check-changelog-parity.mjs`.
-3. **README ×16** — release banner, badges (tests count), and breadcrumb updated in all 16 READMEs.
-4. **Help ×16** — every help-guide section touched by the release updated in all 16 `docs/help/<lang>.md` bundles; H2/H3 count gates bumped if sections were added.
-5. **i18n keys ×16** — new UI strings in all 16 locale dicts + regenerated snapshot.
+2. **CHANGELOG ×17** — the English entry plus all 16 translated CHANGELOGs at the new version. Gate: `scripts/check-changelog-parity.mjs`.
+3. **README ×17** — release banner, badges (tests count), and breadcrumb updated in all 17 READMEs.
+4. **Help ×17** — every help-guide section touched by the release updated in all 17 `docs/help/<lang>.md` bundles; H2/H3 count gates bumped if sections were added.
+5. **i18n keys ×17** — new UI strings in all 17 locale dicts + regenerated snapshot.
 6. **Tests** — new coverage for the change; all four suite baselines (unit / Playwright / smoke E2E / comprehensive E2E) kept ≥ the previous floor (unit: 2133 at v1.131.0).
 7. **QA prompt** — a new `qa/QA-REGRESSION-PROMPT-v<version>.md` delta driver (see [[Testing and QA|Testing-and-QA]]).
 8. **Docs/SDD** — `docs/architecture/*` updated in the same PR when routes/flows changed.

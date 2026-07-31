@@ -37,7 +37,7 @@ La CLI resta responsabile dei comandi slash e della compilazione dei moduli; la 
 | [Security](Security) | CSP, protezione SSRF, confini XSS, rate limiting. |
 | [Testing-and-QA](Testing-and-QA) | Piramide dei test, gate CI, metodologia QA. |
 | [Localization](Localization) | 16 lingue, file dizionario, RTL, parità della guida. |
-| [Release-Process](Release-Process) | Bump di versione, parità ×16, tag → release → pubblicazione. |
+| [Release-Process](Release-Process) | Bump di versione, parità ×17, tag → release → pubblicazione. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Problemi comuni e lezioni apprese sul campo. |
 
 ## Collegamenti

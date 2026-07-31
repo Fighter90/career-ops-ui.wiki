@@ -37,7 +37,7 @@ La CLI reste maîtresse des commandes slash et du remplissage de formulaires ; l
 | [Security](Security) | CSP, garde SSRF, frontières XSS, limitation de débit. |
 | [Testing-and-QA](Testing-and-QA) | Pyramide de tests, portes CI, méthodologie QA. |
 | [Localization](Localization) | 16 langues, dictionnaires, RTL, parité de l'aide. |
-| [Release-Process](Release-Process) | Montée de version, parité ×16, tag → release → publication. |
+| [Release-Process](Release-Process) | Montée de version, parité ×17, tag → release → publication. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Problèmes courants et leçons durement apprises. |
 
 ## Liens

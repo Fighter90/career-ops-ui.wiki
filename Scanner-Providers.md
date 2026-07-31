@@ -106,7 +106,7 @@ The full walkthrough lives in the in-app help guide §17 ("How to add a new job-
 3. **RU sources:** add a `RU_DISPATCH` row in `ru-scanner.mjs`.
 4. **SSRF host-pinning (mandatory):** every adapter pins its hostname with an **anchored** regex (e.g. `/(^|\.)justjoin\.it$/i` — so `justjoin.it.evil.com` can't spoof) and rejects `http:`. Adapters with no stable vendor host (e.g. Radancy) validate the endpoint path shape and are selected only via an explicit `provider:` key in `portals.yml`. Parity tests must cover: evil host rejected, `http:` rejected, suffix-spoof rejected, parse happy path, pagination stop condition.
 5. **Config-driven providers:** POST/GraphQL/paginated boards thread `opts.company` through `buildEndpoint`; keep `buildEndpoint` returning a string.
-6. Add a parity test suite (`tests/sources-parity-*.test.mjs`, stubbed transport — no network), bump the registry counts, and fan out docs ×16 per the [[Release Process|Release-Process]].
+6. Add a parity test suite (`tests/sources-parity-*.test.mjs`, stubbed transport — no network), bump the registry counts, and fan out docs ×17 per the [[Release Process|Release-Process]].
 
 ## Scan behavior
 

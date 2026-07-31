@@ -37,7 +37,7 @@ CLI, як і раніше, відповідає за slash-команди та �
 | [Security](Security) | CSP, захист SSRF, межі XSS, обмеження частоти запитів. |
 | [Testing-and-QA](Testing-and-QA) | Піраміда тестів, CI-гейти, методологія QA. |
 | [Localization](Localization) | 16 локалей, словники, RTL, паритет довідки. |
-| [Release-Process](Release-Process) | Підвищення версії, паритет ×16, тег → реліз → публікація. |
+| [Release-Process](Release-Process) | Підвищення версії, паритет ×17, тег → реліз → публікація. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Типові проблеми та здобуті уроки. |
 
 ## Посилання

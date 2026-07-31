@@ -37,7 +37,7 @@ CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visu
 | [Security](Security) | CSP, SSRF-beskyttelse, XSS-grænser, hastighedsbegrænsning. |
 | [Testing-and-QA](Testing-and-QA) | Testpyramide, CI-gates, QA-metodik. |
 | [Localization](Localization) | 16 sprog, ordbogsfiler, RTL, hjælpe-paritet. |
-| [Release-Process](Release-Process) | Versionsbump, ×16-paritet, tag → release → udgivelse. |
+| [Release-Process](Release-Process) | Versionsbump, ×17-paritet, tag → release → udgivelse. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Almindelige problemer og dyrekøbte erfaringer. |
 
 ## Links

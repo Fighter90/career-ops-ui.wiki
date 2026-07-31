@@ -37,7 +37,7 @@ A CLI continua dona dos comandos slash e do preenchimento de formulários; a SPA
 | [Security](Security) | CSP, proteção SSRF, fronteiras XSS, limitação de taxa. |
 | [Testing-and-QA](Testing-and-QA) | Pirâmide de testes, portões de CI, metodologia de QA. |
 | [Localization](Localization) | 17 idiomas, dicionários, RTL, paridade da ajuda. |
-| [Release-Process](Release-Process) | Bump de versão, paridade ×16, tag → release → publish. |
+| [Release-Process](Release-Process) | Bump de versão, paridade ×17, tag → release → publish. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Problemas comuns e lições aprendidas. |
 
 ## Links

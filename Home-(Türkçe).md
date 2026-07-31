@@ -37,7 +37,7 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 | [Security](Security) | CSP, SSRF koruması, XSS sınırları, hız sınırlama. |
 | [Testing-and-QA](Testing-and-QA) | Test piramidi, CI kapıları, QA metodolojisi. |
 | [Localization](Localization) | 17 dil, sözlük dosyaları, RTL, yardım eşitliği. |
-| [Release-Process](Release-Process) | Sürüm yükseltme, ×16 eşitlik, etiket → sürüm → yayınlama. |
+| [Release-Process](Release-Process) | Sürüm yükseltme, ×17 eşitlik, etiket → sürüm → yayınlama. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Sık karşılaşılan sorunlar ve zor kazanılmış dersler. |
 
 ## Bağlantılar

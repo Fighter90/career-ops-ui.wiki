@@ -37,7 +37,7 @@ CLI 繼續負責斜線指令模式與表單填寫；SPA 則在同一份資料之
 | [Security](Security) | CSP、SSRF 防護、XSS 邊界、速率限制。 |
 | [Testing-and-QA](Testing-and-QA) | 測試金字塔、CI 關卡、QA 方法論。 |
 | [Localization](Localization) | 16 種語言、字典檔、RTL、說明一致性。 |
-| [Release-Process](Release-Process) | 版本提升、×16 一致性、標籤 → 發行 → 發佈。 |
+| [Release-Process](Release-Process) | 版本提升、×17 一致性、標籤 → 發行 → 發佈。 |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | 常見問題與經驗教訓。 |
 
 ## 連結

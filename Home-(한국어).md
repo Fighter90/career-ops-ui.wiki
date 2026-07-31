@@ -37,7 +37,7 @@
 | [Security](Security) | CSP, SSRF 가드, XSS 경계, 레이트 리밋. |
 | [Testing-and-QA](Testing-and-QA) | 테스트 피라미드, CI 게이트, QA 방법론. |
 | [Localization](Localization) | 로케일 16개, 사전 파일, RTL, 도움말 패리티. |
-| [Release-Process](Release-Process) | 버전 범프, ×16 패리티, 태그 → 릴리스 → 퍼블리시. |
+| [Release-Process](Release-Process) | 버전 범프, ×17 패리티, 태그 → 릴리스 → 퍼블리시. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | 자주 겪는 문제와 축적된 교훈. |
 
 ## 링크

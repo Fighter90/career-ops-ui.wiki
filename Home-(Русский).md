@@ -37,7 +37,7 @@ CLI по-прежнему отвечает за slash-команды и запо
 | [Security](Security) | CSP, SSRF-защита, границы XSS, ограничение частоты запросов. |
 | [Testing-and-QA](Testing-and-QA) | Пирамида тестов, CI-гейты, методология QA. |
 | [Localization](Localization) | 16 локалей, словари, RTL, паритет справки. |
-| [Release-Process](Release-Process) | Бамп версии, паритет ×16, тег → релиз → публикация. |
+| [Release-Process](Release-Process) | Бамп версии, паритет ×17, тег → релиз → публикация. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Типичные проблемы и выстраданные уроки. |
 
 ## Ссылки

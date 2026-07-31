@@ -33,13 +33,13 @@ The in-app help guide lives at `docs/help/<lang>.md`, fully translated in all 17
 - Gates: `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs`. Adding an H2 means bumping the count in `canonical-docs-coverage` + `help-ui`; adding an H3 means bumping `help-ru-config-section`.
 - The grounded docs assistant (`POST /api/docs-assistant/ask`) answers from these bundles only — help quality is product quality.
 
-## ×16 documentation parity
+## ×17 documentation parity
 
 Every release fans out user-facing docs to all locales:
 
-- **CHANGELOG ×16** — `CHANGELOG.md` + 15 translated clones, gated by `scripts/check-changelog-parity.mjs` ("all 15 locales at v<version>").
-- **README ×16** — `README.md` + 15 clones (each localized README must point at its own `./images/dashboard-<locale>.png`).
-- **Help ×16** — every touched help section updated in all 16 bundles.
+- **CHANGELOG ×17** — `CHANGELOG.md` + 16 translated clones, gated by `scripts/check-changelog-parity.mjs` ("all 16 locales at v<version>").
+- **README ×17** — `README.md` + 16 clones (each localized README must point at its own `./images/dashboard-<locale>.png`).
+- **Help ×17** — every touched help section updated in all 17 bundles.
 
 ## Language policy
 
