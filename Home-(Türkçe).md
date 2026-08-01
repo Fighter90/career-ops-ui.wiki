@@ -2,7 +2,7 @@
 
 **Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
-> Güncel sürüm: **v1.132.0** · Node ≥ 18 · Express 4 + saf JS SPA · 72 tarayıcı adaptörü · 31 rota modülü · 17 arayüz dili · 2138 birim testi.
+> Güncel sürüm: **v1.133.0** · Node ≥ 18 · Express 4 + saf JS SPA · 72 tarayıcı adaptörü · 32 rota modülü · 17 arayüz dili · 2143 birim testi.
 >
 > _Resmî olmayan arayüz — career-ops / santifer ile bağlantılı değildir ve onlar tarafından onaylanmamıştır._
 
@@ -30,7 +30,7 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 | Sayfa | İçerik |
 |---|---|
 | [Getting-Started](Getting-Started) | Gereksinimler, kurulum, başlatma, üst projenin nasıl bulunduğu. |
-| [Architecture](Architecture) | Express orkestratörü + 31 rota modülü, SPA, iki tarayıcı kayıt defteri, veri akışları. |
+| [Architecture](Architecture) | Express orkestratörü + 32 rota modülü, SPA, iki tarayıcı kayıt defteri, veri akışları. |
 | [Features](Features) | Her `#/` görünümü ve onu destekleyen API rotaları. |
 | [API-Reference](API-Reference) | Modüle göre gruplanmış REST + SSE yüzeyi. |
 | [Scanner-Providers](Scanner-Providers) | 56 EN adaptörü + 5 RU kaynağı, yeni adaptör ekleme. |

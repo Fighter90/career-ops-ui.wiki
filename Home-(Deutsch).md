@@ -2,7 +2,7 @@
 
 **Eine klare Weboberfläche im Dokumentationsstil für die KI-Jobsuche-Pipeline [career-ops](https://github.com/Fighter90/career-ops).** Suchen, bewerten, tiefgehend recherchieren, bewerben und jede Stelle verfolgen — alles in einem einzigen Browser-Tab.
 
-> Aktuelles Release: **v1.132.0** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 72 Scanner-Adapter · 31 Routenmodule · 17 UI-Sprachen · 2138 Unit-Tests.
+> Aktuelles Release: **v1.133.0** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 72 Scanner-Adapter · 32 Routenmodule · 17 UI-Sprachen · 2143 Unit-Tests.
 >
 > _Inoffizielle Oberfläche — nicht mit career-ops / santifer verbunden und nicht von ihnen unterstützt._
 
@@ -30,7 +30,7 @@ Die CLI bleibt für Slash-Befehle und das Ausfüllen von Formularen zuständig; 
 | Seite | Inhalt |
 |---|---|
 | [Getting-Started](Getting-Started) | Voraussetzungen, Installation, Start, Auffinden des Elternprojekts. |
-| [Architecture](Architecture) | Express-Orchestrator + 31 Routenmodule, die SPA, die zwei Scanner-Registries, Datenflüsse. |
+| [Architecture](Architecture) | Express-Orchestrator + 32 Routenmodule, die SPA, die zwei Scanner-Registries, Datenflüsse. |
 | [Features](Features) | Jede `#/`-Ansicht und die dahinterliegenden API-Routen. |
 | [API-Reference](API-Reference) | Die REST + SSE-Oberfläche, gruppiert nach Modul. |
 | [Scanner-Providers](Scanner-Providers) | Die 56 EN-Adapter + 5 RU-Quellen und wie man einen neuen hinzufügt. |

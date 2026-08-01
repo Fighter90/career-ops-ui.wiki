@@ -17,7 +17,7 @@ public/index.html                      server/index.mjs (~130 LOC             cv
 
 ## Server (`server/`)
 
-- **`index.mjs`** — a `createApp()` factory, ~130 LOC after the P-2 refactor split (was 1230 LOC at v1.7.x). It is a **pure orchestrator**: wires middleware, calls `register<Topic>Routes(app)` for each of the 31 route modules, mounts static serving from `public/` and the SPA catch-all. No inline route handlers remain.
+- **`index.mjs`** — a `createApp()` factory, ~130 LOC after the P-2 refactor split (was 1230 LOC at v1.7.x). It is a **pure orchestrator**: wires middleware, calls `register<Topic>Routes(app)` for each of the 32 route modules, mounts static serving from `public/` and the SPA catch-all. No inline route handlers remain.
   - Middleware: JSON/text body parsing, **unconditional security headers** (CSP is always on since v1.58.4), the activity-logging middleware, static file serving.
 - **`server/lib/*.mjs`** — shared helpers. Highlights:
   - `paths.mjs` — the single source of truth for parent-project paths (`resolveProjectRoot()`, `PATHS.*`). Resolves **once per process** at import time.
@@ -33,7 +33,7 @@ public/index.html                      server/index.mjs (~130 LOC             cv
   - `ru-scanner.mjs` / `en-scanner.mjs` — the two in-process scanners.
   - `runner.mjs` — `runNodeScript` (buffered) + `streamNodeScript` (SSE) for spawning parent `.mjs` scripts.
 
-### The 31 route modules (`server/lib/routes/`)
+### The 32 route modules (`server/lib/routes/`)
 
 Each exports `register<Topic>Routes(app)`. New routes go into `server/lib/routes/<topic>.mjs`, never back into `index.mjs`.
 

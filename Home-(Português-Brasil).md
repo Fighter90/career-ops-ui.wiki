@@ -2,7 +2,7 @@
 
 **Uma interface web limpa, em estilo de documentação, para o pipeline de busca de emprego com IA [career-ops](https://github.com/Fighter90/career-ops).** Pesquise, avalie, investigue a fundo, candidate-se e acompanhe cada vaga em uma única aba do navegador.
 
-> Versão atual: **v1.132.0** · Node ≥ 18 · Express 4 + SPA em JavaScript vanilla · 72 adaptadores de varredura · 31 módulos de rotas · 17 idiomas de interface · 2138 testes unitários.
+> Versão atual: **v1.133.0** · Node ≥ 18 · Express 4 + SPA em JavaScript vanilla · 72 adaptadores de varredura · 32 módulos de rotas · 17 idiomas de interface · 2143 testes unitários.
 >
 > _Interface não oficial — sem afiliação ou endosso de career-ops / santifer._
 
@@ -30,7 +30,7 @@ A CLI continua dona dos comandos slash e do preenchimento de formulários; a SPA
 | Página | Conteúdo |
 |---|---|
 | [Getting-Started](Getting-Started) | Requisitos, instalação, inicialização, como o projeto pai é localizado. |
-| [Architecture](Architecture) | Orquestrador Express + 31 módulos de rotas, a SPA, os dois registros do scanner, fluxos de dados. |
+| [Architecture](Architecture) | Orquestrador Express + 32 módulos de rotas, a SPA, os dois registros do scanner, fluxos de dados. |
 | [Features](Features) | Cada visão `#/` e as rotas de API por trás dela. |
 | [API-Reference](API-Reference) | A superfície REST + SSE agrupada por módulo. |
 | [Scanner-Providers](Scanner-Providers) | Os 56 adaptadores EN + 5 fontes RU, como adicionar um novo. |
