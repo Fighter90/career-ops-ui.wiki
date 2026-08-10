@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.134.0** the scanner ships **73 adapters — 68 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.135.0** the scanner ships **78 adapters — 73 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
@@ -56,6 +56,11 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `a16z-speedrun-talent` | a16z Speedrun | board-wide | a16z Speedrun talent-network board feed; host-pinned `speedrun-talent-network.com` JSON API, HTTPS-only, 0-indexed pagination + page cap, per-company `q`/config threading — v1.130.0; adapter override host-pinned (exact host, HTTPS) with fallback to the canonical feed — v1.131.1 |
 | `cryptocurrencyjobs` | Cryptocurrency Jobs | board-wide | Web3 board `cryptocurrencyjobs.co` via public RSS 2.0 (zero-auth); two-pass XML-entity decode, remote-only, employer from the `"… at <Company>"` title tail; parser `cleanUrl` uses the exact-match host guard (no subdomains) — v1.131.1 |
 | `manfred` | getManfred | board-wide | Spanish/EU tech board with published salaries; host-pinned `www.getmanfred.com/api/v2/public/offers` JSON (zero-auth), single-request full catalogue, salary + remote-percentage parsing — v1.134.0 |
+| `join` | JOIN | per-company | A company's JOIN board read from the Next.js `__NEXT_DATA__` in `join.com/companies/<slug>` (host-pinned, page-capped, `redirect:'error'`); detected from a `join.com` careers URL — v1.135.0 |
+| `getro` | Getro | board-wide | VC talent-network portfolio boards via `api.getro.com/api/v2/collections/{id}/search/jobs` POST (zero-auth); explicit numeric `getro_collection:`, newest-first pagination with age-bounded early stop, portfolio-employer attribution — v1.135.0 |
+| `consider` | Consider | board-wide | getconsider.com VC portfolio boards via same-origin `/api-boards/search-jobs` POST; config-driven host pinned by a structural SSRF guard (public HTTPS only — rejects IP-literals/loopback/`*.internal`) — v1.135.0 |
+| `joinup` | JOINUP | board-wide | Swiss startup board `joinup.ch`, SSR'd newest page of `/browse/jobs` (`__NEXT_DATA__`), fail-closed on a scraper break — v1.135.0 |
+| `remotli` | Remotli | board-wide | `remotli.ch` curated Swiss remote board (CHF salaries) via `?remote=all` JSON API; emits the employer's own ATS `applyUrl` so cross-listings dedup — v1.135.0 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |
