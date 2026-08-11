@@ -1,17 +1,17 @@
 # Scanner Providers
 
-As of **v1.135.0** the scanner ships **78 adapters — 73 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.136.0** the scanner ships **79 adapters — 74 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 67` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 74` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (67)
+## EN adapters (74)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
@@ -61,6 +61,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `consider` | Consider | board-wide | getconsider.com VC portfolio boards via same-origin `/api-boards/search-jobs` POST; config-driven host pinned by a structural SSRF guard (public HTTPS only — rejects IP-literals/loopback/`*.internal`) — v1.135.0 |
 | `joinup` | JOINUP | board-wide | Swiss startup board `joinup.ch`, SSR'd newest page of `/browse/jobs` (`__NEXT_DATA__`), fail-closed on a scraper break — v1.135.0 |
 | `remotli` | Remotli | board-wide | `remotli.ch` curated Swiss remote board (CHF salaries) via `?remote=all` JSON API; emits the employer's own ATS `applyUrl` so cross-listings dedup — v1.135.0 |
+| `eightfold` | Eightfold | per-tenant | Eightfold AI talent-acquisition boards via `https://<tenant>.eightfold.ai/api/apply/v2/jobs` (zero-auth); host-pinned `*.eightfold.ai` (branded `careers.<company>.com` CNAME rejected), paginated with a safety cap, dead-board-throw, url-dedup — v1.136.0 |
 | `rheinmetall` | Rheinmetall | single-company | v1.118.0 |
 | `dassault` | Dassault Systèmes | single-company | Exalead feed |
 | `amazon` | Amazon | single-company | |
