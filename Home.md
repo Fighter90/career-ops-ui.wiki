@@ -2,7 +2,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.157.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 79 scanner adapters · 32 route modules · 17 UI locales · 2401 unit tests.
+> Current release: **v1.158.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 79 scanner adapters · 32 route modules · 17 UI locales · 2402 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 
@@ -18,7 +18,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 
 ## Key capabilities
 
-- **Zero-token portal scanning** — 72 self-registering adapters (67 EN-region ATS/boards + 5 RU sources) hit public job-board APIs directly, in-process, at zero LLM cost. The full list with links lives on the landing: https://cvstart.org/#sources (registry-synced at build).
+- **Zero-token portal scanning** — 79 self-registering adapters (74 EN-region ATS/boards + 5 RU sources) hit public job-board APIs directly, in-process, at zero LLM cost. The full list with links lives on the landing: https://cvstart.org/#sources (registry-synced at build).
 - **Offer evaluation & reports** — six-dimension 0.0–5.0 rubric evaluations, deep company research, and generated PDF/DOCX résumés.
 - **Application tracker** — full pipeline funnel with the canonical `Hired` status and a job-landed banner.
 - **CV Studio** — voice-match humanize, JD-tailored CV + cover letter, résumé diagnostics, in-browser PII masking, add-to-CV from a URL.
