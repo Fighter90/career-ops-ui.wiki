@@ -10,6 +10,7 @@
 - [[API Reference|API-Reference]]
 - [[Scanner Providers|Scanner-Providers]]
 - [[Security]]
+- [[Cloud Deployment|Cloud-Deployment]]
 
 **Development**
 - [[Testing and QA|Testing-and-QA]]
