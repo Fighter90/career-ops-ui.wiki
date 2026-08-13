@@ -2,7 +2,7 @@
 
 **Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
-> Güncel sürüm: **v1.158.0** · Node ≥ 18 · Express 4 + saf JS SPA · 79 tarayıcı adaptörü · 32 rota modülü · 17 arayüz dili · 2402 birim testi.
+> Güncel sürüm: **v1.167.0** · Node ≥ 18 · Express 4 + saf JS SPA · 79 tarayıcı adaptörü · 32 rota modülü · 17 arayüz dili · 2428 birim testi.
 >
 > _Resmî olmayan arayüz — career-ops / santifer ile bağlantılı değildir ve onlar tarafından onaylanmamıştır._
 
@@ -15,7 +15,7 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 ## Temel yetenekler
 
 - **Sıfır token ile portal taraması** — kendi kendine kaydolan 61 adaptör (56 EN + 5 RU) herkese açık iş ilanı API'lerini doğrudan çağırır; LLM maliyeti yoktur.
-- **İlan değerlendirme ve raporlar** — altı boyutlu 0.0–5.0 değerlendirme ölçütü, derinlemesine şirket araştırması, PDF/DOCX özgeçmiş üretimi.
+- **İlan değerlendirme ve raporlar** — beş boyut ve bütünsel bir genel puan içeren 0.0–5.0 değerlendirme ölçütü, derinlemesine şirket araştırması, PDF/DOCX özgeçmiş üretimi.
 - **Başvuru takipçisi** — kurallı `Hired` durumu ve «işi kaptın» afişiyle eksiksiz huni.
 - **CV Studio** — kendi sesinizle yeniden yazım, ilana özel CV + ön yazı, özgeçmiş tanılama, tarayıcı içinde kişisel veri maskeleme.
 - **Mülakat araç seti** — hazırlık brifingleri, canlı deneme mülakatı, two-pager, networking planı, kariyer planı, kariyer yönelimi.

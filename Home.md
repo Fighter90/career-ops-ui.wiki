@@ -2,7 +2,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.158.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 79 scanner adapters · 32 route modules · 17 UI locales · 2402 unit tests.
+> Current release: **v1.167.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 79 scanner adapters · 32 route modules · 17 UI locales · 2428 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 
@@ -19,7 +19,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 ## Key capabilities
 
 - **Zero-token portal scanning** — 79 self-registering adapters (74 EN-region ATS/boards + 5 RU sources) hit public job-board APIs directly, in-process, at zero LLM cost. The full list with links lives on the landing: https://cvstart.org/#sources (registry-synced at build).
-- **Offer evaluation & reports** — six-dimension 0.0–5.0 rubric evaluations, deep company research, and generated PDF/DOCX résumés.
+- **Offer evaluation & reports** — 0.0–5.0 rubric of five dimensions plus a holistic global score evaluations, deep company research, and generated PDF/DOCX résumés.
 - **Application tracker** — full pipeline funnel with the canonical `Hired` status and a job-landed banner.
 - **CV Studio** — voice-match humanize, JD-tailored CV + cover letter, résumé diagnostics, in-browser PII masking, add-to-CV from a URL.
 - **Interview toolkit** — interview-prep briefs, a live mock-interview, two-pager, networking planner, career plan, career orientation.
@@ -50,7 +50,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 - **Releases:** https://github.com/Fighter90/career-ops-ui/releases
 - **Issues:** https://github.com/Fighter90/career-ops-ui/issues
 - **The CareerOps Manifesto:** https://career-ops.org/manifesto — the practice this toolchain implements (surfaced in-app since v1.120.0: sidebar-footer link + help §29)
-- **Methodology:** https://career-ops.org/methodology — how career-ops scores job listings (six dimensions, the 4.0 threshold); localized summary at https://cvstart.org/methodology/
+- **Methodology:** https://career-ops.org/methodology — how career-ops scores job listings (five dimensions plus the global score, the 4.0 threshold); localized summary at https://cvstart.org/methodology/
 - **Docs:** https://career-ops.org/docs — quick start, FAQ, modes reference, glossary
 
 ## Languages
