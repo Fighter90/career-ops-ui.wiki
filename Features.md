@@ -97,7 +97,7 @@ Portal config viewer (`GET /api/portals`) + `POST /api/portals/health` — probe
 `POST /api/docs-assistant/ask` — answers how-to questions grounded ONLY in the in-app help guide (`docs/help/<lang>.md`); keyword retrieval picks top sections; the model answers from them or says the guide doesn't cover it. Never reads CV/profile/tracker. The `docs-fab.js` launcher floats on every page.
 
 ### Help (`#/help`)
-`GET /api/help/:lang` — the full in-app guide, 29 H2 / 105 H3 sections, translated into all 17 locales.
+`GET /api/help/:lang` — the full in-app guide, 31 H2 / 113 H3 sections, translated into all 17 locales.
 
 ### Extras
 - **In-app bug reporter** (`bug-report.js`) — privacy-floored diagnostic snapshot → preview → pre-filled GitHub issue. No server route.
