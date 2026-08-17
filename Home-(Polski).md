@@ -2,7 +2,7 @@
 
 **Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter90/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
 
-> Aktualne wydanie: **v1.197.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 79 adapterów skanera · 32 modułów tras · 17 języków interfejsu · 2527 testów jednostkowych.
+> Aktualne wydanie: **v1.209.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 79 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 2625 testów jednostkowych.
 >
 > _Nieoficjalny interfejs — bez powiązań i bez rekomendacji career-ops / santifer._
 
@@ -30,7 +30,7 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 | Strona | Zawartość |
 |---|---|
 | [Getting-Started](Getting-Started) | Wymagania, instalacja, uruchomienie, wykrywanie projektu nadrzędnego. |
-| [Architecture](Architecture) | Orkiestrator Express + 32 modułów tras, SPA, dwa rejestry skanera, przepływy danych. |
+| [Architecture](Architecture) | Orkiestrator Express + 37 modułów tras, SPA, dwa rejestry skanera, przepływy danych. |
 | [Features](Features) | Każdy widok `#/` i wspierające go trasy API. |
 | [API-Reference](API-Reference) | Powierzchnia REST + SSE pogrupowana modułami. |
 | [Scanner-Providers](Scanner-Providers) | 74 adaptery EN + 5 źródeł RU, jak dodać nowy. |

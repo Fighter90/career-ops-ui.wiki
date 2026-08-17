@@ -25,7 +25,7 @@ The UI ships in **17 locales**: `en, es, pt-BR, ko, ja, ru, zh-CN, zh-TW, fr, pl
 
 Touches, in one PR: the new locale file · the assembler's `LANGS`/`TABLES` · `i18n.js` `LANGS` + `detect()` · the `<script>` order in `public/index.html` · `tests/helpers/i18n-vm.mjs` `I18N_LANGS` · `tools/i18n-audit.mjs` · `scripts/check-changelog-parity.mjs` · then the snapshot. If the locale is RTL, also `RTL_LANGS` + CSS mirroring.
 
-## Help bundles (31 H2 / 113 H3)
+## Help bundles (31 H2 / 119 H3)
 
 The in-app help guide lives at `docs/help/<lang>.md`, fully translated in all 17 locales and served by `GET /api/help/:lang` (fallback to `en`). Structure parity is **test-gated**:
 

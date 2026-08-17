@@ -2,7 +2,7 @@
 
 **En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter90/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
 
-> Aktuel udgivelse: **v1.197.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 79 scanner-adaptere · 32 rutemoduler · 17 sprog i grænsefladen · 2527 enhedstests.
+> Aktuel udgivelse: **v1.209.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 79 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 2625 enhedstests.
 >
 > _Uofficiel UI — ikke tilknyttet eller godkendt af career-ops / santifer._
 
@@ -30,7 +30,7 @@ CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visu
 | Side | Indhold |
 |---|---|
 | [Getting-Started](Getting-Started) | Krav, installation, opstart, hvordan forældreprojektet findes. |
-| [Architecture](Architecture) | Express-orkestrator + 32 rutemoduler, SPA'en, de to scanner-registre, datastrømme. |
+| [Architecture](Architecture) | Express-orkestrator + 37 rutemoduler, SPA'en, de to scanner-registre, datastrømme. |
 | [Features](Features) | Hver `#/`-visning og de API-ruter, der understøtter den. |
 | [API-Reference](API-Reference) | REST + SSE-fladen grupperet efter modul. |
 | [Scanner-Providers](Scanner-Providers) | De 74 EN-adaptere + 5 RU-kilder, og hvordan man tilføjer en ny. |

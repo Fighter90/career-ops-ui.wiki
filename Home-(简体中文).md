@@ -2,7 +2,7 @@
 
 **为 AI 求职流水线 [career-ops](https://github.com/Fighter90/career-ops) 打造的简洁文档风格 Web 界面。** 在一个浏览器标签页中完成搜索、评估、深度调研、投递和追踪每一个职位。
 
-> 当前版本：**v1.197.0** · Node ≥ 18 · Express 4 + 原生 JS SPA · 79 个扫描适配器 · 32 个路由模块 · 17 种界面语言 · 2527 个单元测试。
+> 当前版本：**v1.209.0** · Node ≥ 18 · Express 4 + 原生 JS SPA · 79 个扫描适配器 · 37 个路由模块 · 17 种界面语言 · 2625 个单元测试。
 >
 > _非官方界面 — 与 career-ops / santifer 无隶属或背书关系。_
 
@@ -30,7 +30,7 @@ CLI 继续负责斜杠命令模式和表单填写；SPA 则在同一份数据之
 | 页面 | 内容 |
 |---|---|
 | [Getting-Started](Getting-Started) | 环境要求、安装、启动、如何定位父项目。 |
-| [Architecture](Architecture) | Express 编排器 + 32 个路由模块、SPA、双扫描注册表、数据流。 |
+| [Architecture](Architecture) | Express 编排器 + 37 个路由模块、SPA、双扫描注册表、数据流。 |
 | [Features](Features) | 每个 `#/` 视图及其背后的 API 路由。 |
 | [API-Reference](API-Reference) | 按模块分组的 REST + SSE 接口。 |
 | [Scanner-Providers](Scanner-Providers) | 74 个国际适配器 + 5 个俄区来源，及新增方法。 |

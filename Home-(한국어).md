@@ -2,7 +2,7 @@
 
 **AI 구직 파이프라인 [career-ops](https://github.com/Fighter90/career-ops)를 위한 깔끔한 문서 스타일 웹 인터페이스.** 하나의 브라우저 탭에서 모든 공고를 검색하고, 평가하고, 심층 조사하고, 지원하고, 추적하세요.
 
-> 현재 릴리스: **v1.197.0** · Node ≥ 18 · Express 4 + 바닐라 JS SPA · 스캐너 어댑터 79개 · 라우트 모듈 32개 · UI 로케일 17개 · 단위 테스트 2527개.
+> 현재 릴리스: **v1.209.0** · Node ≥ 18 · Express 4 + 바닐라 JS SPA · 스캐너 어댑터 79개 · 라우트 모듈 37개 · UI 로케일 17개 · 단위 테스트 2625개.
 >
 > _비공식 UI — career-ops / santifer와 제휴하거나 보증받지 않았습니다._
 
@@ -30,7 +30,7 @@
 | 페이지 | 내용 |
 |---|---|
 | [Getting-Started](Getting-Started) | 요구 사항, 설치, 실행, 상위 프로젝트 탐색 방식. |
-| [Architecture](Architecture) | Express 오케스트레이터 + 라우트 모듈 32개, SPA, 두 개의 스캐너 레지스트리, 데이터 흐름. |
+| [Architecture](Architecture) | Express 오케스트레이터 + 라우트 모듈 37개, SPA, 두 개의 스캐너 레지스트리, 데이터 흐름. |
 | [Features](Features) | 모든 `#/` 뷰와 이를 지원하는 API 라우트. |
 | [API-Reference](API-Reference) | 모듈별로 정리한 REST + SSE 표면. |
 | [Scanner-Providers](Scanner-Providers) | EN 어댑터 74개 + RU 소스 5개, 새 어댑터 추가 방법. |
