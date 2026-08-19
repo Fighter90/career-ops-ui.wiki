@@ -2,7 +2,7 @@
 
 **Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
-> Güncel sürüm: **v1.210.0** · Node ≥ 18 · Express 4 + saf JS SPA · 80 tarayıcı adaptörü · 37 rota modülü · 17 arayüz dili · 2643 birim testi.
+> Güncel sürüm: **v1.210.1** · Node ≥ 18 · Express 4 + saf JS SPA · 80 tarayıcı adaptörü · 37 rota modülü · 17 arayüz dili · 2644 birim testi.
 >
 > _Resmî olmayan arayüz — career-ops / santifer ile bağlantılı değildir ve onlar tarafından onaylanmamıştır._
 

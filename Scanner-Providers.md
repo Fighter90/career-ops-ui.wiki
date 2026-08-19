@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.210.0** the scanner ships **80 adapters — 75 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.210.1** the scanner ships **80 adapters — 75 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
@@ -88,7 +88,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `themuse` | The Muse | board-wide | |
 | `echojobs` | EchoJobs | board-wide | v1.118.0; hybrid roles kept distinct from remote ("City · Hybrid", never collapsed to Remote) — v1.130.0 |
 | `larajobs` | LaraJobs | board-wide | RSS — v1.118.0 |
-| `senjob` | Senjob | board-wide | senjob.com listing (Senegal — the scanner's first African source), HTML-parsed in-process, host-pinned; throws on a broken listing page rather than reporting an empty board — v1.210.0 |
+| `senjob` | Senjob | board-wide | senjob.com listing (Senegal — the scanner's first African source), HTML-parsed in-process, host-pinned; throws on a broken listing page rather than reporting an empty board — v1.210.1 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |
