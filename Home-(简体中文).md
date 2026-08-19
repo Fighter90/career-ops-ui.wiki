@@ -2,7 +2,7 @@
 
 **为 AI 求职流水线 [career-ops](https://github.com/Fighter90/career-ops) 打造的简洁文档风格 Web 界面。** 在一个浏览器标签页中完成搜索、评估、深度调研、投递和追踪每一个职位。
 
-> 当前版本：**v1.209.0** · Node ≥ 18 · Express 4 + 原生 JS SPA · 79 个扫描适配器 · 37 个路由模块 · 17 种界面语言 · 2625 个单元测试。
+> 当前版本：**v1.210.0** · Node ≥ 18 · Express 4 + 原生 JS SPA · 80 个扫描适配器 · 37 个路由模块 · 17 种界面语言 · 2643 个单元测试。
 >
 > _非官方界面 — 与 career-ops / santifer 无隶属或背书关系。_
 
@@ -14,7 +14,7 @@ CLI 继续负责斜杠命令模式和表单填写；SPA 则在同一份数据之
 
 ## 核心能力
 
-- **零 Token 门户扫描** — 79 个自注册适配器（74 个国际 + 5 个俄区）直接调用公开招聘 API，无任何 LLM 成本。
+- **零 Token 门户扫描** — 80 个自注册适配器（75 个国际 + 5 个俄区）直接调用公开招聘 API，无任何 LLM 成本。
 - **职位评估与报告** — 五维加整体综合评分 0.0–5.0 评分标准、公司深度调研、PDF/DOCX 简历生成。
 - **投递追踪器** — 完整漏斗，包含正式的 `Hired` 状态与「拿到工作」横幅。
 - **CV Studio** — 保持个人语气的改写、针对 JD 定制的简历 + 求职信、简历诊断、浏览器内 PII 脱敏。
@@ -33,7 +33,7 @@ CLI 继续负责斜杠命令模式和表单填写；SPA 则在同一份数据之
 | [Architecture](Architecture) | Express 编排器 + 37 个路由模块、SPA、双扫描注册表、数据流。 |
 | [Features](Features) | 每个 `#/` 视图及其背后的 API 路由。 |
 | [API-Reference](API-Reference) | 按模块分组的 REST + SSE 接口。 |
-| [Scanner-Providers](Scanner-Providers) | 74 个国际适配器 + 5 个俄区来源，及新增方法。 |
+| [Scanner-Providers](Scanner-Providers) | 75 个国际适配器 + 5 个俄区来源，及新增方法。 |
 | [Security](Security) | CSP、SSRF 防护、XSS 边界、限流。 |
 | [Testing-and-QA](Testing-and-QA) | 测试金字塔、CI 门禁、QA 方法论。 |
 | [Localization](Localization) | 16 种语言、词典文件、RTL、帮助一致性。 |

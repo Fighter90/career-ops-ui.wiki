@@ -2,7 +2,7 @@
 
 **AI 求職パイプライン [career-ops](https://github.com/Fighter90/career-ops) のためのクリーンなドキュメントスタイル Web インターフェース。** 1つのブラウザタブで、求人の検索・評価・深掘り調査・応募・追跡をすべて行えます。
 
-> 最新リリース: **v1.209.0** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 79 個 · ルートモジュール 37 個 · UI ロケール 17 言語 · ユニットテスト 2625 件。
+> 最新リリース: **v1.210.0** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 80 個 · ルートモジュール 37 個 · UI ロケール 17 言語 · ユニットテスト 2643 件。
 >
 > _非公式 UI — career-ops / santifer とは提携しておらず、承認も受けていません。_
 
@@ -14,7 +14,7 @@
 
 ## 主な機能
 
-- **トークンゼロのポータルスキャン** — 自己登録型アダプター 79 個（EN 74 + RU 5）が公開求人ボード API を直接呼び出し、LLM コストはかかりません。
+- **トークンゼロのポータルスキャン** — 自己登録型アダプター 80 個（EN 75 + RU 5）が公開求人ボード API を直接呼び出し、LLM コストはかかりません。
 - **求人評価とレポート** — 6 次元 0.0–5.0 ルーブリック評価、企業の深掘りリサーチ、PDF/DOCX 履歴書生成。
 - **応募トラッカー** — 正式な `Hired` ステータスと内定バナーを備えたフルファネル。
 - **CV Studio** — 自分の声に合わせたリライト、JD に合わせた CV + カバーレター、履歴書診断、ブラウザ内 PII マスキング。
@@ -33,7 +33,7 @@
 | [Architecture](Architecture) | Express オーケストレーター + 37 ルートモジュール、SPA、2 つのスキャナーレジストリ、データフロー。 |
 | [Features](Features) | すべての `#/` ビューとそれを支える API ルート。 |
 | [API-Reference](API-Reference) | モジュール別にまとめた REST + SSE サーフェス。 |
-| [Scanner-Providers](Scanner-Providers) | EN アダプター 74 個 + RU ソース 5 個、追加方法。 |
+| [Scanner-Providers](Scanner-Providers) | EN アダプター 75 個 + RU ソース 5 個、追加方法。 |
 | [Security](Security) | CSP、SSRF ガード、XSS 境界、レート制限。 |
 | [Testing-and-QA](Testing-and-QA) | テストピラミッド、CI ゲート、QA 方法論。 |
 | [Localization](Localization) | 16 ロケール、辞書ファイル、RTL、ヘルプのパリティ。 |
