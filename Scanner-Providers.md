@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.211.0** the scanner ships **81 adapters — 76 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.212.0** the scanner ships **81 adapters — 76 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
@@ -86,7 +86,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `glints` | Glints | board-wide | SE Asia |
 | `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ |
 | `themuse` | The Muse | board-wide | |
-| `echojobs` | EchoJobs | board-wide | v1.118.0; hybrid roles kept distinct from remote ("City · Hybrid", never collapsed to Remote) — v1.130.0 |
+| `jobbankca` | Job Bank (Canada) | board-wide | jobbank.gc.ca public ATOM feed (Canada's federal national employment service); host-pinned SSRF guard, config-driven keywords with a profile-target fallback — v1.212.0 |
 | `larajobs` | LaraJobs | board-wide | RSS — v1.118.0 |
 | `senjob` | Senjob | board-wide | senjob.com listing (Senegal — the scanner's first African source), HTML-parsed in-process, host-pinned; throws on a broken listing page rather than reporting an empty board — v1.210.0 |
 | `yourator` | Yourator | board-wide | yourator.co/api/v4/jobs JSON API (Taiwan tech/digital); walks every page; employer ATS link emitted (display-only), API host-pinned — v1.211.0 |
