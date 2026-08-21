@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.212.0** the scanner ships **81 adapters — 76 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.212.1** the scanner ships **81 adapters — 76 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
