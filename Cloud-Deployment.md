@@ -28,7 +28,7 @@ career-ops is CLI-agnostic, so there are three honest options:
 
 - **Your Claude subscription** — install the **Claude Code** CLI on the box and `claude login` with your Pro/Max plan. The parent's agent runs then use your subscription (no per-token API bill).
 - **Hermes** — run `hermes gateway` on the same box (OpenAI-compatible API at `http://127.0.0.1:8642/v1`) and set `HERMES_API_KEY` in **App settings**. career-ops-ui's live evaluations route through it (last in the auto provider order).
-- **API keys** — set any of the seven providers (Anthropic → Gemini → OpenAI → Qwen → OpenRouter → GitHub Models → Hermes) in the parent `.env`, and the ⚡ live actions work headlessly.
+- **API keys** — set any of the sixteen providers (Anthropic → Gemini → OpenAI → Qwen → OpenRouter → GitHub Models → Hermes → DeepSeek → GLM (Z.ai) → Kimi (Moonshot) → MiniMax → Mistral → Grok (xAI) → Together → Fireworks → Ollama) in the parent `.env`, and the ⚡ live actions work headlessly.
 
 You can **mix** them: a Claude subscription for the parent's heavy agent work, and a cheap or local provider for the viewer's quick evaluations.
 

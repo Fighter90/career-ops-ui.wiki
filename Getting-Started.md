@@ -6,7 +6,7 @@ career-ops-ui is a **dashboard on top of** [`Fighter90/career-ops`](https://gith
 
 - **Node ≥ 18** (`engines.node: ">=18"`). Built-ins are imported with the `node:` prefix.
 - The **parent `career-ops` project** on disk (for real data). For development/tests you can point at a throwaway root — see [[Testing and QA|Testing-and-QA]].
-- **Optional:** one LLM provider API key (Anthropic / Gemini / OpenAI / Qwen / OpenRouter / GitHub Models) for the ⚡ live features. Without a key, live actions fall back to a copy-paste prompt.
+- **Optional:** one LLM provider API key (Anthropic / Gemini / OpenAI / Qwen / OpenRouter / GitHub Models / Hermes / DeepSeek / GLM (Z.ai) / Kimi / MiniMax / Mistral / Grok / Together / Fireworks / Ollama) for the ⚡ live features. Without a key, live actions fall back to a copy-paste prompt.
 - **Optional:** Playwright installed in the parent's `node_modules` for PDF generation and liveness checks.
 
 Production runtime dependencies are intentionally minimal: `express`, `js-yaml`, `multer`. No bundler, no transpiler, no TypeScript.
