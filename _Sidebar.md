@@ -5,6 +5,9 @@
 - [[Features]]
 - [[Troubleshooting & FAQ|Troubleshooting-FAQ]]
 
+**Integrations**
+- [[OpenWorker Coworker|OpenWorker-Coworker]]
+
 **Reference**
 - [[Architecture]]
 - [[API Reference|API-Reference]]

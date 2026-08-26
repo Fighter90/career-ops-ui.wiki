@@ -52,6 +52,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 - **The CareerOps Manifesto:** https://career-ops.org/manifesto — the practice this toolchain implements (surfaced in-app since v1.120.0: sidebar-footer link + help §29)
 - **Methodology:** https://career-ops.org/methodology — how career-ops scores job listings (five dimensions plus the global score, the 4.0 threshold); localized summary at https://cvstart.org/methodology/
 - **Docs:** https://career-ops.org/docs — quick start, FAQ, modes reference, glossary
+- **OpenWorker coworker:** [[OpenWorker Coworker|OpenWorker-Coworker]] — run the whole job search (and launch this dashboard) from [OpenWorker](https://github.com/andrewyng/openworker); repo at https://github.com/Fighter90/career-ops-coworker
 
 ## Languages
 
