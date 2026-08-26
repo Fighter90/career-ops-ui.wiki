@@ -21,11 +21,19 @@ Working inside your `career-ops` project folder, the coworker:
 
 ## Install (summary)
 
-1. Install [OpenWorker](https://openworker.com) + a model key (Anthropic / OpenAI / Google / Ollama).
-2. Have a `career-ops` project folder set up (`cv.md`, `config/profile.yml`, `portals.yml`).
-3. In OpenWorker: **New coworker → Import** → `career-ops.md`; open a **Job-Search Coworker** session and pick your `career-ops` folder.
+**One command** sets up the pipeline the coworker drives — idempotent and non-destructive, so an already-installed `career-ops` project or `web-ui` dashboard is detected and reused, never overwritten:
 
-Full instructions, connectors, safety model, and troubleshooting live in the coworker repo's [help guide](https://github.com/Fighter90/career-ops-coworker/tree/main/help).
+```bash
+curl -fsSL https://raw.githubusercontent.com/Fighter90/career-ops-coworker/main/install.sh | bash
+```
+
+Then install [OpenWorker](https://openworker.com) + a model key (Anthropic / OpenAI / Google / Ollama) and add the persona from its **Install a coworker** panel, any of three ways:
+
+1. **GitHub URL** — paste `https://github.com/Fighter90/career-ops-coworker`. (OpenWorker clones the repo and installs the persona; the coworker repo keeps `career-ops.md` as its only top-level `.md` so this repo-install path works.)
+2. **.zip** — download `career-ops-coworker.zip` from the coworker repo's [Releases](https://github.com/Fighter90/career-ops-coworker/releases).
+3. **Import / folder** — pick the `career-ops.md` file (or point the folder option at a local clone).
+
+The coworker lands **disabled pending your consent**; approve it, open a **Job-Search Coworker** session, and pick your `career-ops` folder (which holds `cv.md`, `config/profile.yml`, `portals.yml`). Full instructions, connectors, safety model, and troubleshooting live in the coworker repo's [help guide](https://github.com/Fighter90/career-ops-coworker/tree/main/help).
 
 ## How it relates to career-ops-ui
 
@@ -35,4 +43,4 @@ Full instructions, connectors, safety model, and troubleshooting live in the cow
 
 ## Verified
 
-Installable against OpenWorker's own `parse_manifest` / `load_manifest_file` loader (id slug, permission mode, catalog tool ids `files/search/shell/todo`, and the `recommends ⊆ connectors` grant rule); the scanner is verified to pull live vacancies and the dashboard to launch on `127.0.0.1:4317`.
+Installable against OpenWorker's own `parse_manifest` / `load_manifest_file` loader (id slug, permission mode, catalog tool ids `files/search/shell/todo`, and the `recommends ⊆ connectors` grant rule) **and against its repo installer** (`install_from_git` → `install_from_dir`), so the **GitHub-URL, folder, and `.zip`** paths all install cleanly — not just the single-file import. The scanner is verified to pull live vacancies and the dashboard to launch on `127.0.0.1:4317`.
