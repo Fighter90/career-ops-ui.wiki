@@ -1,8 +1,10 @@
 # career-ops-ui
 
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+
 **為 AI 求職管線 [career-ops](https://github.com/Fighter90/career-ops) 打造的簡潔文件風格 Web 介面。** 在單一瀏覽器分頁中完成搜尋、評估、深入研究、投遞與追蹤每一個職缺。
 
-> 目前版本：**v1.224.0** · Node ≥ 18 · Express 4 + 原生 JS SPA · 83 個掃描配接器 · 37 個路由模組 · 17 種介面語言 · 2784 個單元測試。
+> 目前版本：**v1.225.0** · Node ≥ 18 · Express 4 + 原生 JS SPA · 83 個掃描配接器 · 37 個路由模組 · 17 種介面語言 · 2784 個單元測試。
 >
 > _非官方介面 — 與 career-ops / santifer 無隸屬或背書關係。_
 

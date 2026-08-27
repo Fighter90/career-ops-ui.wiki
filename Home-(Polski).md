@@ -1,8 +1,10 @@
 # career-ops-ui
 
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+
 **Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter90/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
 
-> Aktualne wydanie: **v1.224.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 83 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 2784 testów jednostkowych.
+> Aktualne wydanie: **v1.225.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 83 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 2784 testów jednostkowych.
 >
 > _Nieoficjalny interfejs — bez powiązań i bez rekomendacji career-ops / santifer._
 

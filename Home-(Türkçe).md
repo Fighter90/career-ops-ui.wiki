@@ -1,8 +1,10 @@
 # career-ops-ui
 
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+
 **Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
-> Güncel sürüm: **v1.224.0** · Node ≥ 18 · Express 4 + saf JS SPA · 83 tarayıcı adaptörü · 37 rota modülü · 17 arayüz dili · 2784 birim testi.
+> Güncel sürüm: **v1.225.0** · Node ≥ 18 · Express 4 + saf JS SPA · 83 tarayıcı adaptörü · 37 rota modülü · 17 arayüz dili · 2784 birim testi.
 >
 > _Resmî olmayan arayüz — career-ops / santifer ile bağlantılı değildir ve onlar tarafından onaylanmamıştır._
 

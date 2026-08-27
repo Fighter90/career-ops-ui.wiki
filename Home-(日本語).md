@@ -1,8 +1,10 @@
 # career-ops-ui
 
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+
 **AI 求職パイプライン [career-ops](https://github.com/Fighter90/career-ops) のためのクリーンなドキュメントスタイル Web インターフェース。** 1つのブラウザタブで、求人の検索・評価・深掘り調査・応募・追跡をすべて行えます。
 
-> 最新リリース: **v1.224.0** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 83 個 · ルートモジュール 37 個 · UI ロケール 17 言語 · ユニットテスト 2784 件。
+> 最新リリース: **v1.225.0** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 83 個 · ルートモジュール 37 個 · UI ロケール 17 言語 · ユニットテスト 2784 件。
 >
 > _非公式 UI — career-ops / santifer とは提携しておらず、承認も受けていません。_
 

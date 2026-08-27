@@ -1,8 +1,10 @@
 # career-ops-ui
 
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+
 **Чистый веб-интерфейс в документационном стиле для AI-пайплайна поиска работы [career-ops](https://github.com/Fighter90/career-ops).** Ищите, оценивайте, исследуйте, откликайтесь и отслеживайте каждую вакансию в одной вкладке браузера.
 
-> Текущий релиз: **v1.224.0** · Node ≥ 18 · Express 4 + SPA на ванильном JS · 83 адаптеров сканера · 37 модуль маршрутов · 17 локалей интерфейса · 2784 юнит-тестов.
+> Текущий релиз: **v1.225.0** · Node ≥ 18 · Express 4 + SPA на ванильном JS · 83 адаптеров сканера · 37 модуль маршрутов · 17 локалей интерфейса · 2784 юнит-тестов.
 >
 > _Неофициальный UI — не аффилирован с career-ops / santifer и не одобрен ими._
 

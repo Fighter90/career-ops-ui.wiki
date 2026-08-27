@@ -1,8 +1,10 @@
 # career-ops-ui
 
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+
 **En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter90/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
 
-> Aktuel udgivelse: **v1.224.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 83 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 2784 enhedstests.
+> Aktuel udgivelse: **v1.225.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 83 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 2784 enhedstests.
 >
 > _Uofficiel UI — ikke tilknyttet eller godkendt af career-ops / santifer._
 

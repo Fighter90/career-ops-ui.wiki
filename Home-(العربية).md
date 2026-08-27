@@ -1,8 +1,10 @@
 # career-ops-ui
 
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+
 **واجهة ويب نظيفة بأسلوب التوثيق لخط أنابيب البحث عن عمل بالذكاء الاصطناعي [career-ops](https://github.com/Fighter90/career-ops).** ابحث، وقيِّم، وتعمّق في البحث، وقدِّم، وتتبَّع كل عرض عمل من علامة تبويب متصفح واحدة.
 
-> الإصدار الحالي: **v1.224.0** · Node ≥ 18 · Express 4 + تطبيق صفحة واحدة بجافاسكريبت خام · 83 محوِّل مسح · 37 وحدة مسارات · 17 لغة للواجهة · 2784 اختبار وحدة.
+> الإصدار الحالي: **v1.225.0** · Node ≥ 18 · Express 4 + تطبيق صفحة واحدة بجافاسكريبت خام · 83 محوِّل مسح · 37 وحدة مسارات · 17 لغة للواجهة · 2784 اختبار وحدة.
 >
 > _واجهة غير رسمية — غير تابعة لـ career-ops / santifer وغير معتمدة منهما._
 
