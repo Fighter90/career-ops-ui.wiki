@@ -1,10 +1,10 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.svg" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
 **Eine klare Weboberfläche im Dokumentationsstil für die KI-Jobsuche-Pipeline [career-ops](https://github.com/Fighter90/career-ops).** Suchen, bewerten, tiefgehend recherchieren, bewerben und jede Stelle verfolgen — alles in einem einzigen Browser-Tab.
 
-> Aktuelles Release: **v1.225.0** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 83 Scanner-Adapter · 37 Routenmodule · 17 UI-Sprachen · 2784 Unit-Tests.
+> Aktuelles Release: **v1.225.1** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 83 Scanner-Adapter · 37 Routenmodule · 17 UI-Sprachen · 2784 Unit-Tests.
 >
 > _Inoffizielle Oberfläche — nicht mit career-ops / santifer verbunden und nicht von ihnen unterstützt._
 
