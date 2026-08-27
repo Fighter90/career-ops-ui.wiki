@@ -4,7 +4,7 @@
 
 **En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter90/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
 
-> Aktuel udgivelse: **v1.225.1** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 83 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 2784 enhedstests.
+> Aktuel udgivelse: **v1.226.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 83 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 2818 enhedstests.
 >
 > _Uofficiel UI — ikke tilknyttet eller godkendt af career-ops / santifer._
 
@@ -16,7 +16,7 @@ CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visu
 
 ## Nøglefunktioner
 
-- **Portalscanning uden tokens** — 83 selvregistrerende adaptere (78 EN + 5 RU, herunder det nordiske The Hub) kalder offentlige jobboard-API'er direkte, uden LLM-omkostninger.
+- **Portalscanning uden tokens** — 83 selvregistrerende adaptere (80 EN + 5 RU, herunder det nordiske The Hub) kalder offentlige jobboard-API'er direkte, uden LLM-omkostninger.
 - **Jobevaluering og rapporter** — seksdimensionel 0.0–5.0-rubrik, dybdegående virksomhedsresearch, CV-generering i PDF/DOCX.
 - **Ansøgningstracker** — komplet tragt med den kanoniske `Hired`-status og et «job i hus»-banner.
 - **CV Studio** — omskrivning i din egen stemme, CV + følgebrev tilpasset opslaget, CV-diagnostik, maskering af persondata direkte i browseren.
@@ -35,7 +35,7 @@ CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visu
 | [Architecture](Architecture) | Express-orkestrator + 37 rutemoduler, SPA'en, de to scanner-registre, datastrømme. |
 | [Features](Features) | Hver `#/`-visning og de API-ruter, der understøtter den. |
 | [API-Reference](API-Reference) | REST + SSE-fladen grupperet efter modul. |
-| [Scanner-Providers](Scanner-Providers) | De 78 EN-adaptere + 5 RU-kilder, og hvordan man tilføjer en ny. |
+| [Scanner-Providers](Scanner-Providers) | De 80 EN-adaptere + 5 RU-kilder, og hvordan man tilføjer en ny. |
 | [Security](Security) | CSP, SSRF-beskyttelse, XSS-grænser, hastighedsbegrænsning. |
 | [Testing-and-QA](Testing-and-QA) | Testpyramide, CI-gates, QA-metodik. |
 | [Localization](Localization) | 16 sprog, ordbogsfiler, RTL, hjælpe-paritet. |

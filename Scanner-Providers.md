@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.221.0** the scanner ships **83 adapters — 78 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.221.0** the scanner ships **85 adapters — 80 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
@@ -92,6 +92,8 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `senjob` | Senjob | board-wide | senjob.com listing (Senegal — the scanner's first African source), HTML-parsed in-process, host-pinned; throws on a broken listing page rather than reporting an empty board — v1.210.0 |
 | `yourator` | Yourator | board-wide | yourator.co/api/v4/jobs JSON API (Taiwan tech/digital); walks every page; employer ATS link emitted (display-only), API host-pinned — v1.211.0 |
 | `torre` | Torre | board-wide | search.torre.co/opportunities/_search POST/JSON opportunity search (pan-LatAm remote roles, torre.ai); host-pinned HTTPS + redirect:error, single capped 20-row request (the API cannot page), configure `search` (+ `experience`) and optional `remote_only` — v1.221.0 |
+| `itviec` | ITviec | board-wide | itviec.com HTML listing scrape (Vietnamese tech board); host-pinned HTTPS + per-company fail-soft; configure `search`/`location` — v1.226.0 |
+| `careerviet` | CareerViet | board-wide | careerviet.vn HTML listing scrape (broad Vietnamese board); host-pinned HTTPS + page caps — v1.226.0 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |

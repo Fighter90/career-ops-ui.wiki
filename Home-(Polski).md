@@ -4,7 +4,7 @@
 
 **Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter90/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
 
-> Aktualne wydanie: **v1.225.1** · Node ≥ 18 · Express 4 + SPA w czystym JS · 83 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 2784 testów jednostkowych.
+> Aktualne wydanie: **v1.226.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 83 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 2818 testów jednostkowych.
 >
 > _Nieoficjalny interfejs — bez powiązań i bez rekomendacji career-ops / santifer._
 
@@ -16,7 +16,7 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 
 ## Kluczowe możliwości
 
-- **Skanowanie portali bez tokenów** — 83 samorejestrujących się adapterów (78 EN + 5 RU, w tym polskie boardy JustJoin.it, NoFluffJobs, SolidJobs) odpytuje publiczne API job boardów bezpośrednio, bez kosztów LLM.
+- **Skanowanie portali bez tokenów** — 83 samorejestrujących się adapterów (80 EN + 5 RU, w tym polskie boardy JustJoin.it, NoFluffJobs, SolidJobs) odpytuje publiczne API job boardów bezpośrednio, bez kosztów LLM.
 - **Ocena ofert i raporty** — sześciowymiarowa rubryka 0.0–5.0, dogłębny research firm, generowanie CV w PDF/DOCX.
 - **Tracker aplikacji** — pełny lejek z kanonicznym statusem `Hired` i banerem „praca zdobyta".
 - **CV Studio** — przepisywanie w Twoim stylu, CV + list motywacyjny dopasowane do oferty, diagnostyka CV, maskowanie danych osobowych w przeglądarce.
