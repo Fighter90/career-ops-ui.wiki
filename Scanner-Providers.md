@@ -1,17 +1,17 @@
 # Scanner Providers
 
-As of **v1.221.0** the scanner ships **85 adapters — 80 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+As of **v1.227.0** the scanner ships **85 adapters — 80 EN-region + 5 RU**. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 77` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 80` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (77)
+## EN adapters (80)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
@@ -84,7 +84,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `landingjobs` | Landing.jobs | board-wide | |
 | `getonbrd` | Get on Board | board-wide | LatAm |
 | `glints` | Glints | board-wide | SE Asia |
-| `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ |
+| `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ / HK — SEEK v5 JobSearch API (`/api/jobsearch/v5/search`). One adapter, many markets: pick with `siteKey` — `ID-Main` (id.jobstreet.com), `SG-Main`, `MY-Main`, and `HK-Main` (**hk.jobsdb.com** — Hong Kong keeps the JobsDB brand on the same SEEK platform). Migrated off the retired chalice-search v4 endpoint — v1.227.0 |
 | `themuse` | The Muse | board-wide | |
 | `jobbankca` | Job Bank (Canada) | board-wide | jobbank.gc.ca public ATOM feed (Canada's federal national employment service); host-pinned SSRF guard, config-driven keywords with a profile-target fallback — v1.212.0 |
 | `mycareersfuture` | MyCareersFuture | board-wide | api.mycareersfuture.gov.sg public search API (Singapore's national job bank); POST + query-string pagination, host-pinned, config-driven keywords with a profile-target fallback — v1.213.0 |
@@ -92,8 +92,8 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `senjob` | Senjob | board-wide | senjob.com listing (Senegal — the scanner's first African source), HTML-parsed in-process, host-pinned; throws on a broken listing page rather than reporting an empty board — v1.210.0 |
 | `yourator` | Yourator | board-wide | yourator.co/api/v4/jobs JSON API (Taiwan tech/digital); walks every page; employer ATS link emitted (display-only), API host-pinned — v1.211.0 |
 | `torre` | Torre | board-wide | search.torre.co/opportunities/_search POST/JSON opportunity search (pan-LatAm remote roles, torre.ai); host-pinned HTTPS + redirect:error, single capped 20-row request (the API cannot page), configure `search` (+ `experience`) and optional `remote_only` — v1.221.0 |
-| `itviec` | ITviec | board-wide | itviec.com HTML listing scrape (Vietnamese tech board); host-pinned HTTPS + per-company fail-soft; configure `search`/`location` — v1.226.0 |
-| `careerviet` | CareerViet | board-wide | careerviet.vn HTML listing scrape (broad Vietnamese board); host-pinned HTTPS + page caps — v1.226.0 |
+| `itviec` | ITviec | board-wide | itviec.com HTML listing scrape (Vietnamese tech board); host-pinned HTTPS + per-company fail-soft; configure `search`/`location` — v1.227.0 |
+| `careerviet` | CareerViet | board-wide | careerviet.vn HTML listing scrape (broad Vietnamese board); host-pinned HTTPS + page caps — v1.227.0 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |

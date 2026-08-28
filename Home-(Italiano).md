@@ -4,7 +4,7 @@
 
 **Un'interfaccia web pulita, in stile documentazione, per la pipeline di ricerca lavoro con IA [career-ops](https://github.com/Fighter90/career-ops).** Cerca, valuta, approfondisci, candidati e tieni traccia di ogni offerta da un'unica scheda del browser.
 
-> Versione attuale: **v1.226.0** · Node ≥ 18 · Express 4 + SPA in JavaScript vanilla · 83 adattatori di scansione · 37 moduli di route · 17 lingue dell'interfaccia · 2818 test unitari.
+> Versione attuale: **v1.227.0** · Node ≥ 18 · Express 4 + SPA in JavaScript vanilla · 85 adattatori di scansione · 37 moduli di route · 17 lingue dell'interfaccia · 2837 test unitari.
 >
 > _Interfaccia non ufficiale — non affiliata né approvata da career-ops / santifer._
 
@@ -16,7 +16,7 @@ La CLI resta responsabile dei comandi slash e della compilazione dei moduli; la 
 
 ## Capacità principali
 
-- **Scansione dei portali a zero token** — 83 adattatori auto-registrati (80 EN + 5 RU) interrogano direttamente le API pubbliche delle job board, senza costi LLM.
+- **Scansione dei portali a zero token** — 85 adattatori auto-registrati (80 EN + 5 RU) interrogano direttamente le API pubbliche delle job board, senza costi LLM.
 - **Valutazione delle offerte e report** — rubrica a 6 dimensioni (0.0–5.0), ricerca approfondita sulle aziende, CV in PDF/DOCX.
 - **Tracker delle candidature** — funnel completo con lo stato canonico `Hired` e il banner «lavoro ottenuto».
 - **CV Studio** — riscrittura con la tua voce, CV + lettera di presentazione su misura per l'annuncio, diagnostica del CV, mascheramento dei dati personali nel browser.
@@ -35,7 +35,7 @@ La CLI resta responsabile dei comandi slash e della compilazione dei moduli; la 
 | [Architecture](Architecture) | Orchestratore Express + 37 moduli di route, la SPA, i due registri dello scanner, i flussi di dati. |
 | [Features](Features) | Ogni vista `#/` e le route API che la supportano. |
 | [API-Reference](API-Reference) | La superficie REST + SSE raggruppata per modulo. |
-| [Scanner-Providers](Scanner-Providers) | I 77 adattatori EN + 5 fonti RU, come aggiungerne uno. |
+| [Scanner-Providers](Scanner-Providers) | I 80 adattatori EN + 5 fonti RU, come aggiungerne uno. |
 | [Security](Security) | CSP, protezione SSRF, confini XSS, rate limiting. |
 | [Testing-and-QA](Testing-and-QA) | Piramide dei test, gate CI, metodologia QA. |
 | [Localization](Localization) | 16 lingue, file dizionario, RTL, parità della guida. |

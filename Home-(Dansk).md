@@ -4,7 +4,7 @@
 
 **En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter90/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
 
-> Aktuel udgivelse: **v1.226.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 83 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 2818 enhedstests.
+> Aktuel udgivelse: **v1.227.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 85 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 2837 enhedstests.
 >
 > _Uofficiel UI — ikke tilknyttet eller godkendt af career-ops / santifer._
 
@@ -16,7 +16,7 @@ CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visu
 
 ## Nøglefunktioner
 
-- **Portalscanning uden tokens** — 83 selvregistrerende adaptere (80 EN + 5 RU, herunder det nordiske The Hub) kalder offentlige jobboard-API'er direkte, uden LLM-omkostninger.
+- **Portalscanning uden tokens** — 85 selvregistrerende adaptere (80 EN + 5 RU, herunder det nordiske The Hub) kalder offentlige jobboard-API'er direkte, uden LLM-omkostninger.
 - **Jobevaluering og rapporter** — seksdimensionel 0.0–5.0-rubrik, dybdegående virksomhedsresearch, CV-generering i PDF/DOCX.
 - **Ansøgningstracker** — komplet tragt med den kanoniske `Hired`-status og et «job i hus»-banner.
 - **CV Studio** — omskrivning i din egen stemme, CV + følgebrev tilpasset opslaget, CV-diagnostik, maskering af persondata direkte i browseren.
