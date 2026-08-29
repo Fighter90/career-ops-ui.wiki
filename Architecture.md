@@ -88,3 +88,11 @@ RU sources additionally need a `RU_DISPATCH` row in `ru-scanner.mjs`. See [[Scan
 2. CSP excludes `'unsafe-inline'`/`'unsafe-eval'` from `script-src`.
 3. Writes to the parent are explicit user actions only.
 4. Sanitizers are never duplicated — one `isValidJobUrl`, one `stripDangerousMarkdown`, one `sanitizeJobDescription`.
+
+> **Scanner memory (v1.227.5).** `ru-scanner` deduplicates and filters **per query**, not at the
+> end of the run. The query list is deliberately full of near-synonyms, so the same vacancy comes
+> back once per query; accumulating every raw hit — descriptions included — peaked at 742 MB on a
+> 21-query run against the server's 490 MB Node heap cap and OOM-killed the service four times in
+> one day. Per-query reduction brings the same run to 177 MB. Reported counts are unchanged: the
+> unique total is carried by a `Set` of URL strings rather than by retaining the objects. If the
+> query list grows substantially, watch peak heap — the ceiling is the box's RAM, not the code.
