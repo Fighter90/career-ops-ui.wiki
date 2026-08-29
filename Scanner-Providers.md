@@ -1,8 +1,8 @@
 # Scanner Providers
 
-As of **v1.227.3** the scanner ships **85 adapters — 80 EN-region + 5 RU**.
+As of **v1.227.4** the scanner ships **85 adapters — 80 EN-region + 5 RU**.
 
-> **Keyword prefixes (v1.227.3).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.3, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
+> **Keyword prefixes (v1.227.4).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.4, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
 ## The two registries (read this first)
 
@@ -86,7 +86,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `landingjobs` | Landing.jobs | board-wide | |
 | `getonbrd` | Get on Board | board-wide | LatAm |
 | `glints` | Glints | board-wide | SE Asia |
-| `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ / HK — SEEK v5 JobSearch API (`/api/jobsearch/v5/search`). One adapter, many markets: pick with `siteKey` — `ID-Main` (id.jobstreet.com), `SG-Main`, `MY-Main`, and `HK-Main` (**hk.jobsdb.com** — Hong Kong keeps the JobsDB brand on the same SEEK platform). Migrated off the retired chalice-search v4 endpoint — v1.227.3 |
+| `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ / HK — SEEK v5 JobSearch API (`/api/jobsearch/v5/search`). One adapter, many markets: pick with `siteKey` — `ID-Main` (id.jobstreet.com), `SG-Main`, `MY-Main`, and `HK-Main` (**hk.jobsdb.com** — Hong Kong keeps the JobsDB brand on the same SEEK platform). Migrated off the retired chalice-search v4 endpoint — v1.227.4 |
 | `themuse` | The Muse | board-wide | |
 | `jobbankca` | Job Bank (Canada) | board-wide | jobbank.gc.ca public ATOM feed (Canada's federal national employment service); host-pinned SSRF guard, config-driven keywords with a profile-target fallback — v1.212.0 |
 | `mycareersfuture` | MyCareersFuture | board-wide | api.mycareersfuture.gov.sg public search API (Singapore's national job bank); POST + query-string pagination, host-pinned, config-driven keywords with a profile-target fallback — v1.213.0 |
@@ -94,8 +94,8 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `senjob` | Senjob | board-wide | senjob.com listing (Senegal — the scanner's first African source), HTML-parsed in-process, host-pinned; throws on a broken listing page rather than reporting an empty board — v1.210.0 |
 | `yourator` | Yourator | board-wide | yourator.co/api/v4/jobs JSON API (Taiwan tech/digital); walks every page; employer ATS link emitted (display-only), API host-pinned — v1.211.0 |
 | `torre` | Torre | board-wide | search.torre.co/opportunities/_search POST/JSON opportunity search (pan-LatAm remote roles, torre.ai); host-pinned HTTPS + redirect:error, single capped 20-row request (the API cannot page), configure `search` (+ `experience`) and optional `remote_only` — v1.221.0 |
-| `itviec` | ITviec | board-wide | itviec.com HTML listing scrape (Vietnamese tech board); host-pinned HTTPS + per-company fail-soft; configure `search`/`location` — v1.227.3 |
-| `careerviet` | CareerViet | board-wide | careerviet.vn HTML listing scrape (broad Vietnamese board); host-pinned HTTPS + page caps — v1.227.3 |
+| `itviec` | ITviec | board-wide | itviec.com HTML listing scrape (Vietnamese tech board); host-pinned HTTPS + per-company fail-soft; configure `search`/`location` — v1.227.4 |
+| `careerviet` | CareerViet | board-wide | careerviet.vn HTML listing scrape (broad Vietnamese board); host-pinned HTTPS + page caps — v1.227.4 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |
