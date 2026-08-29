@@ -4,7 +4,7 @@
 
 **Uma interface web limpa, em estilo de documentação, para o pipeline de busca de emprego com IA [career-ops](https://github.com/Fighter90/career-ops).** Pesquise, avalie, investigue a fundo, candidate-se e acompanhe cada vaga em uma única aba do navegador.
 
-> Versão atual: **v1.227.5** · Node ≥ 18 · Express 4 + SPA em JavaScript vanilla · 85 adaptadores de varredura · 37 módulos de rotas · 17 idiomas de interface · 2865 testes unitários.
+> Versão atual: **v1.228.0** · Node ≥ 18 · Express 4 + SPA em JavaScript vanilla · 86 adaptadores de varredura · 37 módulos de rotas · 17 idiomas de interface · 2895 testes unitários.
 >
 > _Interface não oficial — sem afiliação ou endosso de career-ops / santifer._
 
@@ -16,7 +16,7 @@ A CLI continua dona dos comandos slash e do preenchimento de formulários; a SPA
 
 ## Principais recursos
 
-- **Varredura de portais sem tokens** — 85 adaptadores auto-registrados (80 EN + 5 RU) consultam APIs públicas de vagas diretamente, com custo zero de LLM.
+- **Varredura de portais sem tokens** — 86 adaptadores auto-registrados (81 EN + 5 RU) consultam APIs públicas de vagas diretamente, com custo zero de LLM.
 - **Avaliação de vagas e relatórios** — rubrica de 6 dimensões (0.0–5.0), pesquisa profunda de empresas, currículos em PDF/DOCX.
 - **Tracker de candidaturas** — funil completo com o status canônico `Hired` e banner de emprego conquistado.
 - **CV Studio** — reescrita com a sua voz, CV + carta adaptados à vaga, diagnóstico de currículo, mascaramento de PII no navegador.
@@ -35,7 +35,7 @@ A CLI continua dona dos comandos slash e do preenchimento de formulários; a SPA
 | [Architecture](Architecture) | Orquestrador Express + 37 módulos de rotas, a SPA, os dois registros do scanner, fluxos de dados. |
 | [Features](Features) | Cada visão `#/` e as rotas de API por trás dela. |
 | [API-Reference](API-Reference) | A superfície REST + SSE agrupada por módulo. |
-| [Scanner-Providers](Scanner-Providers) | Os 80 adaptadores EN + 5 fontes RU, como adicionar um novo. |
+| [Scanner-Providers](Scanner-Providers) | Os 81 adaptadores EN + 5 fontes RU, como adicionar um novo. |
 | [Security](Security) | CSP, proteção SSRF, fronteiras XSS, limitação de taxa. |
 | [Testing-and-QA](Testing-and-QA) | Pirâmide de testes, portões de CI, metodologia de QA. |
 | [Localization](Localization) | 17 idiomas, dicionários, RTL, paridade da ajuda. |
