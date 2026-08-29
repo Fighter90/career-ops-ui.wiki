@@ -1,11 +1,11 @@
 # Testing and QA
 
-## The test pyramid (v1.227.1 baseline)
+## The test pyramid (v1.227.2 baseline)
 
 | Layer | Count | Command | What it covers |
 |---|---|---|---|
 | Unit / integration | **2846** | `npm test` (`node --test tests/*.test.mjs tests/acceptance/*.test.mjs`) | In-process `createApp()` hit with `fetch` on an ephemeral port; registry invariants; sanitizers; provider parity suites (stubbed transport, no network) |
-| Playwright browser | 99 | `npm run test:e2e:browser` | Smoke, full-cycle, forms, locale sweep, theme toggle, persistent widgets (docs FAB + usage HUD) |
+| Playwright browser | 101 | `npm run test:e2e:browser` | Narrow-viewport (320px overflow, v1.227.2), smoke, full-cycle, forms, locale sweep, theme toggle, persistent widgets (docs FAB + usage HUD) |
 | Smoke E2E | 21 | `npm run test:e2e` (`tests/e2e.mjs`) | Real server in a child process, every route walked |
 | Comprehensive E2E | 23 | `npm run test:e2e:full` (`tests/e2e-comprehensive.mjs`) | Long full-surface pass — catches SPA regressions unit tests can't |
 
@@ -22,7 +22,7 @@
 2. `scripts/check-changelog-parity.mjs` — all 16 translated CHANGELOGs at the current version.
 3. `tools/i18n-audit.mjs` — locale dictionary integrity.
 
-Plus in the workflow matrix: Node 18/20/22 runs, CodeQL, and the Playwright suites. Key i18n/docs parity tests: `tests/i18n-locale-files.test.mjs`, `tests/i18n-coverage.test.mjs` (snapshot at `tests/fixtures/i18n-dict.snapshot.json`), `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs`, `tests/manifesto-link.test.mjs` (help bundle 32 H2 / 121 H3 structure gates), and — since v1.227.1 — `tests/help-source-counts.test.mjs` + `tests/help-banner-strip.test.mjs`, which guard the help bundles' CONTENT rather than their headings: the §17 source total and EN/RU breakdown are asserted against the live registry (they had silently contradicted each other for several releases), the paragraph may pin no version, and the GitHub-only provider banner must never survive the help ingress into the page or the docs-assistant corpus.
+Plus in the workflow matrix: Node 18/20/22 runs, CodeQL, and the Playwright suites. Key i18n/docs parity tests: `tests/i18n-locale-files.test.mjs`, `tests/i18n-coverage.test.mjs` (snapshot at `tests/fixtures/i18n-dict.snapshot.json`), `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs`, `tests/manifesto-link.test.mjs` (help bundle 32 H2 / 121 H3 structure gates), and — since v1.227.2 — `tests/help-source-counts.test.mjs` + `tests/help-banner-strip.test.mjs`, which guard the help bundles' CONTENT rather than their headings: the §17 source total and EN/RU breakdown are asserted against the live registry (they had silently contradicted each other for several releases), the paragraph may pin no version, and the GitHub-only provider banner must never survive the help ingress into the page or the docs-assistant corpus.
 
 **The hard gate is `ci.yml`, not the pre-commit hook.** The pre-commit AI review is advisory; a green pre-commit with a red CI is possible — watch the CI run.
 
