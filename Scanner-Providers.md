@@ -101,6 +101,15 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |
 
+> **Querying the results (v1.228.2).** `GET /api/scan-results?q=` matches search
+> terms **independently**, combined with AND — `менеджер продукта` also finds
+> "Менеджер по развитию продукта", and word order does not matter. It was a
+> single whole-phrase `includes(q)` until v1.228.2, which found only the exact
+> adjacency: `продакт менеджер` returned 32 rows where 162 carried both words.
+> That is worth knowing when a search looks thin — job titles vary in wording
+> far more than expected, so a short distinctive stem (`продукт`, `product`)
+> beats a two-word phrase.
+
 ## Telegram channels (v1.228.0)
 
 Telegram is the one source configured outside `tracked_companies`, because a channel
