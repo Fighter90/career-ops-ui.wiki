@@ -15,6 +15,18 @@ public/index.html                      server/index.mjs (~130 LOC             cv
                                         127.0.0.1:4317
 ```
 
+> **Docs-assistant retrieval (v1.228.3).** `docs/help/<lang>.md` is split on `##`,
+> and any section past **6 KB** is split again at its `###` boundaries — 32 chunks
+> become 75. Sections that fit stay whole: a `###` belongs with its parent.
+> `buildAskPrompt` inlines the top-ranked chunks up to `MAX_CONTEXT` (14 KB) and
+> **skips** what does not fit rather than stopping. It used to `break`, so a
+> single oversized section left the context empty and the assistant reported that
+> nothing matched — the English §5 had reached 16 081 bytes while the Russian one
+> fit at 13 009, which is why the same question worked in one language and not the
+> other. If a help section grows past 6 KB and carries no `###`, it becomes
+> unretrievable in full: give it subheadings.
+
+
 ## Server (`server/`)
 
 - **`index.mjs`** — a `createApp()` factory, ~130 LOC after the P-2 refactor split (was 1230 LOC at v1.7.x). It is a **pure orchestrator**: wires middleware, calls `register<Topic>Routes(app)` for each of the 37 route modules, mounts static serving from `public/` and the SPA catch-all. No inline route handlers remain.
