@@ -1,1 +1,1 @@
-career-ops-ui **v1.228.4** · [Repository](https://github.com/Fighter90/career-ops-ui) · [Releases](https://github.com/Fighter90/career-ops-ui/releases) · [Issues](https://github.com/Fighter90/career-ops-ui/issues)
+career-ops-ui **v1.228.5** · [Repository](https://github.com/Fighter90/career-ops-ui) · [Releases](https://github.com/Fighter90/career-ops-ui/releases) · [Issues](https://github.com/Fighter90/career-ops-ui/issues)
