@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.229.0** the scanner ships **90 adapters — 85 EN-region + 5 RU**.
+As of **v1.230.0** the scanner ships **90 adapters — 85 EN-region + 5 RU**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
@@ -19,7 +19,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 
 | id (`value`) | Label | Kind | Notes |
 |---|---|---|---|
-| `greenhouse` | Greenhouse | per-tenant | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` |
+| `greenhouse` | Greenhouse | per-tenant | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` | Office lists are sorted before they reach the posting's `location`: Greenhouse does not promise `offices[]` order between responses, so an unsorted join let a re-ordered board make an unchanged posting read as new — v1.230.0
 | `ashby` | Ashby | per-tenant | `api.ashbyhq.com/posting-api/job-board/<slug>` |
 | `lever` | Lever | per-tenant | `api.lever.co/v0/postings/<slug>`; **v1.118.0:** detects EU boards `jobs.eu.lever.co` → `api.eu.lever.co` |
 | `workable` | Workable | per-tenant | |
@@ -39,7 +39,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `softgarden` | softgarden | per-tenant | Cap 1000 jobs — v1.117.0 |
 | `csod` | Cornerstone | per-tenant | 25/page pagination — v1.118.0 |
 | `phenom` | Phenom | per-tenant | 100/page widget API — v1.118.0 |
-| `radancy` | Radancy | per-tenant | Branded hosts carry no vendor token → `provider:`-selected only, endpoint-shape checked — v1.118.0; legacy TalentBrew markup + JSON results-fragment transport — v1.130.0 |
+| `radancy` | Radancy | per-tenant | Branded hosts carry no vendor token → `provider:`-selected only, endpoint-shape checked — v1.118.0; legacy TalentBrew markup + JSON results-fragment transport — v1.130.0 | The `data-total-results` banner is display-only and never drives a stop or a warning: measured against 9 live tenants upstream, 4 overstated by 10–56%. Every JSON fragment request carries a random cache-buster — a caching layer in front of that route replays stale pages on some tenants, reproduced 9 runs of 9 — v1.230.0
 | `beesite` | beesite (GJB) | single-company | jobs.mercedes-benz.com backend, 100/page — v1.117.0 |
 | `deutschebahn` | Deutsche Bahn | single-company | `db.jobs` (anchored host regex) — v1.118.0 |
 | `tkms` | TKMS | single-company | `jobs.tkmsgroup.com` — v1.118.0 |
@@ -47,7 +47,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `meituan` | Meituan | single-company | zhaopin.meituan.com JSON API; per-entry `keywords`/`max_pages`, empty-page retry — v1.119.0 |
 | `tencent` | Tencent | single-company | careers.tencent.com Query API; per-entry `keywords`/`max_pages` — v1.119.0 |
 | `oraclecloud` | Oracle Cloud (ORC) | per-tenant | `recruitingCEJobRequisitions` REST API of `*.fa[.<region>][.ocs].oraclecloud.com` tenants (JPMC, Oracle, BNY Mellon, Amex, …); siteNumber from `careers_url`, WAF-aware UA — v1.123.0 |
-| `wttj` | Welcome to the Jungle | board-wide | public Algolia index (`wttj_jobs_production_en`), rotating creds bootstrapped from `/api/env`; explicit `wttj: { queries: [...] }` config required — v1.124.0 |
+| `wttj` | Welcome to the Jungle | board-wide | public Algolia index (`wttj_jobs_production_en`), rotating creds bootstrapped from `/api/env`; explicit `wttj: { queries: [...] }` config required — v1.124.0 | Also takes a server-side Algolia `filters` expression (`wttj: { filters: "offices.country_code:FR AND contract_type:full_time" }`), which is what makes a scan exhaustive rather than a sample: a keyword alone cannot narrow a global board, because Algolia's relevance ranking decides which `max_hits` come back and the scanner's own filters run afterwards on what already arrived. With a filter the per-query cap rises 200 → 1000 and `queries` becomes optional — the empty query means everything passing the filter — v1.230.0
 | `agenticjobs` | Agentic Jobs | board-wide | agentic-engineering-jobs.com server-rendered listing, parsed in-process — v1.124.0 |
 | `jobvite` | Jobvite | per-tenant | public XML feed `app.jobvite.com/CompanyJobs/Xml.aspx?c=<companyEId>`; `companyEId` from `company_eid:` config → `c=` of an explicit `api:` → board-page discovery. Two hosts SSRF-pinned (`jobs.jobvite.com` discovery + `app.jobvite.com` feed), no redirect followed. Migrated off the retired JSON API — v1.157.0 |
 | `gem` | Gem | per-tenant | public GraphQL batch endpoint `jobs.gem.com/api/public/graphql/batch`, `?board=` per company — v1.124.0 |
