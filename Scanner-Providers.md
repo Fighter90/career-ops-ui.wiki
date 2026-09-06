@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.230.0** the scanner ships **90 adapters — 85 EN-region + 5 RU**.
+As of **v1.231.0** the scanner ships **92 adapters — 87 EN-region + 5 RU**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
@@ -9,11 +9,11 @@ As of **v1.230.0** the scanner ships **90 adapters — 85 EN-region + 5 RU**.
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 85` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 87` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (85)
+## EN adapters (87)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
@@ -50,7 +50,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `wttj` | Welcome to the Jungle | board-wide | public Algolia index (`wttj_jobs_production_en`), rotating creds bootstrapped from `/api/env`; explicit `wttj: { queries: [...] }` config required — v1.124.0 | Also takes a server-side Algolia `filters` expression (`wttj: { filters: "offices.country_code:FR AND contract_type:full_time" }`), which is what makes a scan exhaustive rather than a sample: a keyword alone cannot narrow a global board, because Algolia's relevance ranking decides which `max_hits` come back and the scanner's own filters run afterwards on what already arrived. With a filter the per-query cap rises 200 → 1000 and `queries` becomes optional — the empty query means everything passing the filter — v1.230.0
 | `agenticjobs` | Agentic Jobs | board-wide | agentic-engineering-jobs.com server-rendered listing, parsed in-process — v1.124.0 |
 | `jobvite` | Jobvite | per-tenant | public XML feed `app.jobvite.com/CompanyJobs/Xml.aspx?c=<companyEId>`; `companyEId` from `company_eid:` config → `c=` of an explicit `api:` → board-page discovery. Two hosts SSRF-pinned (`jobs.jobvite.com` discovery + `app.jobvite.com` feed), no redirect followed. Migrated off the retired JSON API — v1.157.0 |
-| `gem` | Gem | per-tenant | public GraphQL batch endpoint `jobs.gem.com/api/public/graphql/batch`, `?board=` per company — v1.124.0 |
+| `gem` | Gem | per-tenant | public GraphQL batch endpoint `jobs.gem.com/api/public/graphql/batch`, `?board=` per company — v1.124.0 | Also takes an opt-in REST mode (`api: https://api.gem.com/job_board/v0/<board>/job_posts`), Gem's documented unauthenticated surface for custom career pages. Never derived from a board id — a derived URL would be a guess about which surface a tenant exposes — and GraphQL stays the default — v1.231.0
 | `alibaba` | Alibaba | single-company | `talent.alibaba.com/position/search` JSON API (double-submit CSRF, no login); per-entry `keywords`/`max_pages` — v1.124.0 |
 | `flowxtra` | Flowxtra | board-wide | no-auth cross-tenant aggregator `app.flowxtra.com/api/central/jobs` (paginated) — v1.129.1 |
 | `vdab` | VDAB | board-wide | Flanders public employment service `vindeenjob` JSON API (`www.vdab.be`), keyword-driven, recall-first — v1.129.1 |
@@ -101,6 +101,8 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `feishu-jobs` | Feishu Jobs | per-tenant | 飞书招聘 — the endpoint the tenant's own careers page calls. Two host shapes only: `jobs.bytedance.com` exactly or `*.jobs.feishu.cn` (the leading dot stops `jobs.feishu.cn.evil.test`). The two use DIFFERENT job-page paths, so one URL template would give half the tenants dead links. Sends the macOS UA — the WAF 403s the Windows one — v1.229.0 |
 | `garena` | Garena | single company | careers.garena.com, one fixed host. `office` shapes the job LINK, never the listing: every office code, invented ones included, returns the same board. `.`/`..` are refused as URL segments outright, since encodeURIComponent leaves them intact as traversal — v1.229.0 |
 | `mokahr` | MokaHR | per-tenant | 国内 HR SaaS. The response is an AES-128-CBC envelope whose key ships alongside the ciphertext — obfuscation, not security, but a plain JSON parse sees nothing, so decryption is part of reading the board. `siteId` reaches a request BODY, hence the strict tenant parse. Two tenants refused at config time: robots.txt excludes their careers path — v1.229.0 |
+| `collage` | Collage | per-tenant | Collage HR's public job-site API. The path segment is the **job-site address the tenant chose**, not a slug derived from the company name, so it comes from `api:` or a `secure.collage.co/jobs/<address>` careers URL and is never guessed — a guessed address scans somebody else's board. Host AND path shape are pinned: without the path check, `/login` on api.collage.co would be accepted as a board — v1.231.0 |
+| `telegram-channel` | Telegram (strict) | per-channel | The same `t.me/s/` previews `telegram` reads, with the opposite trade: a post becomes a row ONLY when it names an employer (one of five explicit shapes) AND links to a vacancy page — never a homepage, listing root, form, shortener or social. Digests of several vacancies are dropped, because the scanner cannot split them. 32-77% of posts pass on HR-curated channels. `provider:`-selected only, since a bare t.me URL is ambiguous between the two sources. web-ui's port fixes a defect still present upstream: the location filter used ASCII `\b`, so it could not see Cyrillic and returned a city as the EMPLOYER — v1.231.0 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |

@@ -59,4 +59,4 @@ The traps that each cost a release:
 
 **Can I expose it on my LAN?** It's designed for loopback. If you bind `HOST=0.0.0.0`, rate limiting activates and health output is redacted, but there is **no authentication layer** — treat public exposure as at-your-own-risk. See [[Security]].
 
-**Where do I report bugs?** The in-app bug reporter (notifications drawer) builds a privacy-floored, pre-filled GitHub issue — or file one directly at https://github.com/Fighter90/career-ops-ui/issues.
+**Where do I report bugs?** The in-app bug reporter (notifications drawer) builds a privacy-floored, pre-filled GitHub issue — or file one directly at https://github.com/Fighter92/career-ops-ui/issues.

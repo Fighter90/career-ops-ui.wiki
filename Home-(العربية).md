@@ -1,22 +1,22 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**واجهة ويب نظيفة بأسلوب التوثيق لخط أنابيب البحث عن عمل بالذكاء الاصطناعي [career-ops](https://github.com/Fighter90/career-ops).** ابحث، وقيِّم، وتعمّق في البحث، وقدِّم، وتتبَّع كل عرض عمل من علامة تبويب متصفح واحدة.
+**واجهة ويب نظيفة بأسلوب التوثيق لخط أنابيب البحث عن عمل بالذكاء الاصطناعي [career-ops](https://github.com/Fighter92/career-ops).** ابحث، وقيِّم، وتعمّق في البحث، وقدِّم، وتتبَّع كل عرض عمل من علامة تبويب متصفح واحدة.
 
-> الإصدار الحالي: **v1.230.0** · Node ≥ 18 · Express 4 + تطبيق صفحة واحدة بجافاسكريبت خام · 90 محوِّل مسح · 37 وحدة مسارات · 17 لغة للواجهة · 2962 اختبار وحدة.
+> الإصدار الحالي: **v1.231.0** · Node ≥ 18 · Express 4 + تطبيق صفحة واحدة بجافاسكريبت خام · 92 محوِّل مسح · 37 وحدة مسارات · 17 لغة للواجهة · 3009 اختبار وحدة.
 >
 > _واجهة غير رسمية — غير تابعة لـ career-ops / santifer وغير معتمدة منهما._
 
 ## ما هو
 
-`career-ops-ui` هو **تطبيق صفحة واحدة (Express + جافاسكريبت خام)** يضع واجهة متصفح بأسلوب CRM فوق نظام سطر الأوامر [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). إنه لا يستبدل career-ops — بل يعمل **داخل** مشروع career-ops كمجلد `career-ops/web-ui/` ويقرأ/يكتب الملفات نفسها (`cv.md`، `config/profile.yml`، `data/applications.md`، `reports/`، `portals.yml`، …) عبر المجلد الأب `../`.
+`career-ops-ui` هو **تطبيق صفحة واحدة (Express + جافاسكريبت خام)** يضع واجهة متصفح بأسلوب CRM فوق نظام سطر الأوامر [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). إنه لا يستبدل career-ops — بل يعمل **داخل** مشروع career-ops كمجلد `career-ops/web-ui/` ويقرأ/يكتب الملفات نفسها (`cv.md`، `config/profile.yml`، `data/applications.md`، `reports/`، `portals.yml`، …) عبر المجلد الأب `../`.
 
 يبقى سطر الأوامر مسؤولًا عن أوامر السلاش وتعبئة النماذج؛ بينما يوفر التطبيق لوحة تحكم مرئية فوق البيانات نفسها. بلا حسابات سحابية، بلا قياس عن بُعد، بلا إرسال تلقائي.
 
 ## القدرات الرئيسية
 
-- **مسح بوابات الوظائف دون توكنات** — 90 محوِّلًا ذاتي التسجيل (85 دوليًا + 5 روسية) يستدعي واجهات برمجة تطبيقات لوحات الوظائف العامة مباشرة، دون أي تكلفة LLM.
+- **مسح بوابات الوظائف دون توكنات** — 92 محوِّلًا ذاتي التسجيل (87 دوليًا + 5 روسية) يستدعي واجهات برمجة تطبيقات لوحات الوظائف العامة مباشرة، دون أي تكلفة LLM.
 - **تقييم العروض والتقارير** — معيار من ست أبعاد بمقياس 0.0–5.0، بحث معمّق عن الشركات، توليد السيرة الذاتية بصيغة PDF/DOCX.
 - **متتبِّع الطلبات** — قمع كامل مع الحالة القانونية `Hired` ولافتة «حصلت على الوظيفة».
 - **CV Studio** — إعادة صياغة بصوتك، سيرة ذاتية + خطاب تقديم مخصصان للوظيفة، تشخيص السيرة الذاتية، إخفاء البيانات الشخصية داخل المتصفح.
@@ -44,9 +44,9 @@
 
 ## روابط
 
-- **المستودع:** https://github.com/Fighter90/career-ops-ui
-- **المشروع الأب:** https://github.com/Fighter90/career-ops · التوثيق: https://career-ops.org/docs
-- **الإصدارات:** https://github.com/Fighter90/career-ops-ui/releases
+- **المستودع:** https://github.com/Fighter92/career-ops-ui
+- **المشروع الأب:** https://github.com/Fighter92/career-ops · التوثيق: https://career-ops.org/docs
+- **الإصدارات:** https://github.com/Fighter92/career-ops-ui/releases
 
 ## اللغات
 

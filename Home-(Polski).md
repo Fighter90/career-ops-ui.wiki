@@ -1,22 +1,22 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter90/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
+**Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter92/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
 
-> Aktualne wydanie: **v1.230.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 90 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 2962 testów jednostkowych.
+> Aktualne wydanie: **v1.231.0** · Node ≥ 18 · Express 4 + SPA w czystym JS · 92 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 3009 testów jednostkowych.
 >
 > _Nieoficjalny interfejs — bez powiązań i bez rekomendacji career-ops / santifer._
 
 ## Czym jest
 
-`career-ops-ui` to **aplikacja jednostronicowa (Express + czysty JavaScript)**, która nakłada interfejs w stylu CRM na system CLI [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). Nie zastępuje career-ops — działa **wewnątrz** projektu career-ops jako `career-ops/web-ui/` i czyta/zapisuje te same pliki (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) poprzez katalog nadrzędny `../`.
+`career-ops-ui` to **aplikacja jednostronicowa (Express + czysty JavaScript)**, która nakłada interfejs w stylu CRM na system CLI [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). Nie zastępuje career-ops — działa **wewnątrz** projektu career-ops jako `career-ops/web-ui/` i czyta/zapisuje te same pliki (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) poprzez katalog nadrzędny `../`.
 
 CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualny panel nad tymi samymi danymi. Bez kont w chmurze, bez telemetrii, bez automatycznego wysyłania.
 
 ## Kluczowe możliwości
 
-- **Skanowanie portali bez tokenów** — 90 samorejestrujących się adapterów (85 EN + 5 RU, w tym polskie boardy JustJoin.it, NoFluffJobs, SolidJobs) odpytuje publiczne API job boardów bezpośrednio, bez kosztów LLM.
+- **Skanowanie portali bez tokenów** — 92 samorejestrujących się adapterów (87 EN + 5 RU, w tym polskie boardy JustJoin.it, NoFluffJobs, SolidJobs) odpytuje publiczne API job boardów bezpośrednio, bez kosztów LLM.
 - **Ocena ofert i raporty** — sześciowymiarowa rubryka 0.0–5.0, dogłębny research firm, generowanie CV w PDF/DOCX.
 - **Tracker aplikacji** — pełny lejek z kanonicznym statusem `Hired` i banerem „praca zdobyta".
 - **CV Studio** — przepisywanie w Twoim stylu, CV + list motywacyjny dopasowane do oferty, diagnostyka CV, maskowanie danych osobowych w przeglądarce.
@@ -35,7 +35,7 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 | [Architecture](Architecture) | Orkiestrator Express + 37 modułów tras, SPA, dwa rejestry skanera, przepływy danych. |
 | [Features](Features) | Każdy widok `#/` i wspierające go trasy API. |
 | [API-Reference](API-Reference) | Powierzchnia REST + SSE pogrupowana modułami. |
-| [Scanner-Providers](Scanner-Providers) | 85 adaptery EN + 5 źródeł RU, jak dodać nowy. |
+| [Scanner-Providers](Scanner-Providers) | 87 adaptery EN + 5 źródeł RU, jak dodać nowy. |
 | [Security](Security) | CSP, ochrona SSRF, granice XSS, limitowanie żądań. |
 | [Testing-and-QA](Testing-and-QA) | Piramida testów, bramki CI, metodologia QA. |
 | [Localization](Localization) | 16 języków, słowniki, RTL, parytet pomocy. |
@@ -44,9 +44,9 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 
 ## Linki
 
-- **Repozytorium:** https://github.com/Fighter90/career-ops-ui
-- **Projekt nadrzędny:** https://github.com/Fighter90/career-ops · dokumentacja: https://career-ops.org/docs
-- **Wydania:** https://github.com/Fighter90/career-ops-ui/releases
+- **Repozytorium:** https://github.com/Fighter92/career-ops-ui
+- **Projekt nadrzędny:** https://github.com/Fighter92/career-ops · dokumentacja: https://career-ops.org/docs
+- **Wydania:** https://github.com/Fighter92/career-ops-ui/releases
 
 ## Języki
 

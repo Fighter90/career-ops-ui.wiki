@@ -1,22 +1,22 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**Чистый веб-интерфейс в документационном стиле для AI-пайплайна поиска работы [career-ops](https://github.com/Fighter90/career-ops).** Ищите, оценивайте, исследуйте, откликайтесь и отслеживайте каждую вакансию в одной вкладке браузера.
+**Чистый веб-интерфейс в документационном стиле для AI-пайплайна поиска работы [career-ops](https://github.com/Fighter92/career-ops).** Ищите, оценивайте, исследуйте, откликайтесь и отслеживайте каждую вакансию в одной вкладке браузера.
 
-> Текущий релиз: **v1.230.0** · Node ≥ 18 · Express 4 + SPA на ванильном JS · 90 адаптеров сканера · 37 модуль маршрутов · 17 локалей интерфейса · 2962 юнит-тестов.
+> Текущий релиз: **v1.231.0** · Node ≥ 18 · Express 4 + SPA на ванильном JS · 92 адаптеров сканера · 37 модуль маршрутов · 17 локалей интерфейса · 3009 юнит-тестов.
 >
 > _Неофициальный UI — не аффилирован с career-ops / santifer и не одобрен ими._
 
 ## Что это
 
-`career-ops-ui` — это **одностраничное приложение (Express + ванильный JavaScript)**, которое добавляет CRM-подобный браузерный интерфейс поверх CLI-системы [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). Оно не заменяет career-ops — оно работает **внутри** проекта career-ops как `career-ops/web-ui/` и читает/пишет те же файлы (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) через родительскую папку `../`.
+`career-ops-ui` — это **одностраничное приложение (Express + ванильный JavaScript)**, которое добавляет CRM-подобный браузерный интерфейс поверх CLI-системы [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). Оно не заменяет career-ops — оно работает **внутри** проекта career-ops как `career-ops/web-ui/` и читает/пишет те же файлы (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) через родительскую папку `../`.
 
 CLI по-прежнему отвечает за slash-команды и заполнение форм; SPA даёт визуальную панель поверх тех же данных. Без облачных аккаунтов, без телеметрии, без автоотправки.
 
 ## Ключевые возможности
 
-- **Сканирование порталов без токенов** — 90 самозарегистрированных адаптеров (85 EN + 5 RU, включая hh.ru, Habr Career, Trudvsem, GetMatch, GeekJob) обращаются к публичным API джоб-бордов напрямую, без затрат на LLM.
+- **Сканирование порталов без токенов** — 92 самозарегистрированных адаптеров (87 EN + 5 RU, включая hh.ru, Habr Career, Trudvsem, GetMatch, GeekJob) обращаются к публичным API джоб-бордов напрямую, без затрат на LLM.
 - **Оценка вакансий и отчёты** — рубрика 0.0–5.0 по пяти измерениям плюс целостная общая оценка, глубокое исследование компаний, генерация резюме в PDF/DOCX.
 - **Трекер откликов** — полная воронка с каноническим статусом `Hired` и баннером «работа найдена».
 - **CV Studio** — переписывание в вашем голосе, CV + сопроводительное письмо под конкретную вакансию, диагностика резюме, маскирование PII прямо в браузере.
@@ -35,7 +35,7 @@ CLI по-прежнему отвечает за slash-команды и запо
 | [Architecture](Architecture) | Оркестратор Express + 37 модуль маршрутов, SPA, два реестра сканера, потоки данных. |
 | [Features](Features) | Каждое представление `#/` и стоящие за ним API-маршруты. |
 | [API-Reference](API-Reference) | Поверхность REST + SSE, сгруппированная по модулям. |
-| [Scanner-Providers](Scanner-Providers) | 85 EN-адаптера + 5 RU-источников, как добавить новый. |
+| [Scanner-Providers](Scanner-Providers) | 87 EN-адаптера + 5 RU-источников, как добавить новый. |
 | [Security](Security) | CSP, SSRF-защита, границы XSS, ограничение частоты запросов. |
 | [Testing-and-QA](Testing-and-QA) | Пирамида тестов, CI-гейты, методология QA. |
 | [Localization](Localization) | 16 локалей, словари, RTL, паритет справки. |
@@ -44,9 +44,9 @@ CLI по-прежнему отвечает за slash-команды и запо
 
 ## Ссылки
 
-- **Репозиторий:** https://github.com/Fighter90/career-ops-ui
-- **Родительский проект:** https://github.com/Fighter90/career-ops · документация: https://career-ops.org/docs
-- **Релизы:** https://github.com/Fighter90/career-ops-ui/releases
+- **Репозиторий:** https://github.com/Fighter92/career-ops-ui
+- **Родительский проект:** https://github.com/Fighter92/career-ops · документация: https://career-ops.org/docs
+- **Релизы:** https://github.com/Fighter92/career-ops-ui/releases
 
 ## Языки
 

@@ -8,7 +8,7 @@ Every view in the SPA (`public/js/views/*.js`), what it does, and the API routes
 Command center: application counts, status histogram, average score, recent applications/pipeline URLs, last report, quick-action tiles. Backed by `GET /api/dashboard` and `GET /api/health`.
 
 ### `#/scan` — Portal scanner
-Zero-token, in-process scanning of 90 sources (85 EN + 5 RU). Source dropdown built dynamically from `GET /api/scan/sources`; results stream over `GET /api/stream/scan?source=ats|regional|both` (SSE, multi-phase `done` events); results table from `GET /api/scan-results`; RU config via `GET /api/scan/regional/config`. Supports `dryRun=1` and per-company narrowing. A `◎` fit badge marks postings matching your two-pager. **v1.129.1:** a **Seniority** filter facet (lead/staff/senior/mid/junior/intern, auto-populated from results like the Country facet, via `job-facets.js`), a Seniority badge column, and a zero-token **Age** freshness column (`today`/`Nd`).
+Zero-token, in-process scanning of 92 sources (87 EN + 5 RU). Source dropdown built dynamically from `GET /api/scan/sources`; results stream over `GET /api/stream/scan?source=ats|regional|both` (SSE, multi-phase `done` events); results table from `GET /api/scan-results`; RU config via `GET /api/scan/regional/config`. Supports `dryRun=1` and per-company narrowing. A `◎` fit badge marks postings matching your two-pager. **v1.129.1:** a **Seniority** filter facet (lead/staff/senior/mid/junior/intern, auto-populated from results like the Country facet, via `job-facets.js`), a Seniority badge column, and a zero-token **Age** freshness column (`today`/`Nd`).
 
 ### `#/pipeline` — URL inbox
 Pending JD URLs from `data/pipeline.md` with a split-pane preview. `GET/POST/DELETE /api/pipeline` (URL gated by `isValidJobUrl`, file-locked) + the SSRF-safe `GET /api/pipeline/preview?url=`. The server-side auto-pipeline (evaluate → report → tracker) streams via the `auto-pipeline` module's SSE endpoint.
@@ -48,7 +48,7 @@ Four AI/deterministic tools: **Humanize** (`POST /api/cv-studio/humanize` — vo
 Company briefs in `interview-prep/*.md`: `GET/DELETE /api/interview-prep*` + generation via `POST /api/mode/interview-prep`.
 
 ### `#/mock-interview`
-Live mock interview (v1.90.0): turn/save/sessions endpoints in the `interview` route module.
+Live mock interview (v1.92.0): turn/save/sessions endpoints in the `interview` route module.
 
 ### `#/networking`
 Networking planner (v1.91.0) — writes user-layer `networking/net-*.md`.

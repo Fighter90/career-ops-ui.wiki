@@ -1,22 +1,22 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**[career-ops](https://github.com/Fighter90/career-ops) AI जॉब-सर्च पाइपलाइन के लिए एक स्वच्छ, डॉक्स-शैली वाला वेब इंटरफ़ेस।** एक ही ब्राउज़र टैब से हर ऑफर को खोजें, मूल्यांकन करें, गहराई से जानें, आवेदन करें और ट्रैक करें।
+**[career-ops](https://github.com/Fighter92/career-ops) AI जॉब-सर्च पाइपलाइन के लिए एक स्वच्छ, डॉक्स-शैली वाला वेब इंटरफ़ेस।** एक ही ब्राउज़र टैब से हर ऑफर को खोजें, मूल्यांकन करें, गहराई से जानें, आवेदन करें और ट्रैक करें।
 
-> वर्तमान रिलीज़: **v1.230.0** · Node ≥ 18 · Express 4 + वैनिला-JS SPA · 90 स्कैनर एडेप्टर · 37 रूट मॉड्यूल · 17 UI भाषाएं · 2962 यूनिट टेस्ट।
+> वर्तमान रिलीज़: **v1.231.0** · Node ≥ 18 · Express 4 + वैनिला-JS SPA · 92 स्कैनर एडेप्टर · 37 रूट मॉड्यूल · 17 UI भाषाएं · 3009 यूनिट टेस्ट।
 >
 > _अनौपचारिक UI — career-ops / santifer से संबद्ध नहीं और न ही उनके द्वारा अनुमोदित।_
 
 ## क्या है
 
-`career-ops-ui` एक **एकल-पृष्ठ ऐप (Express + वैनिला JavaScript)** है जो [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops) CLI जॉब-सर्च सिस्टम के ऊपर एक CRM-शैली की ब्राउज़र सतह जोड़ता है। यह career-ops की जगह नहीं लेता — यह career-ops प्रोजेक्ट के **अंदर** `career-ops/web-ui/` के रूप में चलता है और वही फ़ाइलें (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) पैरेंट फ़ोल्डर `../` के माध्यम से पढ़ता/लिखता है।
+`career-ops-ui` एक **एकल-पृष्ठ ऐप (Express + वैनिला JavaScript)** है जो [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops) CLI जॉब-सर्च सिस्टम के ऊपर एक CRM-शैली की ब्राउज़र सतह जोड़ता है। यह career-ops की जगह नहीं लेता — यह career-ops प्रोजेक्ट के **अंदर** `career-ops/web-ui/` के रूप में चलता है और वही फ़ाइलें (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) पैरेंट फ़ोल्डर `../` के माध्यम से पढ़ता/लिखता है।
 
 CLI slash-कमांड मोड और फ़ॉर्म-फ़िलिंग के लिए ज़िम्मेदार बना रहता है; SPA उसी डेटा पर एक विज़ुअल डैशबोर्ड देता है। कोई क्लाउड खाता नहीं, कोई टेलीमेट्री नहीं, कोई ऑटो-सबमिट नहीं।
 
 ## प्रमुख क्षमताएं
 
-- **ज़ीरो-टोकन पोर्टल स्कैनिंग** — 90 स्व-पंजीकृत एडेप्टर (85 EN + 5 RU) सार्वजनिक जॉब-बोर्ड API को सीधे, बिना LLM लागत के कॉल करते हैं।
+- **ज़ीरो-टोकन पोर्टल स्कैनिंग** — 92 स्व-पंजीकृत एडेप्टर (87 EN + 5 RU) सार्वजनिक जॉब-बोर्ड API को सीधे, बिना LLM लागत के कॉल करते हैं।
 - **ऑफर मूल्यांकन और रिपोर्ट** — छह-आयामी 0.0–5.0 रूब्रिक मूल्यांकन, गहन कंपनी अनुसंधान, और जनरेट किए गए PDF/DOCX रिज़्यूमे।
 - **आवेदन ट्रैकर** — कैननिकल `Hired` स्टेटस और "जॉब लैंडेड" बैनर के साथ पूरा पाइपलाइन फ़नल।
 - **CV Studio** — आपकी अपनी आवाज़ में पुनर्लेखन, JD के अनुरूप CV + कवर लेटर, रिज़्यूमे डायग्नोस्टिक्स, ब्राउज़र में ही PII मास्किंग।
@@ -35,7 +35,7 @@ CLI slash-कमांड मोड और फ़ॉर्म-फ़िलिं
 | [Architecture](Architecture) | Express ऑर्केस्ट्रेटर + 37 रूट मॉड्यूल, SPA, दोनों स्कैनर रजिस्ट्रियां, डेटा फ़्लो। |
 | [Features](Features) | हर `#/` व्यू और उसके पीछे के API रूट। |
 | [API-Reference](API-Reference) | मॉड्यूल के अनुसार समूहित REST + SSE सतह। |
-| [Scanner-Providers](Scanner-Providers) | 85 EN एडेप्टर + 5 RU स्रोत, नया कैसे जोड़ें। |
+| [Scanner-Providers](Scanner-Providers) | 87 EN एडेप्टर + 5 RU स्रोत, नया कैसे जोड़ें। |
 | [Security](Security) | CSP, SSRF सुरक्षा, XSS सीमाएं, रेट लिमिटिंग। |
 | [Testing-and-QA](Testing-and-QA) | टेस्ट पिरामिड, CI गेट्स, QA मेथोडोलॉजी। |
 | [Localization](Localization) | 17 भाषाएं, डिक्शनरी फ़ाइलें, RTL, हेल्प पैरिटी। |
@@ -44,9 +44,9 @@ CLI slash-कमांड मोड और फ़ॉर्म-फ़िलिं
 
 ## लिंक
 
-- **रिपॉज़िटरी:** https://github.com/Fighter90/career-ops-ui
-- **पैरेंट प्रोजेक्ट:** https://github.com/Fighter90/career-ops · दस्तावेज़ीकरण: https://career-ops.org/docs
-- **रिलीज़:** https://github.com/Fighter90/career-ops-ui/releases
+- **रिपॉज़िटरी:** https://github.com/Fighter92/career-ops-ui
+- **पैरेंट प्रोजेक्ट:** https://github.com/Fighter92/career-ops · दस्तावेज़ीकरण: https://career-ops.org/docs
+- **रिलीज़:** https://github.com/Fighter92/career-ops-ui/releases
 
 ## भाषाएं
 

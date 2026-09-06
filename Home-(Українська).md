@@ -1,22 +1,22 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**Чистий веб-інтерфейс у документаційному стилі для AI-конвеєра пошуку роботи [career-ops](https://github.com/Fighter90/career-ops).** Шукайте, оцінюйте, досліджуйте, відгукуйтесь і відстежуйте кожну вакансію в одній вкладці браузера.
+**Чистий веб-інтерфейс у документаційному стилі для AI-конвеєра пошуку роботи [career-ops](https://github.com/Fighter92/career-ops).** Шукайте, оцінюйте, досліджуйте, відгукуйтесь і відстежуйте кожну вакансію в одній вкладці браузера.
 
-> Поточний реліз: **v1.230.0** · Node ≥ 18 · Express 4 + SPA на ванільному JS · 90 адаптерів сканера · 37 модуль маршрутів · 17 мов інтерфейсу · 2962 юніт-тестів.
+> Поточний реліз: **v1.231.0** · Node ≥ 18 · Express 4 + SPA на ванільному JS · 92 адаптерів сканера · 37 модуль маршрутів · 17 мов інтерфейсу · 3009 юніт-тестів.
 >
 > _Неофіційний UI — не афілійований із career-ops / santifer і не схвалений ними._
 
 ## Що це
 
-`career-ops-ui` — це **односторінковий застосунок (Express + ванільний JavaScript)**, який додає CRM-подібний браузерний інтерфейс поверх CLI-системи [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). Він не замінює career-ops — він працює **всередині** проєкту career-ops як `career-ops/web-ui/` і читає/записує ті самі файли (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) через батьківську теку `../`.
+`career-ops-ui` — це **односторінковий застосунок (Express + ванільний JavaScript)**, який додає CRM-подібний браузерний інтерфейс поверх CLI-системи [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). Він не замінює career-ops — він працює **всередині** проєкту career-ops як `career-ops/web-ui/` і читає/записує ті самі файли (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) через батьківську теку `../`.
 
 CLI, як і раніше, відповідає за slash-команди та заповнення форм; SPA дає візуальну панель поверх тих самих даних. Без хмарних акаунтів, без телеметрії, без автовідправлення.
 
 ## Ключові можливості
 
-- **Сканування порталів без токенів** — 90 самозареєстрованих адаптерів (85 EN + 5 RU) звертаються до публічних API джоб-бордів напряму, без витрат на LLM.
+- **Сканування порталів без токенів** — 92 самозареєстрованих адаптерів (87 EN + 5 RU) звертаються до публічних API джоб-бордів напряму, без витрат на LLM.
 - **Оцінювання вакансій і звіти** — рубрика 0.0–5.0 за шістьма вимірами, глибоке дослідження компаній, генерація резюме в PDF/DOCX.
 - **Трекер відгуків** — повна воронка з канонічним статусом `Hired` і банером «роботу знайдено».
 - **CV Studio** — переписування вашим голосом, CV + супровідний лист під конкретну вакансію, діагностика резюме, маскування персональних даних просто в браузері.
@@ -35,7 +35,7 @@ CLI, як і раніше, відповідає за slash-команди та �
 | [Architecture](Architecture) | Оркестратор Express + 37 модуль маршрутів, SPA, два реєстри сканера, потоки даних. |
 | [Features](Features) | Кожне подання `#/` і API-маршрути за ним. |
 | [API-Reference](API-Reference) | Поверхня REST + SSE, згрупована за модулями. |
-| [Scanner-Providers](Scanner-Providers) | 85 EN-адаптери + 5 RU-джерел, як додати новий. |
+| [Scanner-Providers](Scanner-Providers) | 87 EN-адаптери + 5 RU-джерел, як додати новий. |
 | [Security](Security) | CSP, захист SSRF, межі XSS, обмеження частоти запитів. |
 | [Testing-and-QA](Testing-and-QA) | Піраміда тестів, CI-гейти, методологія QA. |
 | [Localization](Localization) | 16 локалей, словники, RTL, паритет довідки. |
@@ -44,9 +44,9 @@ CLI, як і раніше, відповідає за slash-команди та �
 
 ## Посилання
 
-- **Репозиторій:** https://github.com/Fighter90/career-ops-ui
-- **Батьківський проєкт:** https://github.com/Fighter90/career-ops · документація: https://career-ops.org/docs
-- **Релізи:** https://github.com/Fighter90/career-ops-ui/releases
+- **Репозиторій:** https://github.com/Fighter92/career-ops-ui
+- **Батьківський проєкт:** https://github.com/Fighter92/career-ops · документація: https://career-ops.org/docs
+- **Релізи:** https://github.com/Fighter92/career-ops-ui/releases
 
 ## Мови
 

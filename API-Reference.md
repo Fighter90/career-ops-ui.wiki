@@ -70,7 +70,7 @@ The REST + SSE surface, grouped by route module (`server/lib/routes/<module>.mjs
 
 ### batch / interview / networking
 | batch endpoints | Parallel batch evaluations | R |
-| interview turn/save/sessions | Mock-interview session flow (v1.90.0) | W (sessions) |
+| interview turn/save/sessions | Mock-interview session flow (v1.92.0) | W (sessions) |
 | networking plan/save/plans | Networking planner — writes user-layer `networking/net-*.md` (v1.91.0) | W |
 
 ### cv-studio

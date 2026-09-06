@@ -1,22 +1,22 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**Une interface web épurée, façon documentation, pour le pipeline de recherche d'emploi IA [career-ops](https://github.com/Fighter90/career-ops).** Recherchez, évaluez, approfondissez, candidatez et suivez chaque offre depuis un seul onglet de navigateur.
+**Une interface web épurée, façon documentation, pour le pipeline de recherche d'emploi IA [career-ops](https://github.com/Fighter92/career-ops).** Recherchez, évaluez, approfondissez, candidatez et suivez chaque offre depuis un seul onglet de navigateur.
 
-> Version actuelle : **v1.230.0** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 90 adaptateurs de scan · 37 modules de routes · 17 langues d'interface · 2962 tests unitaires.
+> Version actuelle : **v1.231.0** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 92 adaptateurs de scan · 37 modules de routes · 17 langues d'interface · 3009 tests unitaires.
 >
 > _Interface non officielle — sans affiliation ni approbation de career-ops / santifer._
 
 ## Qu'est-ce que c'est
 
-`career-ops-ui` est une **application monopage (Express + JavaScript vanilla)** qui pose une surface de type CRM au-dessus du système CLI [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). Elle ne remplace pas career-ops — elle s'exécute **à l'intérieur** d'un projet career-ops sous `career-ops/web-ui/` et lit/écrit les mêmes fichiers (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) via le dossier parent `../`.
+`career-ops-ui` est une **application monopage (Express + JavaScript vanilla)** qui pose une surface de type CRM au-dessus du système CLI [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). Elle ne remplace pas career-ops — elle s'exécute **à l'intérieur** d'un projet career-ops sous `career-ops/web-ui/` et lit/écrit les mêmes fichiers (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) via le dossier parent `../`.
 
 La CLI reste maîtresse des commandes slash et du remplissage de formulaires ; la SPA offre un tableau de bord visuel sur les mêmes données. Pas de compte cloud, pas de télémétrie, pas d'envoi automatique.
 
 ## Capacités clés
 
-- **Scan de portails sans tokens** — 90 adaptateurs auto-enregistrés (85 EN + 5 RU) interrogent directement les API publiques des job boards, sans coût LLM.
+- **Scan de portails sans tokens** — 92 adaptateurs auto-enregistrés (87 EN + 5 RU) interrogent directement les API publiques des job boards, sans coût LLM.
 - **Évaluation d'offres et rapports** — grille à 6 dimensions (0.0–5.0), recherche approfondie d'entreprises, CV en PDF/DOCX.
 - **Suivi des candidatures** — entonnoir complet avec le statut canonique `Hired` et une bannière « emploi décroché ».
 - **CV Studio** — réécriture dans votre voix, CV + lettre de motivation adaptés à l'offre, diagnostic de CV, masquage des données personnelles dans le navigateur.
@@ -35,7 +35,7 @@ La CLI reste maîtresse des commandes slash et du remplissage de formulaires ; l
 | [Architecture](Architecture) | Orchestrateur Express + 37 modules de routes, la SPA, les deux registres du scanner, flux de données. |
 | [Features](Features) | Chaque vue `#/` et les routes API qui la soutiennent. |
 | [API-Reference](API-Reference) | La surface REST + SSE groupée par module. |
-| [Scanner-Providers](Scanner-Providers) | Les 85 adaptateurs EN + 5 sources RU, comment en ajouter un. |
+| [Scanner-Providers](Scanner-Providers) | Les 87 adaptateurs EN + 5 sources RU, comment en ajouter un. |
 | [Security](Security) | CSP, garde SSRF, frontières XSS, limitation de débit. |
 | [Testing-and-QA](Testing-and-QA) | Pyramide de tests, portes CI, méthodologie QA. |
 | [Localization](Localization) | 16 langues, dictionnaires, RTL, parité de l'aide. |
@@ -44,9 +44,9 @@ La CLI reste maîtresse des commandes slash et du remplissage de formulaires ; l
 
 ## Liens
 
-- **Dépôt :** https://github.com/Fighter90/career-ops-ui
-- **Projet parent :** https://github.com/Fighter90/career-ops · documentation : https://career-ops.org/docs
-- **Releases :** https://github.com/Fighter90/career-ops-ui/releases
+- **Dépôt :** https://github.com/Fighter92/career-ops-ui
+- **Projet parent :** https://github.com/Fighter92/career-ops · documentation : https://career-ops.org/docs
+- **Releases :** https://github.com/Fighter92/career-ops-ui/releases
 
 ## Langues
 
