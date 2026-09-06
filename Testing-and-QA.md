@@ -38,7 +38,11 @@ Two dedicated reviewer subagents enforce conventions: `web-ui-route-reviewer` (r
 
 ## QA prompt methodology (`qa/`)
 
-Every release ships a **QA regression prompt** — `qa/QA-REGRESSION-PROMPT-v<version>.md` — a *delta driver* covering only what that release added, run on top of the definitive whole-project prompt `qa/QA-REGRESSION-PROMPT.md`. Structure of a delta driver (e.g. v1.118.0):
+Every release ships a **QA regression prompt** — `qa/QA-REGRESSION-PROMPT-v<version>.md` — a *delta driver* covering only what that release added. Exactly one lives at the top of `qa/`: **archiving the previous one into `qa/archive/superseded-prompts/` is part of shipping a release**, so "which prompt is current" never needs thought. That rule was written at v1.137.0 and then not applied for 95 releases — by v1.231.1 the top level held 98 stale prompts, archived in v1.231.2.
+
+Three perennial prompts sit beside it and read `package.json::version` rather than pinning one: `FUNCTIONALITY-CHECK.md` (does it actually work), `UX-AUDIT-PROMPT.md` (is it good UX) and `DESIGNER-EXPORT-PROMPT.md` (design-system + key-flow export). v1.231.2 retired five more drivers that called themselves current and were not — `REGRESSION-FINAL.md` chief among them, whose §§11–15 are five closed cycle ledgers (v1.55.x → v1.59.7) and whose stated help baseline was 28 H2 / 103 H3 across 16 locales against 32 / 122 and 17 today.
+
+Structure of a delta driver (e.g. v1.118.0):
 
 - A header pinning the version under test, `parentVersion`, route-module count, adapter count, and the unit-test baseline.
 - One § per shipped feature with concrete, executable checks: exact endpoints to hit, exact test files to run, exact UI states to verify (e.g. "`GET /api/scan/sources` → the EN list contains all 9 new values", "`POST /api/tracker {status:'Hired'}` → row lands; unknown status degrades to `Evaluated`").
