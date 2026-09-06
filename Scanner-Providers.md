@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.231.2** the scanner ships **92 adapters — 87 EN-region + 5 RU**.
+As of **v1.231.3** the scanner ships **92 adapters — 87 EN-region + 5 RU**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
