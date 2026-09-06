@@ -1,8 +1,8 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**AI 求職パイプライン [career-ops](https://github.com/Fighter92/career-ops) のためのクリーンなドキュメントスタイル Web インターフェース。** 1つのブラウザタブで、求人の検索・評価・深掘り調査・応募・追跡をすべて行えます。
+**AI 求職パイプライン [career-ops](https://github.com/Fighter90/career-ops) のためのクリーンなドキュメントスタイル Web インターフェース。** 1つのブラウザタブで、求人の検索・評価・深掘り調査・応募・追跡をすべて行えます。
 
 > 最新リリース: **v1.231.0** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 92 個 · ルートモジュール 37 個 · UI ロケール 17 言語 · ユニットテスト 3009 件。
 >
@@ -10,7 +10,7 @@
 
 ## 概要
 
-`career-ops-ui` は、[`Fighter92/career-ops`](https://github.com/Fighter92/career-ops) CLI 求職システムの上に CRM 風のブラウザ画面を提供する **Express + バニラ JavaScript のシングルページアプリ**です。career-ops を置き換えるものではなく、career-ops プロジェクトの**内部**に `career-ops/web-ui/` として配置され、親フォルダ（`../`）経由で同じファイル（`cv.md`、`config/profile.yml`、`data/applications.md`、`reports/`、`portals.yml` など）を読み書きします。
+`career-ops-ui` は、[`Fighter90/career-ops`](https://github.com/Fighter90/career-ops) CLI 求職システムの上に CRM 風のブラウザ画面を提供する **Express + バニラ JavaScript のシングルページアプリ**です。career-ops を置き換えるものではなく、career-ops プロジェクトの**内部**に `career-ops/web-ui/` として配置され、親フォルダ（`../`）経由で同じファイル（`cv.md`、`config/profile.yml`、`data/applications.md`、`reports/`、`portals.yml` など）を読み書きします。
 
 スラッシュコマンドモードとフォーム入力は引き続き CLI が担当し、SPA は同じデータの上にビジュアルなダッシュボードを提供します。クラウドアカウント不要、テレメトリなし、自動送信なし。
 
@@ -44,9 +44,9 @@
 
 ## リンク
 
-- **リポジトリ:** https://github.com/Fighter92/career-ops-ui
-- **親プロジェクト:** https://github.com/Fighter92/career-ops · ドキュメント: https://career-ops.org/docs
-- **リリース:** https://github.com/Fighter92/career-ops-ui/releases
+- **リポジトリ:** https://github.com/Fighter90/career-ops-ui
+- **親プロジェクト:** https://github.com/Fighter90/career-ops · ドキュメント: https://career-ops.org/docs
+- **リリース:** https://github.com/Fighter90/career-ops-ui/releases
 
 ## 言語
 

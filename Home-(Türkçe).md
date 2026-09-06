@@ -1,8 +1,8 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter92/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
+**Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
 > Güncel sürüm: **v1.231.0** · Node ≥ 18 · Express 4 + saf JS SPA · 92 tarayıcı adaptörü · 37 rota modülü · 17 arayüz dili · 3009 birim testi.
 >
@@ -10,7 +10,7 @@
 
 ## Nedir
 
-`career-ops-ui`, [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops) CLI iş arama sisteminin üzerine CRM tarzı bir tarayıcı yüzeyi ekleyen bir **tek sayfa uygulamasıdır (Express + saf JavaScript)**. career-ops'un yerini almaz — bir career-ops projesinin **içinde** `career-ops/web-ui/` olarak çalışır ve aynı dosyaları (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) üst klasör (`../`) üzerinden okur/yazar.
+`career-ops-ui`, [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops) CLI iş arama sisteminin üzerine CRM tarzı bir tarayıcı yüzeyi ekleyen bir **tek sayfa uygulamasıdır (Express + saf JavaScript)**. career-ops'un yerini almaz — bir career-ops projesinin **içinde** `career-ops/web-ui/` olarak çalışır ve aynı dosyaları (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) üst klasör (`../`) üzerinden okur/yazar.
 
 Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerinde görsel bir kontrol paneli sunar. Bulut hesabı yok, telemetri yok, otomatik gönderim yok.
 
@@ -44,9 +44,9 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 
 ## Bağlantılar
 
-- **Depo:** https://github.com/Fighter92/career-ops-ui
-- **Üst proje:** https://github.com/Fighter92/career-ops · dokümantasyon: https://career-ops.org/docs
-- **Sürümler:** https://github.com/Fighter92/career-ops-ui/releases
+- **Depo:** https://github.com/Fighter90/career-ops-ui
+- **Üst proje:** https://github.com/Fighter90/career-ops · dokümantasyon: https://career-ops.org/docs
+- **Sürümler:** https://github.com/Fighter90/career-ops-ui/releases
 
 ## Diller
 

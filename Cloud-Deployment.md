@@ -2,7 +2,7 @@
 
 Most people run career-ops on their own laptop. But the pipeline is at its best when it is **always on** — scanning boards while you sleep, keeping the tracker fresh, reachable in a browser from any device. This page is the end-to-end recipe for putting the **whole stack** on a small cloud server: the parent **career-ops** pipeline, the **career-ops-ui** viewer, and the **engine** that runs the AI — either your **Claude subscription** (through the Claude Code CLI) or a local **Hermes** gateway.
 
-> This is operator how-to, not an app feature. The complete, security-focused checklist is [`docs/integrations/HERMES.md`](https://github.com/Fighter92/career-ops-ui/blob/main/docs/integrations/HERMES.md); the in-app version is Help **§31**.
+> This is operator how-to, not an app feature. The complete, security-focused checklist is [`docs/integrations/HERMES.md`](https://github.com/Fighter90/career-ops-ui/blob/main/docs/integrations/HERMES.md); the in-app version is Help **§31**.
 
 ## The three moving parts
 

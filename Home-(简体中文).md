@@ -1,8 +1,8 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**为 AI 求职流水线 [career-ops](https://github.com/Fighter92/career-ops) 打造的简洁文档风格 Web 界面。** 在一个浏览器标签页中完成搜索、评估、深度调研、投递和追踪每一个职位。
+**为 AI 求职流水线 [career-ops](https://github.com/Fighter90/career-ops) 打造的简洁文档风格 Web 界面。** 在一个浏览器标签页中完成搜索、评估、深度调研、投递和追踪每一个职位。
 
 > 当前版本：**v1.231.0** · Node ≥ 18 · Express 4 + 原生 JS SPA · 92 个扫描适配器 · 37 个路由模块 · 17 种界面语言 · 3009 个单元测试。
 >
@@ -10,7 +10,7 @@
 
 ## 简介
 
-`career-ops-ui` 是一个 **Express + 原生 JavaScript 单页应用**，在 [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops) CLI 求职系统之上提供 CRM 风格的浏览器界面。它不替代 career-ops — 它作为 `career-ops/web-ui/` 运行在 career-ops 项目**内部**，并通过父目录（`../`）读写同一批文件（`cv.md`、`config/profile.yml`、`data/applications.md`、`reports/`、`portals.yml` 等）。
+`career-ops-ui` 是一个 **Express + 原生 JavaScript 单页应用**，在 [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops) CLI 求职系统之上提供 CRM 风格的浏览器界面。它不替代 career-ops — 它作为 `career-ops/web-ui/` 运行在 career-ops 项目**内部**，并通过父目录（`../`）读写同一批文件（`cv.md`、`config/profile.yml`、`data/applications.md`、`reports/`、`portals.yml` 等）。
 
 CLI 继续负责斜杠命令模式和表单填写；SPA 则在同一份数据之上提供可视化仪表盘。无云端账户、无遥测、绝不自动提交。
 
@@ -44,9 +44,9 @@ CLI 继续负责斜杠命令模式和表单填写；SPA 则在同一份数据之
 
 ## 链接
 
-- **代码仓库：** https://github.com/Fighter92/career-ops-ui
-- **父项目：** https://github.com/Fighter92/career-ops · 文档：https://career-ops.org/docs
-- **发布：** https://github.com/Fighter92/career-ops-ui/releases
+- **代码仓库：** https://github.com/Fighter90/career-ops-ui
+- **父项目：** https://github.com/Fighter90/career-ops · 文档：https://career-ops.org/docs
+- **发布：** https://github.com/Fighter90/career-ops-ui/releases
 
 ## 语言
 

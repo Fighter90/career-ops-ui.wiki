@@ -1,6 +1,6 @@
 # Getting Started
 
-career-ops-ui is a **dashboard on top of** [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). It runs **inside** a career-ops project as `career-ops/web-ui/` and reads your `cv.md`, `config/`, and `data/` from the parent folder via `../`. It does **not** work standalone — you need the parent `career-ops` repo too.
+career-ops-ui is a **dashboard on top of** [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). It runs **inside** a career-ops project as `career-ops/web-ui/` and reads your `cv.md`, `config/`, and `data/` from the parent folder via `../`. It does **not** work standalone — you need the parent `career-ops` repo too.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ Production runtime dependencies are intentionally minimal: `express`, `js-yaml`,
 ### Option 1 — one curl (sets up everything)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/bin/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/bin/setup.sh | bash
 ```
 
 Clones **both** repos, arranges the `career-ops/web-ui/` layout, installs deps, runs the doctor, starts the server at `http://127.0.0.1:4317`, and opens the dashboard.
@@ -25,7 +25,7 @@ Clones **both** repos, arranges the `career-ops/web-ui/` layout, installs deps, 
 
 ```bash
 cd career-ops                                                   # your existing career-ops project
-git clone https://github.com/Fighter92/career-ops-ui.git web-ui
+git clone https://github.com/Fighter90/career-ops-ui.git web-ui
 cd web-ui
 npm install
 npx career-ops-ui init        # interactive: pick LLM provider + paste its key → parent career-ops/.env

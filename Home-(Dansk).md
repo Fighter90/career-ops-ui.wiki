@@ -1,8 +1,8 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter92/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
+**En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter90/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
 
 > Aktuel udgivelse: **v1.231.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 92 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 3009 enhedstests.
 >
@@ -10,7 +10,7 @@
 
 ## Hvad er det
 
-`career-ops-ui` er en **single-page-app (Express + vanilla JavaScript)**, der lægger en CRM-agtig browserflade oven på CLI-systemet [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). Den erstatter ikke career-ops — den kører **inde i** et career-ops-projekt som `career-ops/web-ui/` og læser/skriver de samme filer (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) gennem forældremappen via `../`.
+`career-ops-ui` er en **single-page-app (Express + vanilla JavaScript)**, der lægger en CRM-agtig browserflade oven på CLI-systemet [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). Den erstatter ikke career-ops — den kører **inde i** et career-ops-projekt som `career-ops/web-ui/` og læser/skriver de samme filer (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) gennem forældremappen via `../`.
 
 CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visuelt dashboard over de samme data. Ingen cloud-konti, ingen telemetri, ingen automatisk indsendelse.
 
@@ -44,9 +44,9 @@ CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visu
 
 ## Links
 
-- **Repository:** https://github.com/Fighter92/career-ops-ui
-- **Forældreprojekt:** https://github.com/Fighter92/career-ops · dokumentation: https://career-ops.org/docs
-- **Udgivelser:** https://github.com/Fighter92/career-ops-ui/releases
+- **Repository:** https://github.com/Fighter90/career-ops-ui
+- **Forældreprojekt:** https://github.com/Fighter90/career-ops · dokumentation: https://career-ops.org/docs
+- **Udgivelser:** https://github.com/Fighter90/career-ops-ui/releases
 
 ## Sprog
 

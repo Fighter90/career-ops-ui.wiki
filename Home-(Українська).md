@@ -1,8 +1,8 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**Чистий веб-інтерфейс у документаційному стилі для AI-конвеєра пошуку роботи [career-ops](https://github.com/Fighter92/career-ops).** Шукайте, оцінюйте, досліджуйте, відгукуйтесь і відстежуйте кожну вакансію в одній вкладці браузера.
+**Чистий веб-інтерфейс у документаційному стилі для AI-конвеєра пошуку роботи [career-ops](https://github.com/Fighter90/career-ops).** Шукайте, оцінюйте, досліджуйте, відгукуйтесь і відстежуйте кожну вакансію в одній вкладці браузера.
 
 > Поточний реліз: **v1.231.0** · Node ≥ 18 · Express 4 + SPA на ванільному JS · 92 адаптерів сканера · 37 модуль маршрутів · 17 мов інтерфейсу · 3009 юніт-тестів.
 >
@@ -10,7 +10,7 @@
 
 ## Що це
 
-`career-ops-ui` — це **односторінковий застосунок (Express + ванільний JavaScript)**, який додає CRM-подібний браузерний інтерфейс поверх CLI-системи [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops). Він не замінює career-ops — він працює **всередині** проєкту career-ops як `career-ops/web-ui/` і читає/записує ті самі файли (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) через батьківську теку `../`.
+`career-ops-ui` — це **односторінковий застосунок (Express + ванільний JavaScript)**, який додає CRM-подібний браузерний інтерфейс поверх CLI-системи [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops). Він не замінює career-ops — він працює **всередині** проєкту career-ops як `career-ops/web-ui/` і читає/записує ті самі файли (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) через батьківську теку `../`.
 
 CLI, як і раніше, відповідає за slash-команди та заповнення форм; SPA дає візуальну панель поверх тих самих даних. Без хмарних акаунтів, без телеметрії, без автовідправлення.
 
@@ -44,9 +44,9 @@ CLI, як і раніше, відповідає за slash-команди та �
 
 ## Посилання
 
-- **Репозиторій:** https://github.com/Fighter92/career-ops-ui
-- **Батьківський проєкт:** https://github.com/Fighter92/career-ops · документація: https://career-ops.org/docs
-- **Релізи:** https://github.com/Fighter92/career-ops-ui/releases
+- **Репозиторій:** https://github.com/Fighter90/career-ops-ui
+- **Батьківський проєкт:** https://github.com/Fighter90/career-ops · документація: https://career-ops.org/docs
+- **Релізи:** https://github.com/Fighter90/career-ops-ui/releases
 
 ## Мови
 

@@ -1,8 +1,8 @@
 # career-ops-ui
 
-<p align="center"><img src="https://raw.githubusercontent.com/Fighter92/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Fighter90/career-ops-ui/main/images/providers.png" alt="18 LLM providers — real brand logos" width="760"></p>
 
-**[career-ops](https://github.com/Fighter92/career-ops) AI जॉब-सर्च पाइपलाइन के लिए एक स्वच्छ, डॉक्स-शैली वाला वेब इंटरफ़ेस।** एक ही ब्राउज़र टैब से हर ऑफर को खोजें, मूल्यांकन करें, गहराई से जानें, आवेदन करें और ट्रैक करें।
+**[career-ops](https://github.com/Fighter90/career-ops) AI जॉब-सर्च पाइपलाइन के लिए एक स्वच्छ, डॉक्स-शैली वाला वेब इंटरफ़ेस।** एक ही ब्राउज़र टैब से हर ऑफर को खोजें, मूल्यांकन करें, गहराई से जानें, आवेदन करें और ट्रैक करें।
 
 > वर्तमान रिलीज़: **v1.231.0** · Node ≥ 18 · Express 4 + वैनिला-JS SPA · 92 स्कैनर एडेप्टर · 37 रूट मॉड्यूल · 17 UI भाषाएं · 3009 यूनिट टेस्ट।
 >
@@ -10,7 +10,7 @@
 
 ## क्या है
 
-`career-ops-ui` एक **एकल-पृष्ठ ऐप (Express + वैनिला JavaScript)** है जो [`Fighter92/career-ops`](https://github.com/Fighter92/career-ops) CLI जॉब-सर्च सिस्टम के ऊपर एक CRM-शैली की ब्राउज़र सतह जोड़ता है। यह career-ops की जगह नहीं लेता — यह career-ops प्रोजेक्ट के **अंदर** `career-ops/web-ui/` के रूप में चलता है और वही फ़ाइलें (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) पैरेंट फ़ोल्डर `../` के माध्यम से पढ़ता/लिखता है।
+`career-ops-ui` एक **एकल-पृष्ठ ऐप (Express + वैनिला JavaScript)** है जो [`Fighter90/career-ops`](https://github.com/Fighter90/career-ops) CLI जॉब-सर्च सिस्टम के ऊपर एक CRM-शैली की ब्राउज़र सतह जोड़ता है। यह career-ops की जगह नहीं लेता — यह career-ops प्रोजेक्ट के **अंदर** `career-ops/web-ui/` के रूप में चलता है और वही फ़ाइलें (`cv.md`, `config/profile.yml`, `data/applications.md`, `reports/`, `portals.yml`, …) पैरेंट फ़ोल्डर `../` के माध्यम से पढ़ता/लिखता है।
 
 CLI slash-कमांड मोड और फ़ॉर्म-फ़िलिंग के लिए ज़िम्मेदार बना रहता है; SPA उसी डेटा पर एक विज़ुअल डैशबोर्ड देता है। कोई क्लाउड खाता नहीं, कोई टेलीमेट्री नहीं, कोई ऑटो-सबमिट नहीं।
 
@@ -44,9 +44,9 @@ CLI slash-कमांड मोड और फ़ॉर्म-फ़िलिं
 
 ## लिंक
 
-- **रिपॉज़िटरी:** https://github.com/Fighter92/career-ops-ui
-- **पैरेंट प्रोजेक्ट:** https://github.com/Fighter92/career-ops · दस्तावेज़ीकरण: https://career-ops.org/docs
-- **रिलीज़:** https://github.com/Fighter92/career-ops-ui/releases
+- **रिपॉज़िटरी:** https://github.com/Fighter90/career-ops-ui
+- **पैरेंट प्रोजेक्ट:** https://github.com/Fighter90/career-ops · दस्तावेज़ीकरण: https://career-ops.org/docs
+- **रिलीज़:** https://github.com/Fighter90/career-ops-ui/releases
 
 ## भाषाएं
 
