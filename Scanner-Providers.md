@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.233.2** the scanner ships **92 adapters — 87 EN-region + 5 RU**.
+As of **v1.234.0** the scanner ships **92 adapters — 87 EN-region + 5 RU**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
@@ -172,8 +172,9 @@ The full walkthrough lives in the in-app help guide §17 ("How to add a new job-
 2. **EN boards:** add `server/lib/portals/adapters/<slug>.mjs` implementing the adapter contract — `matches(url)` and `buildEndpoint(...)` (**must return a string or null**, never an object) — and register it in `server/lib/portals/registry.mjs::ALL_ADAPTERS`. Update the count assertions in `tests/adapter-registry.test.mjs` and `tests/scan-sources-endpoint.test.mjs`.
 3. **RU sources:** add a `RU_DISPATCH` row in `ru-scanner.mjs`.
 4. **SSRF host-pinning (mandatory):** every adapter pins its hostname with an **anchored** regex (e.g. `/(^|\.)justjoin\.it$/i` — so `justjoin.it.evil.com` can't spoof) and rejects `http:`. Adapters with no stable vendor host (e.g. Radancy) validate the endpoint path shape and are selected only via an explicit `provider:` key in `portals.yml`. Parity tests must cover: evil host rejected, `http:` rejected, suffix-spoof rejected, parse happy path, pagination stop condition.
-5. **Config-driven providers:** POST/GraphQL/paginated boards thread `opts.company` through `buildEndpoint`; keep `buildEndpoint` returning a string.
-6. Add a parity test suite (`tests/sources-parity-*.test.mjs`, stubbed transport — no network), bump the registry counts, and fan out docs ×17 per the [[Release Process|Release-Process]].
+5. **Host-controlled ids go through `_safe-url.mjs` (since v1.234.0):** `encodeURIComponent` throws `URIError` on a lone UTF-16 surrogate, and a JSON payload can carry one — inside a parse loop that aborts the loop and loses the whole page. Build the job URL with `safeEncodeURIComponent(id)` and drop just that posting on `null`. Config-derived values (`portals.yml` segments, locale codes) keep the strict encode so a config bug fails loud. `tests/sources-url-encoding-surrogate.test.mjs` enforces it: a new source with a bare `encodeURIComponent` on a `url` line fails CI unless it is allowlisted there with a reason.
+6. **Config-driven providers:** POST/GraphQL/paginated boards thread `opts.company` through `buildEndpoint`; keep `buildEndpoint` returning a string.
+7. Add a parity test suite (`tests/sources-parity-*.test.mjs`, stubbed transport — no network), bump the registry counts, and fan out docs ×17 per the [[Release Process|Release-Process]].
 
 ## Scan behavior
 
