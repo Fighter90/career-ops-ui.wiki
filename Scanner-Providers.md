@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.235.0** the scanner ships **92 adapters — 87 EN-region + 5 RU**.
+As of **v1.236.0** the scanner ships **94 adapters — 89 EN-region + 5 RU**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
@@ -9,19 +9,21 @@ As of **v1.235.0** the scanner ships **92 adapters — 87 EN-region + 5 RU**.
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 87` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 89` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (87)
+## EN adapters (89)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
 | id (`value`) | Label | Kind | Notes |
 |---|---|---|---|
+| `generalist-world` | Generalist World | board-wide | generalist/ops roles; fails loud on markup change |
 | `greenhouse` | Greenhouse | per-tenant | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` | Office lists are sorted before they reach the posting's `location`: Greenhouse does not promise `offices[]` order between responses, so an unsorted join let a re-ordered board make an unchanged posting read as new — v1.230.0
 | `ashby` | Ashby | per-tenant | `api.ashbyhq.com/posting-api/job-board/<slug>` |
 | `lever` | Lever | per-tenant | `api.lever.co/v0/postings/<slug>`; **v1.118.0:** detects EU boards `jobs.eu.lever.co` → `api.eu.lever.co` |
+| `pythonorg` | Python.org Jobs | board-wide | Python roles; employer attribution required |
 | `workable` | Workable | per-tenant | |
 | `smartrecruiters` | SmartRecruiters | per-tenant | |
 | `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results; **v1.119.0:** browser-like headers (UA/accept-language/origin/referer derived from the CXS URL) clear Cloudflare-gated tenants |
@@ -173,7 +175,7 @@ The full walkthrough lives in the in-app help guide §17 ("How to add a new job-
 3. **RU sources:** add a `RU_DISPATCH` row in `ru-scanner.mjs`.
 4. **SSRF host-pinning (mandatory):** every adapter pins its hostname with an **anchored** regex (e.g. `/(^|\.)justjoin\.it$/i` — so `justjoin.it.evil.com` can't spoof) and rejects `http:`. Adapters with no stable vendor host (e.g. Radancy) validate the endpoint path shape and are selected only via an explicit `provider:` key in `portals.yml`. Parity tests must cover: evil host rejected, `http:` rejected, suffix-spoof rejected, parse happy path, pagination stop condition.
 5. **Host-controlled ids go through `_safe-url.mjs` (since v1.234.0):** `encodeURIComponent` throws `URIError` on a lone UTF-16 surrogate, and a JSON payload can carry one — inside a parse loop that aborts the loop and loses the whole page. Build the job URL with `safeEncodeURIComponent(id)` and drop just that posting on `null`. Config-derived values (`portals.yml` segments, locale codes) keep the strict encode so a config bug fails loud. `tests/sources-url-encoding-surrogate.test.mjs` enforces it: a new source with a bare `encodeURIComponent` on a `url` line fails CI unless it is allowlisted there with a reason.
-6. **Identity in a URL fragment must be promoted (since v1.235.0):** the dedup key (`server/lib/url-key.mjs`) drops fragments, because almost all of them are presentation-only. If a board puts the posting id ONLY in the hash — MokaHR's `…/{tenant}/{id}#/job/{n}` is the case in our registry — every job on that tenant collapses to one key and the extras vanish silently (from the pipeline, and from the scanner as "already seen"). `promoteKnownFragmentIdentity` recognizes `#/job/{id}` and `#/jobs/{id}`; a board with a different hash shape needs a case added there **and** a test, not a change to what the key drops.
+6. **Identity in a URL fragment must be promoted (since v1.236.0):** the dedup key (`server/lib/url-key.mjs`) drops fragments, because almost all of them are presentation-only. If a board puts the posting id ONLY in the hash — MokaHR's `…/{tenant}/{id}#/job/{n}` is the case in our registry — every job on that tenant collapses to one key and the extras vanish silently (from the pipeline, and from the scanner as "already seen"). `promoteKnownFragmentIdentity` recognizes `#/job/{id}` and `#/jobs/{id}`; a board with a different hash shape needs a case added there **and** a test, not a change to what the key drops.
 7. **Config-driven providers:** POST/GraphQL/paginated boards thread `opts.company` through `buildEndpoint`; keep `buildEndpoint` returning a string.
 8. Add a parity test suite (`tests/sources-parity-*.test.mjs`, stubbed transport — no network), bump the registry counts, and fan out docs ×17 per the [[Release Process|Release-Process]].
 
