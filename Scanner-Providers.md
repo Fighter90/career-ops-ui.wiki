@@ -29,7 +29,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results; **v1.119.0:** browser-like headers (UA/accept-language/origin/referer derived from the CXS URL) clear Cloudflare-gated tenants |
 | `recruitee` | Recruitee | per-tenant | |
 | `teamtailor` | Teamtailor | per-tenant | Feed-based |
-| `personio` | Personio | per-tenant | |
+| `personio` | Personio | per-tenant | An explicit `personio: <slug>` pins the tenant to `<slug>.jobs.personio.de`, for boards embedded as an iframe on a company domain where `careers_url` points nowhere useful. Anchored slug allowlist, still gated by the host regex; normalised through `new URL()` because web-ui's host check is case-sensitive — v1.237.0 |
 | `breezy` | Breezy HR | per-tenant | |
 | `bamboohr` | BambooHR | per-tenant | |
 | `rippling` | Rippling | per-tenant | `ats.rippling.com/<slug>` |
@@ -48,7 +48,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `hecklerkoch` | Heckler & Koch | single-company | v1.118.0 |
 | `meituan` | Meituan | single-company | zhaopin.meituan.com JSON API; per-entry `keywords`/`max_pages`, empty-page retry — v1.119.0 |
 | `tencent` | Tencent | single-company | careers.tencent.com Query API; per-entry `keywords`/`max_pages` — v1.119.0 |
-| `oraclecloud` | Oracle Cloud (ORC) | per-tenant | `recruitingCEJobRequisitions` REST API of `*.fa[.<region>][.ocs].oraclecloud.com` tenants (JPMC, Oracle, BNY Mellon, Amex, …); siteNumber from `careers_url`, WAF-aware UA — v1.123.0 |
+| `oraclecloud` | Oracle Cloud (ORC) | per-tenant | `recruitingCEJobRequisitions` REST API of `*.fa[.<region>][.ocs].oraclecloud.com` tenants (JPMC, Oracle, BNY Mellon, Amex, …); siteNumber from `careers_url`, WAF-aware UA. A SHORT page no longer ends the walk: ORC filters rows server-side and serves short pages mid-list (Amex: `TotalJobsCount` 454 over pages of 200/199/54), so paging follows the reported total and only a tenant with no total stops on a short page; `hasMore` stays ignored and `MAX_PAGES` is the backstop — v1.237.0 |
 | `wttj` | Welcome to the Jungle | board-wide | public Algolia index (`wttj_jobs_production_en`), rotating creds bootstrapped from `/api/env`; explicit `wttj: { queries: [...] }` config required — v1.124.0 | Also takes a server-side Algolia `filters` expression (`wttj: { filters: "offices.country_code:FR AND contract_type:full_time" }`), which is what makes a scan exhaustive rather than a sample: a keyword alone cannot narrow a global board, because Algolia's relevance ranking decides which `max_hits` come back and the scanner's own filters run afterwards on what already arrived. With a filter the per-query cap rises 200 → 1000 and `queries` becomes optional — the empty query means everything passing the filter — v1.230.0
 | `agenticjobs` | Agentic Jobs | board-wide | agentic-engineering-jobs.com server-rendered listing, parsed in-process — v1.124.0 |
 | `jobvite` | Jobvite | per-tenant | public XML feed `app.jobvite.com/CompanyJobs/Xml.aspx?c=<companyEId>`; `companyEId` from `company_eid:` config → `c=` of an explicit `api:` → board-page discovery. Two hosts SSRF-pinned (`jobs.jobvite.com` discovery + `app.jobvite.com` feed), no redirect followed. Migrated off the retired JSON API — v1.157.0 |
@@ -88,7 +88,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `landingjobs` | Landing.jobs | board-wide | |
 | `getonbrd` | Get on Board | board-wide | LatAm |
 | `glints` | Glints | board-wide | SE Asia |
-| `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ / HK — SEEK v5 JobSearch API (`/api/jobsearch/v5/search`). One adapter, many markets: pick with `siteKey` — `ID-Main` (id.jobstreet.com), `SG-Main`, `MY-Main`, and `HK-Main` (**hk.jobsdb.com** — Hong Kong keeps the JobsDB brand on the same SEEK platform). Migrated off the retired chalice-search v4 endpoint — v1.227.5 |
+| `jobstreet` | Jobstreet / SEEK | board-wide | SE Asia / ANZ / HK — SEEK v5 JobSearch API (`/api/jobsearch/v5/search`). One adapter, many markets: pick with `siteKey` — `ID-Main` (id.jobstreet.com), `SG-Main`, `MY-Main`, and `HK-Main` (**hk.jobsdb.com** — Hong Kong keeps the JobsDB brand on the same SEEK platform). Markets now also cover `AU-Main` (www.seek.com.au) and `NZ-Main` (www.seek.co.nz). The detail path is keyed on the HOST: only `id.jobstreet.com`/`*.jobstreet.co.id` take the `/id/` locale prefix — every other SEEK host 404s on `/id/job/<id>`, which is what made AU/NZ/SG/MY/HK links dead until v1.237.0. Opt-in `appendWorkType` suffixes titles with `[Part time]` — v1.237.0 |
 | `themuse` | The Muse | board-wide | |
 | `jobbankca` | Job Bank (Canada) | board-wide | jobbank.gc.ca public ATOM feed (Canada's federal national employment service); host-pinned SSRF guard, config-driven keywords with a profile-target fallback — v1.212.0 |
 | `mycareersfuture` | MyCareersFuture | board-wide | api.mycareersfuture.gov.sg public search API (Singapore's national job bank); POST + query-string pagination, host-pinned, config-driven keywords with a profile-target fallback — v1.213.0 |
