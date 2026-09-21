@@ -19,6 +19,7 @@
 - [[Testing and QA|Testing-and-QA]]
 - [[Localization]]
 - [[Release Process|Release-Process]]
+- [[Agentic Practices|Agentic-Practices]]
 
 **Languages (Home)**
 - [Español](Home-(Español))
@@ -36,3 +37,4 @@
 - [Deutsch](Home-(Deutsch))
 - [Italiano](Home-(Italiano))
 - [Türkçe](Home-(Türkçe))
+- [हिन्दी](Home-(हिन्दी))

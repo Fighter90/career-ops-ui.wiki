@@ -43,6 +43,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 | **[[Testing and QA\|Testing-and-QA]]** | The test pyramid, CI gates, CI-isolation rules, QA methodology. |
 | **[[Localization]]** | 17 locales, dict files + assembler, adding keys/locales, RTL, help-bundle parity. |
 | **[[Release Process\|Release-Process]]** | Version bump, ×17 CHANGELOG/help parity, tag → release → publish. |
+| **[[Agentic Practices|Agentic-Practices]]** | How this project is built *with* coding agents — guardrails, skills, isolated fan-outs, the domain dictionary, ADRs, the progress log and workflow evals — audited against *Agentic Coding Design Patterns*. |
 | **[[Troubleshooting & FAQ\|Troubleshooting-FAQ]]** | Common issues and hard-won lessons. |
 
 ## Links
@@ -54,6 +55,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 - **The CareerOps Manifesto:** https://career-ops.org/manifesto — the practice this toolchain implements (surfaced in-app since v1.120.0: sidebar-footer link + help §29)
 - **Methodology:** https://career-ops.org/methodology — how career-ops scores job listings (five dimensions plus the global score, the 4.0 threshold); localized summary at https://cvstart.org/methodology/
 - **Docs:** https://career-ops.org/docs — quick start, FAQ, modes reference, glossary
+- **Agentic Coding Design Patterns:** https://mokevnin.github.io/agentic-coding-design-patterns/ ([ru](https://mokevnin.github.io/agentic-coding-design-patterns/ru/)) — the pattern catalogue this project's agent workflow follows; see [[Agentic Practices|Agentic-Practices]] for what is actually implemented
 - **OpenWorker coworker:** [[OpenWorker Coworker|OpenWorker-Coworker]] — run the whole job search (and launch this dashboard) from [OpenWorker](https://github.com/andrewyng/openworker); repo at https://github.com/Fighter90/career-ops-coworker
 
 ## Languages
