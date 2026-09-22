@@ -43,7 +43,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 | **[[Testing and QA\|Testing-and-QA]]** | The test pyramid, CI gates, CI-isolation rules, QA methodology. |
 | **[[Localization]]** | 17 locales, dict files + assembler, adding keys/locales, RTL, help-bundle parity. |
 | **[[Release Process\|Release-Process]]** | Version bump, ×17 CHANGELOG/help parity, tag → release → publish. |
-| **[[Agentic Practices|Agentic-Practices]]** | How this project is built *with* coding agents — guardrails, skills, isolated fan-outs, the domain dictionary, ADRs, the progress log and workflow evals — audited against *Agentic Coding Design Patterns*. |
+| **[[Agentic Practices\|Agentic-Practices]]** | How this project is built *with* coding agents — guardrails, skills, isolated fan-outs, the domain dictionary, ADRs, the progress log and workflow evals — audited against *Agentic Coding Design Patterns*. |
 | **[[Troubleshooting & FAQ\|Troubleshooting-FAQ]]** | Common issues and hard-won lessons. |
 
 ## Links
