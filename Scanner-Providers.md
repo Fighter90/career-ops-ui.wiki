@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.238.0** the scanner ships **98 sources — 93 EN-region adapters + 5 RU**.
+As of **v1.239.0** the scanner ships **103 sources — 98 EN-region adapters + 5 RU**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
@@ -9,24 +9,24 @@ As of **v1.238.0** the scanner ships **98 sources — 93 EN-region adapters + 5 
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 93` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 98` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (93)
+## EN adapters (98)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
 | id (`value`) | Label | Kind | Notes |
 |---|---|---|---|
 | `generalist-world` | Generalist World | board-wide | generalist/ops roles; fails loud on markup change |
-| `greenhouse` | Greenhouse | per-tenant | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` | Office lists are sorted before they reach the posting's `location`: Greenhouse does not promise `offices[]` order between responses, so an unsorted join let a re-ordered board make an unchanged posting read as new — v1.230.0
+| `greenhouse` | Greenhouse | per-tenant | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` | Office lists are sorted before they reach the posting's `location`: Greenhouse does not promise `offices[]` order between responses, so an unsorted join let a re-ordered board make an unchanged posting read as new — v1.230.0 **v1.239.0:** embed boards (`/embed/job_board?for=<board>`) read the board from `?for=` on Greenhouse hosts only. |
 | `ashby` | Ashby | per-tenant | `api.ashbyhq.com/posting-api/job-board/<slug>` |
 | `lever` | Lever | per-tenant | `api.lever.co/v0/postings/<slug>`; **v1.118.0:** detects EU boards `jobs.eu.lever.co` → `api.eu.lever.co` |
 | `pythonorg` | Python.org Jobs | board-wide | Python roles; employer attribution required |
 | `workable` | Workable | per-tenant | |
 | `smartrecruiters` | SmartRecruiters | per-tenant | |
-| `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results; **v1.119.0:** browser-like headers (UA/accept-language/origin/referer derived from the CXS URL) clear Cloudflare-gated tenants |
+| `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results; **v1.119.0:** browser-like headers (UA/accept-language/origin/referer derived from the CXS URL) clear Cloudflare-gated tenants; **v1.239.0:** `wd*.myworkdaysite.com/recruiting/<tenant>/<site>` boards |
 | `recruitee` | Recruitee | per-tenant | |
 | `teamtailor` | Teamtailor | per-tenant | Feed-based |
 | `personio` | Personio | per-tenant | An explicit `personio: <slug>` pins the tenant to `<slug>.jobs.personio.de`, for boards embedded as an iframe on a company domain where `careers_url` points nowhere useful. Anchored slug allowlist, still gated by the host regex; normalised through `new URL()` because web-ui's host check is case-sensitive — v1.237.0 |
@@ -109,6 +109,11 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `hiringroom` | HiringRoom | per-tenant | `*.hiringroom.com`. JSON-LD `/portal/jobs` first, legacy `/jobs` cards as fallback; `http://` posting URLs in the payload are rebuilt on HTTPS — v1.238.0 |
 | `peoplesoft` | PeopleSoft Candidate Gateway | per-tenant | Detected by the `/psc/{site}/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL` path on any branded host. Follows PeopleSoft's same-origin session redirects itself (max 10 hops, every hop re-pinned to the tenant origin and checked against private addresses), replays the "load more" form (a relative action resolves beside the search page), and marks a partial walk `peoplesoftIncomplete` rather than reporting it as complete — v1.238.0 |
 | `prevueaps` | PrevueAPS | per-tenant | `*.prevueaps.ca`. Resolves the site id from the jobs page, then reads the JSON API — v1.238.0 |
+| `applitrack` | AppliTrack | per-tenant | Frontline AppliTrack K-12 boards, `www.applitrack.com/<district>/onlineapp/` — v1.239.0 |
+| `neogov` | NEOGOV (SchoolJobs / GovernmentJobs) | per-tenant | `schooljobs.com/careers/<agency>` and `governmentjobs.com/careers/<agency>` — v1.239.0 |
+| `occ` | OCC Mundial | board-wide | Mexico's largest job board. Explicit `provider: occ` with search queries only — v1.239.0 |
+| `redrover` | Red Rover | per-tenant | K-12 staffing, `jobs.redroverk12.com/org/<id>`; remote postings labelled `Remote` — v1.239.0 |
+| `schoolspring` | SchoolSpring | per-tenant | `<district>.schoolspring.com` — v1.239.0 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |

@@ -4,7 +4,7 @@
 
 **AI 구직 파이프라인 [career-ops](https://github.com/Fighter90/career-ops)를 위한 깔끔한 문서 스타일 웹 인터페이스.** 하나의 브라우저 탭에서 모든 공고를 검색하고, 평가하고, 심층 조사하고, 지원하고, 추적하세요.
 
-> 현재 릴리스: **v1.238.0** · Node ≥ 18 · Express 4 + 바닐라 JS SPA · 스캐너 어댑터 98개 · 라우트 모듈 37개 · UI 로케일 17개 · 단위 테스트 3481개.
+> 현재 릴리스: **v1.239.0** · Node ≥ 18 · Express 4 + 바닐라 JS SPA · 스캐너 어댑터 103개 · 라우트 모듈 37개 · UI 로케일 17개 · 단위 테스트 3774개.
 >
 > _비공식 UI — career-ops / santifer와 제휴하거나 보증받지 않았습니다._
 
@@ -16,7 +16,7 @@
 
 ## 주요 기능
 
-- **토큰 제로 포털 스캔** — 자동 등록되는 어댑터 98개(EN 93 + RU 5)가 공개 채용 보드 API를 직접 호출하며 LLM 비용이 들지 않습니다.
+- **토큰 제로 포털 스캔** — 자동 등록되는 어댑터 103개(EN 98 + RU 5)가 공개 채용 보드 API를 직접 호출하며 LLM 비용이 들지 않습니다.
 - **공고 평가 및 리포트** — 6개 차원 0.0–5.0 루브릭 평가, 기업 심층 리서치, PDF/DOCX 이력서 생성.
 - **지원 트래커** — 정식 `Hired` 상태와 취업 축하 배너를 포함한 전체 퍼널.
 - **CV Studio** — 목소리 매칭 리라이트, JD 맞춤 CV + 커버레터, 이력서 진단, 브라우저 내 PII 마스킹.
@@ -35,7 +35,7 @@
 | [Architecture](Architecture) | Express 오케스트레이터 + 라우트 모듈 37개, SPA, 두 개의 스캐너 레지스트리, 데이터 흐름. |
 | [Features](Features) | 모든 `#/` 뷰와 이를 지원하는 API 라우트. |
 | [API-Reference](API-Reference) | 모듈별로 정리한 REST + SSE 표면. |
-| [Scanner-Providers](Scanner-Providers) | EN 어댑터 93개 + RU 소스 5개, 새 어댑터 추가 방법. |
+| [Scanner-Providers](Scanner-Providers) | EN 어댑터 98개 + RU 소스 5개, 새 어댑터 추가 방법. |
 | [Security](Security) | CSP, SSRF 가드, XSS 경계, 레이트 리밋. |
 | [Testing-and-QA](Testing-and-QA) | 테스트 피라미드, CI 게이트, QA 방법론. |
 | [Localization](Localization) | 로케일 16개, 사전 파일, RTL, 도움말 패리티. |
