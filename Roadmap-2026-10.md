@@ -31,8 +31,12 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 
 1. Gates: `npm run test:ci` + `npm run test:e2e:browser` + `node evals/workflow/run.mjs` — all green before the PR.
 2. Ship train per `docs/sdd/HANDOFF.md`: PR → CI → squash-merge → tag → Release → publish-package → Pages → **resumecraft.ru deploy (`mode=deploy`) → `mode=verify`** → Playwright pass on prod → wiki refresh → `PROGRESS.md`.
-3. **Full regression after every release — both stands**: local `127.0.0.1:4317` and prod (resumecraft.ru), all views, ×17 locales, LLM providers (live via `remote-qa.yml -f live=true`), scanner (`-f scan=true`).
+3. **Full regression after every release — both stands**: local `127.0.0.1:4317` and prod (resumecraft.ru), all views, ×17 locales, LLM providers (live via `remote-qa.yml -f live=true`), scanner (`-f scan=true`), plus an adversarial Playwright pass (creds via env, never committed).
 4. A `qa/QA-REGRESSION-PROMPT-vX.Y.Z.md` is written per release (previous one archived to `qa/archive/`).
-5. `CHANGELOG.md` + `CHANGELOG.<locale>.md` ×17 updated in the same release (one agent per locale; English is the source of truth).
-6. Wiki (this wiki) refreshed in the same release: Home ×17 banners, Scanner-Providers, Testing-and-QA / Release-Process counts.
-7. cvstart.org rebuilt after all 17 changelogs are final (`cd site && npm run build`).
+5. `CHANGELOG.md` + `CHANGELOG.<locale>.md` ×17 updated in the same release (one agent per locale; English is the source of truth; changelog parity + `locale-fanout-integrity` grader green).
+6. **A spec per phase/release in `docs/sdd/specs/`** (template `_TEMPLATE.md`), Verification filled with real output before merge.
+7. Wiki refreshed in the same release: Home ×17 banners, Scanner-Providers, Testing-and-QA / Release-Process counts, this Roadmap page.
+8. cvstart.org rebuilt after all 17 changelogs are final (`cd site && npm run build`; `grep -L 'X.Y.Z' site/src/content/changelog/*.md` prints nothing).
+9. **Linear statuses move with the work**: In Progress when an agent starts, In Review when the PR is up, Done only when deployed and verified — with an evidence comment (counts, run links). Bugs found in regression become Linear issues immediately and are executed until done.
+
+The canonical rules block lives in `docs/sdd/HANDOFF.md` → *Post-release standing rules* (user-mandated 2026-10-07).
