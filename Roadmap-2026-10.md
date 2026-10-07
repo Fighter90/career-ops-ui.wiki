@@ -13,6 +13,7 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 - **v1.240.0** — parent parity @ `62905981` (109 sources) + pipeline checklist (#380).
 - **v1.241.0** — review hardening (security, crash, data-loss) + job map (#381), 28-agent code review closure.
 - **v1.241.1** — evaluations end to end in every locale (192 KB context budget, 300 s timeout, hi/ja language lock), job map long locations, deploy vs the hourly scan (timers hold/resume), job map on cvstart.org ×17.
+- **v1.242.0** — sources correctness (Phase 2): `_shape.mjs` page-1 throws across ~40 sources, justjoin/nofluffjobs/himalayas/jobicy alive again, exact-host adapter pins (SSRF), workday/telegram/tencent pagination, remote-RE tightening. Tests 4419 → 4812; coverage 98.15 % line / 89.36 % branch. Spec: `docs/sdd/specs/2026-10-07-sources-correctness-v1.242.0.md`.
 
 ## Open phases (Linear → concern)
 
