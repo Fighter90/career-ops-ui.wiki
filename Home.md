@@ -4,7 +4,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.241.0** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 109 scanner adapters · 37 route modules · 17 UI locales · 4404 unit tests.
+> Current release: **v1.241.1** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 109 scanner adapters · 37 route modules · 17 UI locales · 4419 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 
@@ -38,6 +38,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 | **[[Features]]** | Every `#/` view and the API routes behind it. |
 | **[[API Reference\|API-Reference]]** | The REST + SSE surface grouped by route module, read vs write, fail-soft contracts. |
 | **[[Scanner Providers\|Scanner-Providers]]** | All 104 EN adapters + 5 RU sources, how to add one, the two-registry rule, SSRF host-pinning. |
+| **[[Roadmap 2026-10\|Roadmap-2026-10]]** | The October 2026 plan — shipped releases, open phases, documentation tasks; mirror of the Linear project. Standing release process (regression ×2 stands, QA prompts, CHANGELOG ×17, wiki/cvstart.org freshness). |
 | **[[Security]]** | CSP, SSRF guard, XSS boundaries, rate limiting, secrets hygiene, CodeQL posture. |
 | **[[Cloud Deployment\|Cloud-Deployment]]** | Run the whole stack (career-ops + career-ops-ui + engine) on a cloud server: the three parts, provision, engine choice, and the security invariants that must survive the move off loopback. |
 | **[[Testing and QA\|Testing-and-QA]]** | The test pyramid, CI gates, CI-isolation rules, QA methodology. |

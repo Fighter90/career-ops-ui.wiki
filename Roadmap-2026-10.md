@@ -1,0 +1,38 @@
+# Roadmap — October 2026 (mirror of the Linear project)
+
+The live task board is the Linear workspace **carrer-ops-ui** → project
+«Дорожная карта career-ops-ui (октябрь 2026)» (issues CAR-1…). This page mirrors its
+structure so a reader on GitHub sees the same plan. Issue texts are in Russian on
+Linear; this page is the English summary.
+
+Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
+`docs/sdd/HANDOFF.md` (rules + ship train).
+
+## Shipped
+
+- **v1.240.0** — parent parity @ `62905981` (109 sources) + pipeline checklist (#380).
+- **v1.241.0** — review hardening (security, crash, data-loss) + job map (#381), 28-agent code review closure.
+- **v1.241.1** — evaluations end to end in every locale (192 KB context budget, 300 s timeout, hi/ja language lock), job map long locations, deploy vs the hourly scan (timers hold/resume), job map on cvstart.org ×17.
+
+## Open phases (Linear → concern)
+
+| Linear | Concern | Phase |
+|---|---|---|
+| CAR-8…CAR-16 | **v1.242.0 — sources correctness**: dead sources (justjoin, nofluffjobs), himalayas/jobicy pagination, `_shape.mjs` guards (malformed 200 throws), adapter host pins (lever/greenhouse/ashby/smartrecruiters SSRF), workday pagination, workingnomads SSRF | 2 |
+| CAR-18…CAR-24 | **v1.243.0 — client**: views (unsaved-edit guards, SSE orphans, listener leaks), libs (Unicode word boundaries, salary parsers), CSS/a11y (dark toast contrast, sticky banners, RTL), i18n (da detect, hi leaks) | 3 |
+| CAR-25 | **v1.244.0 — `#/scan` redesign** (spec: `docs/sdd/specs/2026-10-06-scan-page-redesign.md`) | 4 |
+| CAR-26 | **v1.245.0 — Tamil locale (ta), the 18th language** | 5 |
+| CAR-27 | **v1.246.0 — upstream ports** (liveness, inline tracker status, Anthropic model ids, fix-report-links runner, Gem isoCountry) | 6 |
+| CAR-28 | Operator actions (secrets → production environment, tags on the server) | — |
+| CAR-29 | UI redesign pass (Higgsfield MCP) — senior-level visual quality on top of the a11y fixes | — |
+| CAR-31…CAR-35 | **Documentation**: in-app help ×17 actualization, system-prompt docs review, whole-project docs review, cvstart.org review, cvstart.org help actualization | — |
+
+## Standing process (every release, no exceptions)
+
+1. Gates: `npm run test:ci` + `npm run test:e2e:browser` + `node evals/workflow/run.mjs` — all green before the PR.
+2. Ship train per `docs/sdd/HANDOFF.md`: PR → CI → squash-merge → tag → Release → publish-package → Pages → **resumecraft.ru deploy (`mode=deploy`) → `mode=verify`** → Playwright pass on prod → wiki refresh → `PROGRESS.md`.
+3. **Full regression after every release — both stands**: local `127.0.0.1:4317` and prod (resumecraft.ru), all views, ×17 locales, LLM providers (live via `remote-qa.yml -f live=true`), scanner (`-f scan=true`).
+4. A `qa/QA-REGRESSION-PROMPT-vX.Y.Z.md` is written per release (previous one archived to `qa/archive/`).
+5. `CHANGELOG.md` + `CHANGELOG.<locale>.md` ×17 updated in the same release (one agent per locale; English is the source of truth).
+6. Wiki (this wiki) refreshed in the same release: Home ×17 banners, Scanner-Providers, Testing-and-QA / Release-Process counts.
+7. cvstart.org rebuilt after all 17 changelogs are final (`cd site && npm run build`).
