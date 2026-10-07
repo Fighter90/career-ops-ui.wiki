@@ -17,6 +17,10 @@ plus `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`.
 - **`script-src` excludes `'unsafe-inline'` and `'unsafe-eval'` on purpose.** Every event handler in the SPA is `addEventListener` — never inline `onclick=`. Widgets that ship SVG use static constants, not user-influenced markup.
 - `connect-src 'self'` means the browser never talks to third parties — model catalogues (OpenRouter), company favicons, and provider APIs are all proxied server-side.
 
+## Request guard (v1.241.0)
+
+The server refuses a `Host` header it does not serve (DNS rebinding) and cross-origin writes and side-effecting GETs (`/api/stream/*`, `/api/run/*`, `/api/geocode`) via a same-origin check (CSRF). Operators behind a reverse proxy must set `ALLOWED_HOSTS=<public host>`; the `deploy.yml` workflow writes it as a systemd drop-in. See [Cloud Deployment](Cloud-Deployment).
+
 ## SSRF guard
 
 Two layers, one boundary each:

@@ -37,6 +37,7 @@ You can **mix** them: a Claude subscription for the parent's heavy agent work, a
 Moving off `127.0.0.1` means the safety loopback gave you for free must now be built explicitly — **the code is identical; only the exposure changes.**
 
 - Keep the app on loopback; put a reverse proxy (**nginx** / **Caddy**) in front that terminates **HTTPS** (Let's Encrypt / automatic TLS) and forwards to `127.0.0.1:4317`.
+- **`ALLOWED_HOSTS` (v1.241.0).** The request guard refuses any `Host` the server does not serve (DNS-rebinding defense) and cross-site writes (CSRF). Behind a reverse proxy that forwards your public name, set `ALLOWED_HOSTS=<public host>` (operator setting; `deploy.yml` writes it as a systemd drop-in from the public URL). Without it the proxied requests are rejected.
 - Run it under **systemd** or `pm2` as a dedicated **non-root** user, `Restart=on-failure`.
 - Put **authentication** in front — the app has no login of its own, so the proxy (basic-auth, SSO forward-auth, or a private network / VPN) is what keeps strangers out.
 - When you set `HOST=0.0.0.0` so the proxy can reach it, the built-in hardening that was a no-op on loopback switches on and becomes load-bearing: the LLM rate-limit, the `safeGet` DNS-rebind defense, and path-name sanitizing.
