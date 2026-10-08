@@ -21,6 +21,7 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 |---|---|---|
 | CAR-8…CAR-16 | **v1.242.0 — sources correctness**: dead sources (justjoin, nofluffjobs), himalayas/jobicy pagination, `_shape.mjs` guards (malformed 200 throws), adapter host pins (lever/greenhouse/ashby/smartrecruiters SSRF), workday pagination, workingnomads SSRF | 2 |
 | CAR-18…CAR-24, CAR-36…CAR-43 ✅ | **v1.243.0/1/2 — client** — SHIPPED (see Shipped) | 3 |
+| CAR-25 ✅ | **v1.244.0 — #/scan redesign** — SHIPPED (see Shipped) | 4 |
 | CAR-25 | **v1.244.0 — `#/scan` redesign** (spec: `docs/sdd/specs/2026-10-06-scan-page-redesign.md`) | 4 |
 | CAR-26 | **v1.245.0 — Tamil locale (ta), the 18th language** | 5 |
 | CAR-27 | **v1.246.0 — upstream ports** (liveness, inline tracker status, Anthropic model ids, fix-report-links runner, Gem isoCountry) | 6 |
