@@ -13,6 +13,10 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 - **v1.240.0** — parent parity @ `62905981` (109 sources) + pipeline checklist (#380).
 - **v1.241.0** — review hardening (security, crash, data-loss) + job map (#381), 28-agent code review closure.
 - **v1.241.1** — evaluations end to end in every locale (192 KB context budget, 300 s timeout, hi/ja language lock), job map long locations, deploy vs the hourly scan (timers hold/resume), job map on cvstart.org ×17.
+- **v1.243.0/1/2** — client fixes (Phase 3): unsaved-edit buffers (cv/career-plan), outcome modal closes on navigation, Unicode salary/keyword parsing, cv-diagnostics i18n ×17, detect(da/da-DK), CSS AA contrast contracts, SPA-fallback 404. Tests 4812 → 5036 (+ hotfixes → 5045). Spec: `docs/sdd/specs/2026-10-08-client-fixes-v1.243.0.md`.
+- **v1.244.0** — #/scan redesign (Phase 4): two-line row anatomy, boost/fit/score icons with localized aria-labels, title hygiene (country split), pagination (50/page, DOM budget), layout contracts. Tests → 5036. PR #409.
+- **v1.244.1** — regression hotfix: icon aria-label interpolation ({band}/{by}/{score}), 4-segment title country guard, ISO datetime meta dates. CAR-36 modal fix verified on prod. PR #411.
+- **v1.244.2** — scan chrome polish (CAR-46) + results-table hardening (CAR-47): launcher card, terminal status bar (state dot, reduced-motion), capped reposts disclosure (sticky header), filters grid; salary-head clamp (blurb → tooltip), empty-title fallback, seniority nowrap, muted «◎ —» for unscored rows, aux layout contract on the content element. Tests 5045 → 5068. PR #413. Prod verified (15/15 smoke + targeted chrome checks).
 - **v1.242.0** — sources correctness (Phase 2): `_shape.mjs` page-1 throws across ~40 sources, justjoin/nofluffjobs/himalayas/jobicy alive again, exact-host adapter pins (SSRF), workday/telegram/tencent pagination, remote-RE tightening. Tests 4419 → 4812; coverage 98.15 % line / 89.36 % branch. Spec: `docs/sdd/specs/2026-10-07-sources-correctness-v1.242.0.md`.
 
 ## Open phases (Linear → concern)
