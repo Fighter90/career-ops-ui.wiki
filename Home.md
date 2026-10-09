@@ -34,7 +34,7 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 | Page | What's inside |
 |---|---|
 | **[[Getting Started\|Getting-Started]]** | Requirements, install (curl / nested clone), `bin/start.sh` vs `npm start`, how it finds the parent project, first-run tips. |
-| **[[Architecture]]** | The Express orchestrator + `server/lib` + 37 route modules, the SPA, the two scanner registries, the parent read-only contract, data flows. |
+| **[[Architecture]]** | The Express orchestrator + `server/lib` + 39 route modules, the SPA, the two scanner registries, the parent read-only contract, data flows. |
 | **[[Features]]** | Every `#/` view and the API routes behind it. |
 | **[[API Reference\|API-Reference]]** | The REST + SSE surface grouped by route module, read vs write, fail-soft contracts. |
 | **[[Scanner Providers\|Scanner-Providers]]** | All 104 EN adapters + 5 RU sources, how to add one, the two-registry rule, SSRF host-pinning. |
