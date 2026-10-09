@@ -4,7 +4,7 @@
 
 **En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter90/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
 
-> Aktuel udgivelse: **v1.244.1** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 109 scanner-adaptere · 37 rutemoduler · 17 sprog i grænsefladen · 5045 enhedstests.
+> Aktuel udgivelse: **v1.248.2** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 109 scanner-adaptere · 39 rutemoduler · 18 sprog i grænsefladen · 5136 enhedstests.
 >
 > _Uofficiel UI — ikke tilknyttet eller godkendt af career-ops / santifer._
 
@@ -32,14 +32,14 @@ CLI'en ejer fortsat slash-kommandoer og formularudfyldning; SPA'en giver et visu
 | Side | Indhold |
 |---|---|
 | [Getting-Started](Getting-Started) | Krav, installation, opstart, hvordan forældreprojektet findes. |
-| [Architecture](Architecture) | Express-orkestrator + 37 rutemoduler, SPA'en, de to scanner-registre, datastrømme. |
+| [Architecture](Architecture) | Express-orkestrator + 39 rutemoduler, SPA'en, de to scanner-registre, datastrømme. |
 | [Features](Features) | Hver `#/`-visning og de API-ruter, der understøtter den. |
 | [API-Reference](API-Reference) | REST + SSE-fladen grupperet efter modul. |
 | [Scanner-Providers](Scanner-Providers) | De 104 EN-adaptere + 5 RU-kilder, og hvordan man tilføjer en ny. |
 | [Security](Security) | CSP, SSRF-beskyttelse, XSS-grænser, hastighedsbegrænsning. |
 | [Testing-and-QA](Testing-and-QA) | Testpyramide, CI-gates, QA-metodik. |
 | [Localization](Localization) | 16 sprog, ordbogsfiler, RTL, hjælpe-paritet. |
-| [Release-Process](Release-Process) | Versionsbump, ×17-paritet, tag → release → udgivelse. |
+| [Release-Process](Release-Process) | Versionsbump, ×18-paritet, tag → release → udgivelse. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Almindelige problemer og dyrekøbte erfaringer. |
 
 ## Links

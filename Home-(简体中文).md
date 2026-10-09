@@ -4,7 +4,7 @@
 
 **为 AI 求职流水线 [career-ops](https://github.com/Fighter90/career-ops) 打造的简洁文档风格 Web 界面。** 在一个浏览器标签页中完成搜索、评估、深度调研、投递和追踪每一个职位。
 
-> 当前版本：**v1.244.1** · Node ≥ 18 · Express 4 + 原生 JS SPA · 109 个扫描适配器 · 37 个路由模块 · 17 种界面语言 · 5045 个单元测试。
+> 当前版本：**v1.248.2** · Node ≥ 18 · Express 4 + 原生 JS SPA · 109 个扫描适配器 · 39 个路由模块 · 18 种界面语言 · 5136 个单元测试。
 >
 > _非官方界面 — 与 career-ops / santifer 无隶属或背书关系。_
 
@@ -32,14 +32,14 @@ CLI 继续负责斜杠命令模式和表单填写；SPA 则在同一份数据之
 | 页面 | 内容 |
 |---|---|
 | [Getting-Started](Getting-Started) | 环境要求、安装、启动、如何定位父项目。 |
-| [Architecture](Architecture) | Express 编排器 + 37 个路由模块、SPA、双扫描注册表、数据流。 |
+| [Architecture](Architecture) | Express 编排器 + 39 个路由模块、SPA、双扫描注册表、数据流。 |
 | [Features](Features) | 每个 `#/` 视图及其背后的 API 路由。 |
 | [API-Reference](API-Reference) | 按模块分组的 REST + SSE 接口。 |
 | [Scanner-Providers](Scanner-Providers) | 104 个国际适配器 + 5 个俄区来源，及新增方法。 |
 | [Security](Security) | CSP、SSRF 防护、XSS 边界、限流。 |
 | [Testing-and-QA](Testing-and-QA) | 测试金字塔、CI 门禁、QA 方法论。 |
 | [Localization](Localization) | 16 种语言、词典文件、RTL、帮助一致性。 |
-| [Release-Process](Release-Process) | 版本升级、×17 一致性、打标签 → 发布 → 发包。 |
+| [Release-Process](Release-Process) | 版本升级、×18 一致性、打标签 → 发布 → 发包。 |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | 常见问题与经验教训。 |
 
 ## 链接

@@ -4,7 +4,7 @@
 
 **Un'interfaccia web pulita, in stile documentazione, per la pipeline di ricerca lavoro con IA [career-ops](https://github.com/Fighter90/career-ops).** Cerca, valuta, approfondisci, candidati e tieni traccia di ogni offerta da un'unica scheda del browser.
 
-> Versione attuale: **v1.244.1** · Node ≥ 18 · Express 4 + SPA in JavaScript vanilla · 109 adattatori di scansione · 37 moduli di route · 17 lingue dell'interfaccia · 5045 test unitari.
+> Versione attuale: **v1.248.2** · Node ≥ 18 · Express 4 + SPA in JavaScript vanilla · 109 adattatori di scansione · 39 moduli di route · 18 lingue dell'interfaccia · 5136 test unitari.
 >
 > _Interfaccia non ufficiale — non affiliata né approvata da career-ops / santifer._
 
@@ -32,14 +32,14 @@ La CLI resta responsabile dei comandi slash e della compilazione dei moduli; la 
 | Pagina | Contenuto |
 |---|---|
 | [Getting-Started](Getting-Started) | Requisiti, installazione, avvio, come viene individuato il progetto padre. |
-| [Architecture](Architecture) | Orchestratore Express + 37 moduli di route, la SPA, i due registri dello scanner, i flussi di dati. |
+| [Architecture](Architecture) | Orchestratore Express + 39 moduli di route, la SPA, i due registri dello scanner, i flussi di dati. |
 | [Features](Features) | Ogni vista `#/` e le route API che la supportano. |
 | [API-Reference](API-Reference) | La superficie REST + SSE raggruppata per modulo. |
 | [Scanner-Providers](Scanner-Providers) | I 104 adattatori EN + 5 fonti RU, come aggiungerne uno. |
 | [Security](Security) | CSP, protezione SSRF, confini XSS, rate limiting. |
 | [Testing-and-QA](Testing-and-QA) | Piramide dei test, gate CI, metodologia QA. |
 | [Localization](Localization) | 16 lingue, file dizionario, RTL, parità della guida. |
-| [Release-Process](Release-Process) | Bump di versione, parità ×17, tag → release → pubblicazione. |
+| [Release-Process](Release-Process) | Bump di versione, parità ×18, tag → release → pubblicazione. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Problemi comuni e lezioni apprese sul campo. |
 
 ## Collegamenti

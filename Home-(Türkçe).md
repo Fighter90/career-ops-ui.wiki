@@ -4,7 +4,7 @@
 
 **Yapay zekâ destekli iş arama hattı [career-ops](https://github.com/Fighter90/career-ops) için temiz, dokümantasyon tarzında bir web arayüzü.** Tek bir tarayıcı sekmesinden her ilanı arayın, değerlendirin, derinlemesine araştırın, başvurun ve takip edin.
 
-> Güncel sürüm: **v1.244.1** · Node ≥ 18 · Express 4 + saf JS SPA · 109 tarayıcı adaptörü · 37 rota modülü · 17 arayüz dili · 5045 birim testi.
+> Güncel sürüm: **v1.248.2** · Node ≥ 18 · Express 4 + saf JS SPA · 109 tarayıcı adaptörü · 39 rota modülü · 18 arayüz dili · 5136 birim testi.
 >
 > _Resmî olmayan arayüz — career-ops / santifer ile bağlantılı değildir ve onlar tarafından onaylanmamıştır._
 
@@ -32,14 +32,14 @@ Slash komut modları ve form doldurma CLI'da kalır; SPA aynı verilerin üzerin
 | Sayfa | İçerik |
 |---|---|
 | [Getting-Started](Getting-Started) | Gereksinimler, kurulum, başlatma, üst projenin nasıl bulunduğu. |
-| [Architecture](Architecture) | Express orkestratörü + 37 rota modülü, SPA, iki tarayıcı kayıt defteri, veri akışları. |
+| [Architecture](Architecture) | Express orkestratörü + 39 rota modülü, SPA, iki tarayıcı kayıt defteri, veri akışları. |
 | [Features](Features) | Her `#/` görünümü ve onu destekleyen API rotaları. |
 | [API-Reference](API-Reference) | Modüle göre gruplanmış REST + SSE yüzeyi. |
 | [Scanner-Providers](Scanner-Providers) | 104 EN adaptörü + 5 RU kaynağı, yeni adaptör ekleme. |
 | [Security](Security) | CSP, SSRF koruması, XSS sınırları, hız sınırlama. |
 | [Testing-and-QA](Testing-and-QA) | Test piramidi, CI kapıları, QA metodolojisi. |
-| [Localization](Localization) | 17 dil, sözlük dosyaları, RTL, yardım eşitliği. |
-| [Release-Process](Release-Process) | Sürüm yükseltme, ×17 eşitlik, etiket → sürüm → yayınlama. |
+| [Localization](Localization) | 18 dil, sözlük dosyaları, RTL, yardım eşitliği. |
+| [Release-Process](Release-Process) | Sürüm yükseltme, ×18 eşitlik, etiket → sürüm → yayınlama. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Sık karşılaşılan sorunlar ve zor kazanılmış dersler. |
 
 ## Bağlantılar

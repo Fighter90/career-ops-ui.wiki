@@ -4,7 +4,7 @@
 
 **Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter90/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
 
-> Aktualne wydanie: **v1.244.1** · Node ≥ 18 · Express 4 + SPA w czystym JS · 109 adapterów skanera · 37 modułów tras · 17 języków interfejsu · 5045 testów jednostkowych.
+> Aktualne wydanie: **v1.248.2** · Node ≥ 18 · Express 4 + SPA w czystym JS · 109 adapterów skanera · 39 modułów tras · 18 języków interfejsu · 5136 testów jednostkowych.
 >
 > _Nieoficjalny interfejs — bez powiązań i bez rekomendacji career-ops / santifer._
 
@@ -32,14 +32,14 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 | Strona | Zawartość |
 |---|---|
 | [Getting-Started](Getting-Started) | Wymagania, instalacja, uruchomienie, wykrywanie projektu nadrzędnego. |
-| [Architecture](Architecture) | Orkiestrator Express + 37 modułów tras, SPA, dwa rejestry skanera, przepływy danych. |
+| [Architecture](Architecture) | Orkiestrator Express + 39 modułów tras, SPA, dwa rejestry skanera, przepływy danych. |
 | [Features](Features) | Każdy widok `#/` i wspierające go trasy API. |
 | [API-Reference](API-Reference) | Powierzchnia REST + SSE pogrupowana modułami. |
 | [Scanner-Providers](Scanner-Providers) | 104 adapterów EN + 5 źródeł RU, jak dodać nowy. |
 | [Security](Security) | CSP, ochrona SSRF, granice XSS, limitowanie żądań. |
 | [Testing-and-QA](Testing-and-QA) | Piramida testów, bramki CI, metodologia QA. |
 | [Localization](Localization) | 16 języków, słowniki, RTL, parytet pomocy. |
-| [Release-Process](Release-Process) | Podbicie wersji, parytet ×17, tag → release → publikacja. |
+| [Release-Process](Release-Process) | Podbicie wersji, parytet ×18, tag → release → publikacja. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Typowe problemy i wyciągnięte wnioski. |
 
 ## Linki

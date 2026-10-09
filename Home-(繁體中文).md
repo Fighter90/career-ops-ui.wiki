@@ -4,7 +4,7 @@
 
 **為 AI 求職管線 [career-ops](https://github.com/Fighter90/career-ops) 打造的簡潔文件風格 Web 介面。** 在單一瀏覽器分頁中完成搜尋、評估、深入研究、投遞與追蹤每一個職缺。
 
-> 目前版本：**v1.244.1** · Node ≥ 18 · Express 4 + 原生 JS SPA · 109 個掃描配接器 · 37 個路由模組 · 17 種介面語言 · 5045 個單元測試。
+> 目前版本：**v1.248.2** · Node ≥ 18 · Express 4 + 原生 JS SPA · 109 個掃描配接器 · 39 個路由模組 · 18 種介面語言 · 5136 個單元測試。
 >
 > _非官方介面 — 與 career-ops / santifer 無隸屬或背書關係。_
 
@@ -32,14 +32,14 @@ CLI 繼續負責斜線指令模式與表單填寫；SPA 則在同一份資料之
 | 頁面 | 內容 |
 |---|---|
 | [Getting-Started](Getting-Started) | 環境需求、安裝、啟動、如何定位父專案。 |
-| [Architecture](Architecture) | Express 協調器 + 37 個路由模組、SPA、雙掃描註冊表、資料流。 |
+| [Architecture](Architecture) | Express 協調器 + 39 個路由模組、SPA、雙掃描註冊表、資料流。 |
 | [Features](Features) | 每個 `#/` 檢視及其背後的 API 路由。 |
 | [API-Reference](API-Reference) | 依模組分組的 REST + SSE 介面。 |
 | [Scanner-Providers](Scanner-Providers) | 104 個國際配接器 + 5 個俄區來源，以及新增方式。 |
 | [Security](Security) | CSP、SSRF 防護、XSS 邊界、速率限制。 |
 | [Testing-and-QA](Testing-and-QA) | 測試金字塔、CI 關卡、QA 方法論。 |
 | [Localization](Localization) | 16 種語言、字典檔、RTL、說明一致性。 |
-| [Release-Process](Release-Process) | 版本提升、×17 一致性、標籤 → 發行 → 發佈。 |
+| [Release-Process](Release-Process) | 版本提升、×18 一致性、標籤 → 發行 → 發佈。 |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | 常見問題與經驗教訓。 |
 
 ## 連結

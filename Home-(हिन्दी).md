@@ -4,7 +4,7 @@
 
 **[career-ops](https://github.com/Fighter90/career-ops) AI जॉब-सर्च पाइपलाइन के लिए एक स्वच्छ, डॉक्स-शैली वाला वेब इंटरफ़ेस।** एक ही ब्राउज़र टैब से हर ऑफर को खोजें, मूल्यांकन करें, गहराई से जानें, आवेदन करें और ट्रैक करें।
 
-> वर्तमान रिलीज़: **v1.244.1** · Node ≥ 18 · Express 4 + वैनिला-JS SPA · 109 स्कैनर एडेप्टर · 37 रूट मॉड्यूल · 17 UI भाषाएं · 5045 यूनिट टेस्ट।
+> वर्तमान रिलीज़: **v1.248.2** · Node ≥ 18 · Express 4 + वैनिला-JS SPA · 109 स्कैनर एडेप्टर · 39 रूट मॉड्यूल · 18 UI भाषाएं · 5136 यूनिट टेस्ट।
 >
 > _अनौपचारिक UI — career-ops / santifer से संबद्ध नहीं और न ही उनके द्वारा अनुमोदित।_
 
@@ -32,14 +32,14 @@ CLI slash-कमांड मोड और फ़ॉर्म-फ़िलिं
 | पृष्ठ | विवरण |
 |---|---|
 | [Getting-Started](Getting-Started) | आवश्यकताएं, इंस्टॉलेशन, स्टार्ट, पैरेंट प्रोजेक्ट कैसे खोजा जाता है। |
-| [Architecture](Architecture) | Express ऑर्केस्ट्रेटर + 37 रूट मॉड्यूल, SPA, दोनों स्कैनर रजिस्ट्रियां, डेटा फ़्लो। |
+| [Architecture](Architecture) | Express ऑर्केस्ट्रेटर + 39 रूट मॉड्यूल, SPA, दोनों स्कैनर रजिस्ट्रियां, डेटा फ़्लो। |
 | [Features](Features) | हर `#/` व्यू और उसके पीछे के API रूट। |
 | [API-Reference](API-Reference) | मॉड्यूल के अनुसार समूहित REST + SSE सतह। |
 | [Scanner-Providers](Scanner-Providers) | 104 EN एडेप्टर + 5 RU स्रोत, नया कैसे जोड़ें। |
 | [Security](Security) | CSP, SSRF सुरक्षा, XSS सीमाएं, रेट लिमिटिंग। |
 | [Testing-and-QA](Testing-and-QA) | टेस्ट पिरामिड, CI गेट्स, QA मेथोडोलॉजी। |
-| [Localization](Localization) | 17 भाषाएं, डिक्शनरी फ़ाइलें, RTL, हेल्प पैरिटी। |
-| [Release-Process](Release-Process) | वर्ज़न बंप, ×17 पैरिटी, टैग → रिलीज़ → पब्लिश। |
+| [Localization](Localization) | 18 भाषाएं, डिक्शनरी फ़ाइलें, RTL, हेल्प पैरिटी। |
+| [Release-Process](Release-Process) | वर्ज़न बंप, ×18 पैरिटी, टैग → रिलीज़ → पब्लिश। |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | सामान्य समस्याएं और कठिन अनुभव से सीखे गए सबक। |
 
 ## लिंक

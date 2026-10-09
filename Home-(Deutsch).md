@@ -4,7 +4,7 @@
 
 **Eine klare Weboberfläche im Dokumentationsstil für die KI-Jobsuche-Pipeline [career-ops](https://github.com/Fighter90/career-ops).** Suchen, bewerten, tiefgehend recherchieren, bewerben und jede Stelle verfolgen — alles in einem einzigen Browser-Tab.
 
-> Aktuelles Release: **v1.244.1** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 109 Scanner-Adapter · 37 Routenmodule · 17 UI-Sprachen · 5045 Unit-Tests.
+> Aktuelles Release: **v1.248.2** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 109 Scanner-Adapter · 39 Routenmodule · 18 UI-Sprachen · 5136 Unit-Tests.
 >
 > _Inoffizielle Oberfläche — nicht mit career-ops / santifer verbunden und nicht von ihnen unterstützt._
 
@@ -32,14 +32,14 @@ Die CLI bleibt für Slash-Befehle und das Ausfüllen von Formularen zuständig; 
 | Seite | Inhalt |
 |---|---|
 | [Getting-Started](Getting-Started) | Voraussetzungen, Installation, Start, Auffinden des Elternprojekts. |
-| [Architecture](Architecture) | Express-Orchestrator + 37 Routenmodule, die SPA, die zwei Scanner-Registries, Datenflüsse. |
+| [Architecture](Architecture) | Express-Orchestrator + 39 Routenmodule, die SPA, die zwei Scanner-Registries, Datenflüsse. |
 | [Features](Features) | Jede `#/`-Ansicht und die dahinterliegenden API-Routen. |
 | [API-Reference](API-Reference) | Die REST + SSE-Oberfläche, gruppiert nach Modul. |
 | [Scanner-Providers](Scanner-Providers) | Die 104 EN-Adapter + 5 RU-Quellen und wie man einen neuen hinzufügt. |
 | [Security](Security) | CSP, SSRF-Schutz, XSS-Grenzen, Ratenbegrenzung. |
 | [Testing-and-QA](Testing-and-QA) | Testpyramide, CI-Gates, QA-Methodik. |
-| [Localization](Localization) | 17 Sprachen, Wörterbuchdateien, RTL, Hilfe-Parität. |
-| [Release-Process](Release-Process) | Versions-Bump, ×17-Parität, Tag → Release → Veröffentlichung. |
+| [Localization](Localization) | 18 Sprachen, Wörterbuchdateien, RTL, Hilfe-Parität. |
+| [Release-Process](Release-Process) | Versions-Bump, ×18-Parität, Tag → Release → Veröffentlichung. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Häufige Probleme und hart erarbeitete Lektionen. |
 
 ## Links

@@ -4,7 +4,7 @@
 
 **AI 求職パイプライン [career-ops](https://github.com/Fighter90/career-ops) のためのクリーンなドキュメントスタイル Web インターフェース。** 1つのブラウザタブで、求人の検索・評価・深掘り調査・応募・追跡をすべて行えます。
 
-> 最新リリース: **v1.244.1** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 109 個 · ルートモジュール 37 個 · UI ロケール 17 言語 · ユニットテスト 5045 件。
+> 最新リリース: **v1.248.2** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 109 個 · ルートモジュール 39 個 · UI ロケール 18 言語 · ユニットテスト 5136 件。
 >
 > _非公式 UI — career-ops / santifer とは提携しておらず、承認も受けていません。_
 
@@ -32,14 +32,14 @@
 | ページ | 内容 |
 |---|---|
 | [Getting-Started](Getting-Started) | 要件、インストール、起動、親プロジェクトの検出方法。 |
-| [Architecture](Architecture) | Express オーケストレーター + 37 ルートモジュール、SPA、2 つのスキャナーレジストリ、データフロー。 |
+| [Architecture](Architecture) | Express オーケストレーター + 39 ルートモジュール、SPA、2 つのスキャナーレジストリ、データフロー。 |
 | [Features](Features) | すべての `#/` ビューとそれを支える API ルート。 |
 | [API-Reference](API-Reference) | モジュール別にまとめた REST + SSE サーフェス。 |
 | [Scanner-Providers](Scanner-Providers) | EN アダプター 104 個 + RU ソース 5 個、追加方法。 |
 | [Security](Security) | CSP、SSRF ガード、XSS 境界、レート制限。 |
 | [Testing-and-QA](Testing-and-QA) | テストピラミッド、CI ゲート、QA 方法論。 |
 | [Localization](Localization) | 16 ロケール、辞書ファイル、RTL、ヘルプのパリティ。 |
-| [Release-Process](Release-Process) | バージョンバンプ、×17 パリティ、タグ → リリース → 公開。 |
+| [Release-Process](Release-Process) | バージョンバンプ、×18 パリティ、タグ → リリース → 公開。 |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | よくある問題と得られた教訓。 |
 
 ## リンク

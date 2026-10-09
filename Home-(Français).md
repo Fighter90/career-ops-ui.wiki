@@ -4,7 +4,7 @@
 
 **Une interface web épurée, façon documentation, pour le pipeline de recherche d'emploi IA [career-ops](https://github.com/Fighter90/career-ops).** Recherchez, évaluez, approfondissez, candidatez et suivez chaque offre depuis un seul onglet de navigateur.
 
-> Version actuelle : **v1.244.1** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 109 adaptateurs de scan · 37 modules de routes · 17 langues d'interface · 5045 tests unitaires.
+> Version actuelle : **v1.248.2** · Node ≥ 18 · Express 4 + SPA en JavaScript vanilla · 109 adaptateurs de scan · 39 modules de routes · 18 langues d'interface · 5136 tests unitaires.
 >
 > _Interface non officielle — sans affiliation ni approbation de career-ops / santifer._
 
@@ -32,14 +32,14 @@ La CLI reste maîtresse des commandes slash et du remplissage de formulaires ; l
 | Page | Contenu |
 |---|---|
 | [Getting-Started](Getting-Started) | Prérequis, installation, démarrage, résolution du projet parent. |
-| [Architecture](Architecture) | Orchestrateur Express + 37 modules de routes, la SPA, les deux registres du scanner, flux de données. |
+| [Architecture](Architecture) | Orchestrateur Express + 39 modules de routes, la SPA, les deux registres du scanner, flux de données. |
 | [Features](Features) | Chaque vue `#/` et les routes API qui la soutiennent. |
 | [API-Reference](API-Reference) | La surface REST + SSE groupée par module. |
 | [Scanner-Providers](Scanner-Providers) | Les 104 adaptateurs EN + 5 sources RU, comment en ajouter un. |
 | [Security](Security) | CSP, garde SSRF, frontières XSS, limitation de débit. |
 | [Testing-and-QA](Testing-and-QA) | Pyramide de tests, portes CI, méthodologie QA. |
 | [Localization](Localization) | 16 langues, dictionnaires, RTL, parité de l'aide. |
-| [Release-Process](Release-Process) | Montée de version, parité ×17, tag → release → publication. |
+| [Release-Process](Release-Process) | Montée de version, parité ×18, tag → release → publication. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Problèmes courants et leçons durement apprises. |
 
 ## Liens

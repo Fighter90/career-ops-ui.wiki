@@ -4,7 +4,7 @@
 
 **Uma interface web limpa, em estilo de documentação, para o pipeline de busca de emprego com IA [career-ops](https://github.com/Fighter90/career-ops).** Pesquise, avalie, investigue a fundo, candidate-se e acompanhe cada vaga em uma única aba do navegador.
 
-> Versão atual: **v1.244.1** · Node ≥ 18 · Express 4 + SPA em JavaScript vanilla · 109 adaptadores de varredura · 37 módulos de rotas · 17 idiomas de interface · 5045 testes unitários.
+> Versão atual: **v1.248.2** · Node ≥ 18 · Express 4 + SPA em JavaScript vanilla · 109 adaptadores de varredura · 39 módulos de rotas · 18 idiomas de interface · 5136 testes unitários.
 >
 > _Interface não oficial — sem afiliação ou endosso de career-ops / santifer._
 
@@ -32,14 +32,14 @@ A CLI continua dona dos comandos slash e do preenchimento de formulários; a SPA
 | Página | Conteúdo |
 |---|---|
 | [Getting-Started](Getting-Started) | Requisitos, instalação, inicialização, como o projeto pai é localizado. |
-| [Architecture](Architecture) | Orquestrador Express + 37 módulos de rotas, a SPA, os dois registros do scanner, fluxos de dados. |
+| [Architecture](Architecture) | Orquestrador Express + 39 módulos de rotas, a SPA, os dois registros do scanner, fluxos de dados. |
 | [Features](Features) | Cada visão `#/` e as rotas de API por trás dela. |
 | [API-Reference](API-Reference) | A superfície REST + SSE agrupada por módulo. |
 | [Scanner-Providers](Scanner-Providers) | Os 104 adaptadores EN + 5 fontes RU, como adicionar um novo. |
 | [Security](Security) | CSP, proteção SSRF, fronteiras XSS, limitação de taxa. |
 | [Testing-and-QA](Testing-and-QA) | Pirâmide de testes, portões de CI, metodologia de QA. |
-| [Localization](Localization) | 17 idiomas, dicionários, RTL, paridade da ajuda. |
-| [Release-Process](Release-Process) | Bump de versão, paridade ×17, tag → release → publish. |
+| [Localization](Localization) | 18 idiomas, dicionários, RTL, paridade da ajuda. |
+| [Release-Process](Release-Process) | Bump de versão, paridade ×18, tag → release → publish. |
 | [Troubleshooting-FAQ](Troubleshooting-FAQ) | Problemas comuns e lições aprendidas. |
 
 ## Links
