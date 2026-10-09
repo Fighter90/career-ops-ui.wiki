@@ -17,6 +17,7 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 - **v1.244.0** — #/scan redesign (Phase 4): two-line row anatomy, boost/fit/score icons with localized aria-labels, title hygiene (country split), pagination (50/page, DOM budget), layout contracts. Tests → 5036. PR #409.
 - **v1.244.1** — regression hotfix: icon aria-label interpolation ({band}/{by}/{score}), 4-segment title country guard, ISO datetime meta dates. CAR-36 modal fix verified on prod. PR #411.
 - **v1.244.2** — scan chrome polish (CAR-46) + results-table hardening (CAR-47): launcher card, terminal status bar (state dot, reduced-motion), capped reposts disclosure (sticky header), filters grid; salary-head clamp (blurb → tooltip), empty-title fallback, seniority nowrap, muted «◎ —» for unscored rows, aux layout contract on the content element. Tests 5045 → 5068. PR #413. Prod verified (15/15 smoke + targeted chrome checks).
+- **v1.245.0** — Tamil (தமிழ்) as the 18th UI locale (Phase 5, CAR-59): 1449-key dict full parity, docs/help/ta.md (33 H2/125 H3), detect(ta/ta-IN/ta-LK), gates 17→18 (incl. the missing CI `hi`). Tests 5068 → 5075. PR #414. Prod verified 15/15.
 - **v1.242.0** — sources correctness (Phase 2): `_shape.mjs` page-1 throws across ~40 sources, justjoin/nofluffjobs/himalayas/jobicy alive again, exact-host adapter pins (SSRF), workday/telegram/tencent pagination, remote-RE tightening. Tests 4419 → 4812; coverage 98.15 % line / 89.36 % branch. Spec: `docs/sdd/specs/2026-10-07-sources-correctness-v1.242.0.md`.
 
 ## Open phases (Linear → concern)
