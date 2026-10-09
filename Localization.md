@@ -27,7 +27,7 @@ Touches, in one PR: the new locale file · the assembler's `LANGS`/`TABLES` · `
 
 ## Help bundles (31 H2 / 119 H3)
 
-The in-app help guide lives at `docs/help/<lang>.md`, fully translated in all 17 locales and served by `GET /api/help/:lang` (fallback to `en`). Structure parity is **test-gated**:
+The in-app help guide lives at `docs/help/<lang>.md`, fully translated in all 18 locales and served by `GET /api/help/:lang` (fallback to `en`). Structure parity is **test-gated**:
 
 - **28 `##` sections / 103 `###` subsections** as of v1.118.0 (§26 "Lifetime & compensation" added the 103rd H3).
 - Gates: `tests/canonical-docs-coverage.test.mjs`, `tests/help-ru-config-section.test.mjs`, `tests/help-ui.test.mjs`. Adding an H2 means bumping the count in `canonical-docs-coverage` + `help-ui`; adding an H3 means bumping `help-ru-config-section`.
