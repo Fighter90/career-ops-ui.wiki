@@ -4,7 +4,7 @@
 
 **Eine klare Weboberfläche im Dokumentationsstil für die KI-Jobsuche-Pipeline [career-ops](https://github.com/Fighter90/career-ops).** Suchen, bewerten, tiefgehend recherchieren, bewerben und jede Stelle verfolgen — alles in einem einzigen Browser-Tab.
 
-> Aktuelles Release: **v1.253.1** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 120 Scanner-Adapter · 39 Routenmodule · 18 UI-Sprachen · 5511 Unit-Tests.
+> Aktuelles Release: **v1.254.0** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 121 Scanner-Adapter · 39 Routenmodule · 18 UI-Sprachen · 5634 Unit-Tests.
 >
 > _Inoffizielle Oberfläche — nicht mit career-ops / santifer verbunden und nicht von ihnen unterstützt._
 
