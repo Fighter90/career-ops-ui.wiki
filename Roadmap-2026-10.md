@@ -23,18 +23,24 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 - **v1.248.0** — parent parity (6290598 → fbdf7004, 44 commits): gupy API → portal.gupy.io + real filter names + confidencial exact-drop + max_pages 100; workable multi-country fold by URL; liveness banner line-awareness; radancy sibling job-location; smartrecruiters configured-slug fallback. No-ports documented; follow-up CAR-60 (location-filter always_allow). Tests 5116 → 5130. PR #423. Prod 15/15.
 - **v1.248.1** — location_filter tiers (CAR-60): always_allow beats block (workable merged-cell consumer case in the parent form), block_hard beats always_allow, strict counts block_hard; README language lines ×18 gained the missing Tamil entry. Tests 5130 → 5136. PR #424. Prod 15/15.
 - **v1.248.2** — regression round (CAR-61…68): auto-pipeline empty-JD gate 200 chars (no more t-role junk reports; 42 on prod), post-qa-cleanup dry-run/apply + backups (prod cleanup awaits explicit yes), lang-check ta, SCORE parser real formats + SCORE-only logging, tracker statuses ×18, honest ETA ~2–4 min + A–G, a11y contrast/chip, UI polish ×7. Tests 5136 → 5170. PR #426. Prod 15/15; remote-qa ar/ja re-run green.
+- **v1.261.0** (2026-10-28) — the full-review wave complete (FULL-R1 CSRF acting-GET gate + locked pipeline writes, FULL-R2 SSRF cluster in sources, FULL-R4 stripDangerousMarkdown prose corruption, FULL-M2 transport, FULL-M3 shape guards + pinned overrides, FULL-M4 logo bytes + batch single-flight, FULL-M5 one provider cascade, FULL-M1/M6 locked shared-file writes + client consolidation) + CAR-147 locale-aware eval ceiling, CAR-133 cvstart.org landing v2, CAR-135 help ×19 for UI v2, CAR-148/149 ru A–G map fix, CAR-150 pipeline undo comp, the language-switch `#/scan` fix (#534), R3 token / R4 skeleton fixes. Tests 5988 → 6531; browser 171 pass / 1 opt-in skip. Registry 121 sources (116 EN + 5 RU) · 116 adapters · 39 routes · 19 locales. Deployed to resumecraft.ru, verify 401. **Linear → Done: CAR-133, CAR-135, CAR-136, CAR-148, CAR-149, CAR-159, CAR-160, CAR-162, CAR-165.**
 - **v1.242.0** — sources correctness (Phase 2): `_shape.mjs` page-1 throws across ~40 sources, justjoin/nofluffjobs/himalayas/jobicy alive again, exact-host adapter pins (SSRF), workday/telegram/tencent pagination, remote-RE tightening. Tests 4419 → 4812; coverage 98.15 % line / 89.36 % branch. Spec: `docs/sdd/specs/2026-10-07-sources-correctness-v1.242.0.md`.
 
 ## Open phases (Linear → concern)
 
 | Linear | Concern | Phase |
 |---|---|---|
-| CAR-8…CAR-16 | **v1.242.0 — sources correctness**: dead sources (justjoin, nofluffjobs), himalayas/jobicy pagination, `_shape.mjs` guards (malformed 200 throws), adapter host pins (lever/greenhouse/ashby/smartrecruiters SSRF), workday pagination, workingnomads SSRF | 2 |
+| CAR-133, CAR-135, CAR-136, CAR-148, CAR-149, CAR-159, CAR-160, CAR-162, CAR-165 ✅ (v1.261.0) | **v1.261.0 — full-review wave + docs v2 wave** — SHIPPED (see Shipped; deployed, verify 401) | — |
+| CAR-137 | **Contextual hints ×19** («?» у заголовков, тултипы, пустые состояния, тексты ошибок) — In Progress: PR #550 + hints-agent | — |
+| CAR-139 | **README ×19 / wiki / CONVENTIONS / QA-prompt sync with UI v2** — agent in flight | — |
+| CAR-140 | **Regenerate all screenshots** (README ×19, wiki, cvstart.org, справка, OG) — phase A: PR #551, phase B: agent | — |
+| CAR-138 | **cvstart.org /help, /methodology, FAQ, лендинг ×19 под UI v2** — scoping | — |
+| CAR-141 | **cvstart.org интерактив** (copy feedback, видео-превью старого UI, англ. комментарии) — open | — |
+| CAR-8…CAR-16 ✅ (v1.242.0) | **v1.242.0 — sources correctness** — SHIPPED (see Shipped) | 2 |
 | CAR-18…CAR-24, CAR-36…CAR-43 ✅ | **v1.243.0/1/2 — client** — SHIPPED (see Shipped) | 3 |
 | CAR-25 ✅ (v1.244.0/v1.244.1) | **v1.244.0 — #/scan redesign** — SHIPPED (see Shipped) | 4 |
-| CAR-25 | **v1.244.0 — `#/scan` redesign** (spec: `docs/sdd/specs/2026-10-06-scan-page-redesign.md`) | 4 |
-| CAR-26 | **v1.245.0 — Tamil locale (ta), the 18th language** | 5 |
-| CAR-27 | **v1.246.0 — upstream ports** (liveness, inline tracker status, Anthropic model ids, fix-report-links runner, Gem isoCountry) | 6 |
+| CAR-26 ✅ (v1.245.0) | **v1.245.0 — Tamil locale (ta), the 18th language** — SHIPPED (see Shipped) | 5 |
+| CAR-27 ✅ (v1.246.0) | **v1.246.0 — upstream ports** (liveness, inline tracker status, Anthropic model ids, fix-report-links runner, Gem isoCountry) — SHIPPED (see Shipped) | 6 |
 | CAR-28 | Operator actions (secrets → production environment, tags on the server) | — |
 | CAR-29 | UI redesign pass (Higgsfield MCP) — senior-level visual quality on top of the a11y fixes | — |
 | CAR-31…CAR-35 | **Documentation**: in-app help ×17 actualization, system-prompt docs review, whole-project docs review, cvstart.org review, cvstart.org help actualization | — |
@@ -43,12 +49,12 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 
 1. Gates: `npm run test:ci` + `npm run test:e2e:browser` + `node evals/workflow/run.mjs` — all green before the PR.
 2. Ship train per `docs/sdd/HANDOFF.md`: PR → CI → squash-merge → tag → Release → publish-package → Pages → **resumecraft.ru deploy (`mode=deploy`) → `mode=verify`** → Playwright pass on prod → wiki refresh → `PROGRESS.md`.
-3. **Full regression after every release — both stands**: local `127.0.0.1:4317` and prod (resumecraft.ru), all views, ×17 locales, LLM providers (live via `remote-qa.yml -f live=true`), scanner (`-f scan=true`), plus an adversarial Playwright pass (creds via env, never committed).
+3. **Full regression after every release — both stands**: local `127.0.0.1:4317` and prod (resumecraft.ru), all views, ×19 locales, LLM providers (live via `remote-qa.yml -f live=true`), scanner (`-f scan=true`), plus an adversarial Playwright pass (creds via env, never committed).
 4. A `qa/QA-REGRESSION-PROMPT-vX.Y.Z.md` is written per release (previous one archived to `qa/archive/`).
-5. `CHANGELOG.md` + `CHANGELOG.<locale>.md` ×17 updated in the same release (one agent per locale; English is the source of truth; changelog parity + `locale-fanout-integrity` grader green).
+5. `CHANGELOG.md` + `CHANGELOG.<locale>.md` ×19 updated in the same release (one agent per locale; English is the source of truth; changelog parity + `locale-fanout-integrity` grader green).
 6. **A spec per phase/release in `docs/sdd/specs/`** (template `_TEMPLATE.md`), Verification filled with real output before merge.
-7. Wiki refreshed in the same release: Home ×17 banners, Scanner-Providers, Testing-and-QA / Release-Process counts, this Roadmap page.
-8. cvstart.org rebuilt after all 17 changelogs are final (`cd site && npm run build`; `grep -L 'X.Y.Z' site/src/content/changelog/*.md` prints nothing).
+7. Wiki refreshed in the same release: Home ×19 banners, Scanner-Providers, Testing-and-QA / Release-Process counts, this Roadmap page.
+8. cvstart.org rebuilt after all 19 changelogs are final (`cd site && npm run build`; `grep -L 'X.Y.Z' site/src/content/changelog/*.md` prints nothing).
 9. **Linear statuses move with the work**: In Progress when an agent starts, In Review when the PR is up, Done only when deployed and verified — with an evidence comment (counts, run links). Bugs found in regression become Linear issues immediately and are executed until done.
 10. **Every PR is merged into `main` once CI is green** — squash-merge, branch deleted, work continues from fresh `main`. No PR lingers open across sessions; a later finding is a new commit/PR on top of main, never a stranded branch.
 
