@@ -4,7 +4,7 @@
 
 **Przejrzysty interfejs webowy w stylu dokumentacji dla pipeline'u poszukiwania pracy z AI [career-ops](https://github.com/Fighter90/career-ops).** Wyszukuj, oceniaj, badaj dogłębnie, aplikuj i śledź każdą ofertę z jednej karty przeglądarki.
 
-> Aktualne wydanie: **v1.261.2** · Node ≥ 18 · Express 4 + SPA w czystym JS · 121 adapterów skanera · 39 modułów tras · 19 języków interfejsu · 6655 testów jednostkowych.
+> Aktualne wydanie: **v1.261.3** · Node ≥ 18 · Express 4 + SPA w czystym JS · 122 adapterów skanera · 39 modułów tras · 19 języków interfejsu · 6699 testów jednostkowych.
 >
 > _Nieoficjalny interfejs — bez powiązań i bez rekomendacji career-ops / santifer._
 
@@ -16,7 +16,7 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 
 ## Kluczowe możliwości
 
-- **Skanowanie portali bez tokenów** — 121 samorejestrujących się adapterów (116 EN + 5 RU, w tym polskie boardy JustJoin.it, NoFluffJobs, SolidJobs) odpytuje publiczne API job boardów bezpośrednio, bez kosztów LLM.
+- **Skanowanie portali bez tokenów** — 122 samorejestrujących się adapterów (117 EN + 5 RU, w tym polskie boardy JustJoin.it, NoFluffJobs, SolidJobs) odpytuje publiczne API job boardów bezpośrednio, bez kosztów LLM.
 - **Ocena ofert i raporty** — sześciowymiarowa rubryka 0.0–5.0, dogłębny research firm, generowanie CV w PDF/DOCX.
 - **Tracker aplikacji** — pełny lejek z kanonicznym statusem `Hired` i banerem „praca zdobyta".
 - **CV Studio** — przepisywanie w Twoim stylu, CV + list motywacyjny dopasowane do oferty, diagnostyka CV, maskowanie danych osobowych w przeglądarce.
@@ -35,7 +35,7 @@ CLI nadal odpowiada za komendy slash i wypełnianie formularzy; SPA daje wizualn
 | [Architecture](Architecture) | Orkiestrator Express + 39 modułów tras, SPA, dwa rejestry skanera, przepływy danych. |
 | [Features](Features) | Każdy widok `#/` i wspierające go trasy API. |
 | [API-Reference](API-Reference) | Powierzchnia REST + SSE pogrupowana modułami. |
-| [Scanner-Providers](Scanner-Providers) | 116 adapterów EN + 5 źródeł RU, jak dodać nowy. |
+| [Scanner-Providers](Scanner-Providers) | 117 adapterów EN + 5 źródeł RU, jak dodać nowy. |
 | [Security](Security) | CSP, ochrona SSRF, granice XSS, limitowanie żądań. |
 | [Testing-and-QA](Testing-and-QA) | Piramida testów, bramki CI, metodologia QA. |
 | [Localization](Localization) | 16 języków, słowniki, RTL, parytet pomocy. |

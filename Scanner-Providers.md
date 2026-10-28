@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.261.0** the scanner ships **121 sources — 116 EN + 5 RU · 116 fetch-walk adapters (the EN sources)**.
+As of **v1.261.3** the scanner ships **122 sources — 117 EN + 5 RU · 117 fetch-walk adapters (the EN sources)**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
@@ -9,11 +9,11 @@ As of **v1.261.0** the scanner ships **121 sources — 116 EN + 5 RU · 116 fetc
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 116` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 117` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (116)
+## EN adapters (117)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
@@ -132,6 +132,7 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `platsbanken` | Platsbanken | board-wide | Sweden's national board (Arbetsförmedlingen) via the public JobTech JobSearch API; the API stops serving past `offset` 2000, so the walk is keyword-scoped (cap 21 pages) rather than presenting a ~39k-ad board as enumerable; permalinks rebuilt on a fixed literal host — v1.253.0 |
 | `techinasia` | Tech in Asia | board-wide | Queries the public Algolia `job_postings` index the site's own jobs UI calls; the app id + client search key rotate with the build, so they are discovered fresh every run (referer-gated); the board's Indonesia-only default filter is deliberately not sent; an external application link shared by more than one posting is rejected in favour of the posting page (dedup-key safety) — v1.253.0 |
 | `zoho-recruit` | Zoho Recruit | per-tenant | `<tenant>.zohorecruit.com` (`.com` tenants only); the board is always read from `/jobs/Careers` — the hidden `#jobs` JSON input in the server-rendered page; a missing input throws (an unknown tenant answers 200 with a "Page does not exist" page); opt-in detail enrichment for description/date/salary — v1.253.0 |
+| `trakstar` | Trakstar Hire | per-tenant | `jsapi.recruiterbox.com/v1/openings?client_name=<client>` — the public no-auth JSON API of the product formerly called Recruiterbox (tenant boards `<client>.hire.trakstar.com`, legacy `<client>.recruiterbox.com`); `limit` honoured (100/page), short/empty/repeated pages stop the offset walk, partials kept and a truncated walk tagged `trakstarTruncated`; an unknown client answers HTTP 400 and fails the entry; `close_date` is when the opening CLOSES (the list payload carries no posted date); posting URLs stay on the client's own board host — v1.261.3 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |
