@@ -15,8 +15,6 @@ RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`,
 
 ## EN adapters (116)
 
-> The per-source table below was last walked at v1.244.1 and covers the long-standing boards; the 12 registered since then — `pageup` (v1.248.8), `paylocity` (v1.254.0), and the v1.253.0 ten `atlassian`, `bwi`, `computrabajo`, `dover`, `google`, `kalibrr`, `magneto`, `platsbanken`, `techinasia`, `zoho-recruit` — are live in the registry and the `#/scan` dropdown (`GET /api/scan/sources` is the authoritative live list) even where no row below describes them yet.
-
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
 | id (`value`) | Label | Kind | Notes |
@@ -122,6 +120,18 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `startup-jobs` | Startup Jobs | board-wide | `startup.jobs/feeds/jobs` RSS, one request; a malformed, HTML or truncated body throws — v1.240.0 |
 | `taleo` | Taleo | per-tenant | `<tenant>.taleo.net` (`tre.taleo.net` refused); shell GET then `searchjobs` POST — v1.240.0 |
 | `ultipro` | UKG Pro / UltiPro | per-tenant | `recruiting[N].ultipro.{com,ca}`; `Top=50` + `Skip`, page cap 100 — v1.240.0 |
+| `pageup` | PageUp | per-tenant | Vendor-hosted careers listings on `careers.pageuppeople.com/<tenant>/<site>/<lang>/listing/` (100/page, bounded `max_pages`); a branded domain (jobs.hku.hk) is never claimed — the entry points at the vendor host — v1.248.8 |
+| `paylocity` | Paylocity | per-tenant | `recruiting.paylocity.com/Recruiting/Jobs/All/<guid>`; no usable public list API — the whole board arrives in one inline `window.pageData` JSON blob (2,000+ postings in a single ~1.6 MB response, length-capped); a missing GUID's 302 → JobNotFound maps to a synthetic 404 (dead-board quarantine); opt-in `max_jobs` cap tags `paylocityTruncated` — v1.254.0 |
+| `atlassian` | Atlassian | board-wide | One public auth-free JSON feed of every open posting (`www.atlassian.com/endpoint/careers/listings`, ~290 jobs in one request); the row keeps the iCIMS posting page (apply form as fallback), host-allowlisted because the URL feeds liveness checks and JD fetches — v1.253.0 |
+| `bwi` | BWI | single-company | `www.bwi.de/karriere/stellenangebote` (BWI GmbH, the German armed forces' IT provider); the listing's embedded `ld+json` ItemList carries every open position, titles rebuilt from slugs; opt-in `bwi.fetchDetails` enriches security-adjacent postings with the real title and city (budget-capped) — v1.253.0 |
+| `computrabajo` | Computrabajo | board-wide | LATAM aggregator, one country host each (`co.computrabajo.com`, …); server-rendered HTML cards; deliberately tight crawl caps (3 pages / 15 postings, `computrabajoTruncated`) and the walk stops the moment a page brings no new ids — v1.253.0 |
+| `dover` | Dover | per-tenant | `app.dover.com/<Company>/careers/<board-uuid>` → the page's own zero-auth list API (`/api/v1/careers-page/<uuid>/jobs`, DRF pagination); a worldwide-remote role renders as «Remote (International)», not as a US city — v1.253.0 |
+| `google` | Google | board-wide | Google Careers results-page HTML (`www.google.com/about/careers/applications/jobs/results/`), phrase queries; FIRST PAGE ONLY — a robots.txt constraint, not an oversight (the project does not route around it); the employer comes from the card (YouTube/DeepMind postings ride along), not the entry name — v1.253.0 |
+| `kalibrr` | Kalibrr | board-wide | SE-Asian board (Indonesia-heavy) via the public `/kjs/job_board/search` JSON; walks `offset` to the reported `count`; canonical `/c/{code}/jobs/{id}/{slug}` URLs; the `apply_redirect_url` shortener and the monthly salary figures are deliberately not used — v1.253.0 |
+| `magneto` | Magneto365 | board-wide | Colombia's general board `www.magneto365.com`; server-rendered search HTML, `?paginator[page]=N`, stops when a page brings no new ids; caps 5 pages / 100 jobs (`magnetoTruncated`) — v1.253.0 |
+| `platsbanken` | Platsbanken | board-wide | Sweden's national board (Arbetsförmedlingen) via the public JobTech JobSearch API; the API stops serving past `offset` 2000, so the walk is keyword-scoped (cap 21 pages) rather than presenting a ~39k-ad board as enumerable; permalinks rebuilt on a fixed literal host — v1.253.0 |
+| `techinasia` | Tech in Asia | board-wide | Queries the public Algolia `job_postings` index the site's own jobs UI calls; the app id + client search key rotate with the build, so they are discovered fresh every run (referer-gated); the board's Indonesia-only default filter is deliberately not sent; an external application link shared by more than one posting is rejected in favour of the posting page (dedup-key safety) — v1.253.0 |
+| `zoho-recruit` | Zoho Recruit | per-tenant | `<tenant>.zohorecruit.com` (`.com` tenants only); the board is always read from `/jobs/Careers` — the hidden `#jobs` JSON input in the server-rendered page; a missing input throws (an unknown tenant answers 200 with a "Page does not exist" page); opt-in detail enrichment for description/date/salary — v1.253.0 |
 | `higheredjobs` | HigherEdJobs | board-wide | RSS category feeds — v1.117.0 |
 | `hackernews` | Hacker News (Who is hiring) | board-wide | Monthly thread |
 | `rss` | RSS | generic | Point it at any job RSS/Atom feed — the escape hatch when a board has no adapter |
