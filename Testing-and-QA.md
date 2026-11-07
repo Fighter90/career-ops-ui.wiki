@@ -4,12 +4,12 @@
 
 | Layer | Count | Command | What it covers |
 |---|---|---|---|
-| Unit / integration | **7918** | `npm test` (`node --test tests/*.test.mjs tests/acceptance/*.test.mjs`) | In-process `createApp()` hit with `fetch` on an ephemeral port; registry invariants; sanitizers; provider parity suites (stubbed transport, no network) |
+| Unit / integration | **7920** | `npm test` (`node --test tests/*.test.mjs tests/acceptance/*.test.mjs`) | In-process `createApp()` hit with `fetch` on an ephemeral port; registry invariants; sanitizers; provider parity suites (stubbed transport, no network) |
 | Playwright browser | 209 | `npm run test:e2e:browser` | Narrow-viewport (320px overflow), mobile-390 sweep (39 routes × overflow + CTA-hit), RTL sweep (39 routes × LTR-vs-RTL), keyboard-a11y walk (11 routes), smoke, full-cycle, forms, locale sweep ×19, theme toggle, persistent widgets (docs FAB + usage HUD) |
 | Smoke E2E | 21 | `npm run test:e2e` (`tests/e2e.mjs`) | Real server in a child process, every route walked |
 | Comprehensive E2E | 23 | `npm run test:e2e:full` (`tests/e2e-comprehensive.mjs`) | Long full-surface pass — catches SPA regressions unit tests can't |
 
-- **Coverage floor:** 80 % on non-trivial logic; the ratchet baseline is 96 % line / 86 % branch (`scripts/coverage-baseline.json`, gate `npm run test:coverage:gate`) and the measured value is 98.59 % line / 90.57 % branch (`npm run test:coverage`).
+- **Coverage floor:** 80 % on non-trivial logic; the ratchet baseline is 96 % line / 86 % branch (`scripts/coverage-baseline.json`, gate `npm run test:coverage:gate`) and the measured value is 98.59 % line / 90.56 % branch (`npm run test:coverage`).
 - **Never hardcode port 4317 in tests** — always `server.listen(0)`.
 - **TDD when adding behavior** (red → green → refactor); skipped only for pure refactors already under full coverage.
 - **No mocks of internal collaborators** — fake the parent by pointing `CAREER_OPS_ROOT` at a `mktemp -d` with the minimal files the path under test needs.
@@ -38,7 +38,7 @@ Two dedicated reviewer subagents enforce conventions: `web-ui-route-reviewer` (r
 
 ## QA prompt methodology (`qa/`)
 
-Every release ships a **QA regression prompt** — `qa/QA-REGRESSION-PROMPT-v<version>.md` — a *delta driver* covering only what that release added. Exactly one lives at the top of `qa/` — currently **`qa/QA-REGRESSION-PROMPT-v1.271.0.md`** (the previous one is archived in `qa/archive/superseded-prompts/`) — and **archiving the previous one into `qa/archive/superseded-prompts/` is part of shipping a release**, so "which prompt is current" never needs thought. That rule was written at v1.137.0 and then not applied for 95 releases — by v1.231.1 the top level held 98 stale prompts, archived in v1.231.2.
+Every release ships a **QA regression prompt** — `qa/QA-REGRESSION-PROMPT-v<version>.md` — a *delta driver* covering only what that release added. Exactly one lives at the top of `qa/` — currently **`qa/QA-REGRESSION-PROMPT-v1.271.1.md`** (the previous one is archived in `qa/archive/superseded-prompts/`) — and **archiving the previous one into `qa/archive/superseded-prompts/` is part of shipping a release**, so "which prompt is current" never needs thought. That rule was written at v1.137.0 and then not applied for 95 releases — by v1.231.1 the top level held 98 stale prompts, archived in v1.231.2.
 
 Three perennial prompts sit beside it and read `package.json::version` rather than pinning one: `FUNCTIONALITY-CHECK.md` (does it actually work), `UX-AUDIT-PROMPT.md` (is it good UX) and `DESIGNER-EXPORT-PROMPT.md` (design-system + key-flow export). v1.231.2 retired five more drivers that called themselves current and were not — `REGRESSION-FINAL.md` chief among them, whose §§11–15 are five closed cycle ledgers (v1.55.x → v1.59.7) and whose stated help baseline was 28 H2 / 103 H3 across 16 locales against 32 / 122 and 17 today.
 
