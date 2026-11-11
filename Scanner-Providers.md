@@ -1,6 +1,6 @@
 # Scanner Providers
 
-As of **v1.267.0** the scanner ships **129 sources — 124 EN + 5 RU · 124 fetch-walk adapters (the EN sources)**.
+As of **v1.271.5** the scanner ships **139 sources — 134 EN + 5 RU · 134 fetch-walk adapters (the EN sources)**.
 
 > **Keyword prefixes (v1.227.5).** `title_filter` / `content_filter` entries default to case-insensitive **substring** matching, so a bare negative `intern` also rejects "International Product Manager". Two opt-in prefixes narrow one entry without changing that default: **`word:intern`** matches the whole word only, and **`stem:agent`** must start a word and may continue (separating "Agentforce" from "Reagents"). Boundaries are Unicode-aware, so they behave the same in accented and Cyrillic titles. A bare `word:` / `stem:` is treated as a typo and matches nothing — as a negative, an empty pattern would veto an entire scan. web-ui ignored both prefixes until v1.227.5, matching them as literal text. All scanning is **in-process and zero-token**: adapters hit public job-board APIs/feeds directly over HTTPS; no LLM is involved and no external script is spawned.
 
@@ -9,11 +9,11 @@ As of **v1.267.0** the scanner ships **129 sources — 124 EN + 5 RU · 124 fetc
 Adding an EN board touches **two** registries:
 
 1. **Source meta registry** — `server/lib/sources/<slug>.mjs` with an `export const meta = { value, label, region, configKey? }` block. `server/lib/sources/registry.mjs` `readdirSync`-scans the folder at boot and dynamically `import()`s every `*.mjs` (P-14, v1.69.0), so dropping a valid file auto-registers it (malformed `meta` → skipped with one `console.warn`). This drives `GET /api/scan/sources` and the `#/scan` dropdown.
-2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 130` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
+2. **Fetch-walk registry** — `server/lib/portals/adapters/<slug>.mjs` plus its entry in `server/lib/portals/registry.mjs::ALL_ADAPTERS` (asserted `=== 134` with the exact sorted id list by `tests/adapter-registry.test.mjs`). Adapters implement `matches()`/`buildEndpoint()` (string-or-null contract) and the fetch/parse walk over `tracked_companies:` in `portals.yml`.
 
 RU sources additionally need a `RU_DISPATCH` row in `server/lib/ru-scanner.mjs`, keyed by the meta's `configKey`.
 
-## EN adapters (124)
+## EN adapters (134)
 
 Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = per-company slug/board (driven by `tracked_companies:`) · **single-company** = one fixed employer's careers backend.
 
@@ -29,6 +29,10 @@ Kind: **board-wide** = one global feed searched by keyword · **per-tenant** = p
 | `workday` | Workday | per-tenant | Reports `workdayFallback` in scan results; **v1.119.0:** browser-like headers (UA/accept-language/origin/referer derived from the CXS URL) clear Cloudflare-gated tenants; **v1.239.0:** `wd*.myworkdaysite.com/recruiting/<tenant>/<site>` boards |
 | `recruitee` | Recruitee | per-tenant | |
 | `teamtailor` | Teamtailor | per-tenant | Feed-based |
+| `turbohire` | TurboHire | per-tenant | `*.turbohire.co` tenant careers origin auto-detects; `provider: turbohire` overrides — v1.271.3 (#6712) |
+| `adp-myjobs` | ADP myjobs | per-tenant | ADP Recruiting Management boards — v1.271.3 (#6678) |
+| `sitemap` | Sitemap | board-wide | generic sitemap reader via `provider: sitemap` — v1.271.3 (#6631) |
+| `tes` | Tes | board-wide | UK & international teaching jobs (tes.com/jobs); walks the public tRPC search 50/page in date order; entry keys `keywords`/`max_pages`; canonical truncation tags — v1.271.5 (#6685) |
 | `personio` | Personio | per-tenant | An explicit `personio: <slug>` pins the tenant to `<slug>.jobs.personio.de`, for boards embedded as an iframe on a company domain where `careers_url` points nowhere useful. Anchored slug allowlist, still gated by the host regex; normalised through `new URL()` because web-ui's host check is case-sensitive — v1.237.0 |
 | `breezy` | Breezy HR | per-tenant | |
 | `bamboohr` | BambooHR | per-tenant | |
