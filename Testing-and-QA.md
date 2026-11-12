@@ -4,12 +4,12 @@
 
 | Layer | Count | Command | What it covers |
 |---|---|---|---|
-| Unit / integration | **7922** | `npm test` (`node --test tests/*.test.mjs tests/acceptance/*.test.mjs`) | In-process `createApp()` hit with `fetch` on an ephemeral port; registry invariants; sanitizers; provider parity suites (stubbed transport, no network) |
-| Playwright browser | 209 | `npm run test:e2e:browser` | Narrow-viewport (320px overflow), mobile-390 sweep (39 routes × overflow + CTA-hit), RTL sweep (39 routes × LTR-vs-RTL), keyboard-a11y walk (11 routes), smoke, full-cycle, forms, locale sweep ×19, theme toggle, persistent widgets (docs FAB + usage HUD) |
+| Unit / integration | **8249** | `npm test` (`node --test tests/*.test.mjs tests/acceptance/*.test.mjs`) | In-process `createApp()` hit with `fetch` on an ephemeral port; registry invariants; sanitizers; provider parity suites (stubbed transport, no network) |
+| Playwright browser | 210 | `npm run test:e2e:browser` | Narrow-viewport (320px overflow), mobile-390 sweep (39 routes × overflow + CTA-hit), RTL sweep (39 routes × LTR-vs-RTL), keyboard-a11y walk (11 routes), smoke, full-cycle, forms, locale sweep ×19, theme toggle, persistent widgets (docs FAB + usage HUD) |
 | Smoke E2E | 21 | `npm run test:e2e` (`tests/e2e.mjs`) | Real server in a child process, every route walked |
 | Comprehensive E2E | 23 | `npm run test:e2e:full` (`tests/e2e-comprehensive.mjs`) | Long full-surface pass — catches SPA regressions unit tests can't |
 
-- **Coverage floor:** 80 % on non-trivial logic; the ratchet baseline is 96 % line / 86 % branch (`scripts/coverage-baseline.json`, gate `npm run test:coverage:gate`) and the measured value is 98.59 % line / 90.56 % branch (`npm run test:coverage`).
+- **Coverage floor:** 80 % on non-trivial logic; the ratchet baseline is 98 % line / 90 % branch (`scripts/coverage-baseline.json`, gate `npm run test:coverage:gate`) and the measured value is 98.59 % line / 90.56 % branch (`npm run test:coverage`).
 - **Never hardcode port 4317 in tests** — always `server.listen(0)`.
 - **TDD when adding behavior** (red → green → refactor); skipped only for pure refactors already under full coverage.
 - **No mocks of internal collaborators** — fake the parent by pointing `CAREER_OPS_ROOT` at a `mktemp -d` with the minimal files the path under test needs.
