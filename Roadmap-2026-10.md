@@ -10,6 +10,56 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 
 ## Shipped
 
+## v1.271.15 (2026-11-12) — CAR-269: the coverage debt paid down
+
+**Shipped & deployed.** Every file exempted from the per-file coverage floor now measures above it for real: jd-parse 78.77→98.62 % branches, sources/talentlink 85.49→100, sources/tkms→100, portals/adapters/tkms 88.89→100, _salary-text 88.57→100, posting-close 92.94→100, states 95.65→100 (Node 22 + Node 20). The exempt list carries no product source. +39 tests; three `node:coverage ignore` markers on dead defensive branches. **Also closed the swarm false-Done class**: the salvage "already merged" verdict now requires a PR-squash marker in the commit subject (CAR-269 itself was closed as Done twice by infra commits that merely mentioned the identifier). Tests 8411 → **8450**.
+
+## v1.271.14 (2026-11-12) — the republish of v1.271.13
+
+The v1.271.13 tag was re-cut mid-deploy (the _salary-text coverage exemption landed between the tag and the deploy), which raced the production checkout's cached tag — production stayed on v1.271.12 while every other gate was green. Cut from a fresh tag; identical content plus the exemption.
+
+## v1.271.13 (2026-11-12) — the parent-sync wave against upstream d8b292df
+
+88 upstream commits ported by four parallel agents over the three-file mirror contract: **ashby** 64 MB posting-API body ceiling + embed fallback (#6674), **smartrecruiters** opt-in max_pages + listingIdentity (#6799/#6936), **successfactors** public-https host guard + ceilings (#6697), **amazon** hit-bounded walk (#6938), **join** listingIdentity (#6950), **oraclecloud** total-sized page budget, **darwinbox** host pin, **jobstreet/SEEK** the au.seek.com API-origin move, **platsbanken/thehub/a16z/arbeitnow/greenhouse** id-coercion + partial marking + /offices ceiling. Scanner bounds from the CAR-259 orphan set (per-entry max_response_mb, workplace-policy dedup, time-limit-keeps-roles). New shared `_salary-text` helper. Workable/Google documented no-ports. Tests 8312 → **8411**.
+
+## v1.271.12 (2026-11-12) — the #/scan wire-weight fix (the slow search page)
+
+The prod perf probe measured the scan page's two data endpoints at 1.9 s / 3.77 MB (/api/scan-results) and 4.6 s / 2.97 MB (/api/scan/reposts) — ~6.5 s of API time per visit. Fixed without changing what renders: descriptions capped server-side at the SPA's own 4000-char slice; repost clustering memoized on the scan-history mtime+size+window. After: scan-results **664 ms**, reposts **242 ms**. +5 tests (scan-wire-weight).
+
+## v1.271.11 (2026-11-12) — CAR-259: the liveness wave
+
+Norwegian closure banner (#6788) + scanner-correctness (#6757/#6784/#6779). The last task of the CAR-258…259 swarm wave.
+
+## v1.271.10 (2026-11-12) — CAR-262: the JD prefetch wave
+
+Script-rendered JD rescue via the page's own JSON-LD JobPosting (#6604), Cloudflare-challenge pages refused instead of evaluated (#6798), Norwegian Bokmål ATS headings (#6654), positioning_band next to the score (#6789). Shipped by the swarm from a salvaged round-1 commit.
+
+## v1.271.9 (2026-11-12) — CAR-266: oracle_host for Dell
+
+Opt-in `oracle_host` pins a branded Oracle Recruiting Cloud entry host exactly — Dell serves ORC only on enterpriseplatform.dell.com, so the pod-host pattern never matched and 489 postings were unscannable.
+
+## v1.271.8 (2026-11-12) — CAR-258: talentlink + google max_pages
+
+NEW **talentlink** scan source (Lumesse TalentLink career sites; registry **140 = 135 EN + 5 RU · 135 adapters**) and Google `max_pages` opt-in pagination (parent PR #6761).
+
+## v1.271.7 (2026-11-11) — the batched swarm release (CAR-267 + CAR-268 + CAR-264)
+
+Apple walks its full careers board (#6634), CryptocurrencyJobs parses the teaser's eligibility clause separately (#6765/#6747), IBM rejects impossible dcdates (#6802), tracker summaries read bulleted keys (#6754), Greenhouse serves bodies on oversized boards (#6673), JibeApply page-cap accuracy (#6692), CI-infra pins (ubuntu-24.04 + playwright 1.64.1).
+
+## v1.271.6 (2026-11-11) — CAR-263: the scanner-wave parent-sync
+
+Repost regional-fold (#6190), the recheck_after_days admission gate (#5905), the reverse-pipeline lock (#6022), attribute-mode HTML entities via the new WHATWG entity table.
+
+## v1.271.5 (2026-11-11) — CAR-257/265: tes source + ports
+
+NEW **tes** source (UK & international teaching jobs; registry 139), cryptocurrencyjobs teaser fix, startup-jobs/hackernews/platsbanken ports, swarm-orchestrator hardening (executor issue-identity pin + stale-lock takeover).
+
+## v1.271.4 (2026-11-10) — the CodeQL alert wave closed at source
+
+## v1.271.3 (2026-11-10) — the parent-sync wave (turbohire/adp-myjobs/sitemap)
+
+3 new providers (registry **135 → 138**), the provider-fix wave (jobicy full-walk, workday, adp-wfn, applicantpro, mokahr, computrabajo, apple, dover/oraclecloud/platsbanken), the scanner wave (partial boards, retry-after-sweep, close date, ISO case). Built by the agent swarm v2.1.
+
 ## v1.271.2 (2026-11-08) — the map pipeline cap patch
 
 **Shipped & deployed.** PR #638 → commit ef86b28c, tag v1.271.2; prod verified `ok=true version=1.271.2 parentVersion=1.39.0` (deploy 42422219351, verify 42422481925). **CAR-250**: the `/api/map/jobs` pipeline section is **capped at the newest 1000 rows by default** — a prod-sized `pipeline.md` accumulated ~19K rows (674 KB file) and made the endpoint the heaviest page-load on prod (4.4 MB post-tracker-slim); `pipelineTotal` reports the true count, `?pipeline=all` restores the full list, and **titleFit is computed only on the shipped section** (the ×19K fit churn is gone with the cap). `/api/pipeline` is deliberately NOT changed — the lazy/paging follow-up is tracked as CAR-250 data-owner design work, not an app regression. **Completes the CAR-249 (tracker slim, v1.271.1) perf pair.** Tests 7920 → **7922** (+2 in the map-jobs-cache suite: cap+total, `?pipeline=all` opt-in); browser 209 pass / 0 fail / 1 opt-in skip; coverage **98.59/90.56**; changelog parity ✓ ×19 @ 1.271.2 (494 releases); registry unchanged **135 = 130 EN + 5 RU · 130 adapters**; routes stay 40.
