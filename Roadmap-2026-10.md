@@ -10,6 +10,10 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 
 ## Shipped
 
+## v1.271.16 (2026-11-13) — the parent-sync wave: rexx-systems + the provider-fix tail
+
+**Shipped by a 6-agent swarm** (one agent per port unit, disjoint file ownership, worktrees + red→green; the orchestrator integrated the shared registry/gate files in one pass). **NEW rexx-systems source** — Rexx Systems career sites on employer-branded hosts, explicit `provider: rexx` pin (registry **141 = 136 EN + 5 RU · 136 adapters**); Lever salaryRange annualization (Ashby basis: hourly ×2080); workable/bamboohr listingIdentity (the smartrecruiters/join contract); avature drops javascript:/data:/mailto: links and advances past a page whose links were all dropped; gupy drops confidential pages by placeholder logo + confidencia tenant. Fork synced to upstream eaa74c4b (32 commits; divergences defended). Deliberate no-ports: modes/in+at market layers, dashboard Inbox (Go TUI), the greenhouse/ashby/lever non-board throw (web-ui's `_shape.mjs` has thrown since v1.242.0), seek_searches typo-key, pracecz test. Tests 8450 → **8561**; rexx coverage 98.5/93.1 with no exemption.
+
 ## v1.271.15 (2026-11-12) — CAR-269: the coverage debt paid down
 
 **Shipped & deployed.** Every file exempted from the per-file coverage floor now measures above it for real: jd-parse 78.77→98.62 % branches, sources/talentlink 85.49→100, sources/tkms→100, portals/adapters/tkms 88.89→100, _salary-text 88.57→100, posting-close 92.94→100, states 95.65→100 (Node 22 + Node 20). The exempt list carries no product source. +39 tests; three `node:coverage ignore` markers on dead defensive branches. **Also closed the swarm false-Done class**: the salvage "already merged" verdict now requires a PR-squash marker in the commit subject (CAR-269 itself was closed as Done twice by infra commits that merely mentioned the identifier). Tests 8411 → **8450**.
