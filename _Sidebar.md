@@ -31,7 +31,6 @@
 - [繁體中文](Home-(繁體中文))
 - [Français](Home-(Français))
 - [Polski](Home-(Polski))
-- [Українська](Home-(Українська))
 - [Dansk](Home-(Dansk))
 - [العربية](Home-(العربية))
 - [Deutsch](Home-(Deutsch))

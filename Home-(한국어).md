@@ -4,7 +4,7 @@
 
 **AI 구직 파이프라인 [career-ops](https://github.com/Fighter90/career-ops)를 위한 깔끔한 문서 스타일 웹 인터페이스.** 하나의 브라우저 탭에서 모든 공고를 검색하고, 평가하고, 심층 조사하고, 지원하고, 추적하세요.
 
-> 현재 릴리스: **v1.271.16** · Node ≥ 18 · Express 4 + 바닐라 JS SPA · 스캐너 어댑터 141개 · 라우트 모듈 40개 · UI 로케일 19개 · 단위 테스트 8561개.
+> 현재 릴리스: **v1.271.35** · Node ≥ 18 · Express 4 + 바닐라 JS SPA · 스캐너 어댑터 141개 · 라우트 모듈 40개 · UI 로케일 18개 · 단위 테스트 9046개.
 >
 > _비공식 UI — career-ops / santifer와 제휴하거나 보증받지 않았습니다._
 
@@ -50,4 +50,4 @@
 
 ## 언어
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

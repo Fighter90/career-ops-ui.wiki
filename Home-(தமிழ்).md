@@ -4,7 +4,7 @@
 
 **[career-ops](https://github.com/Fighter90/career-ops) AI-வேலைதேடல் பைப்பைனுக்கான ஆவணப்படுத்தல்-பாணி தூய வலை இடைமுகம்.** தேடுங்கள், மதிப்பிடுங்கள், ஆராயுங்கள், விண்மீன் விண்ணப்பிக்கவும் — எல்லாவற்றையும் ஒரே உலாவித் தாவலில்.
 
-> தற்போதைய வெளியீடு: **v1.271.16** · Node ≥ 18 · Express 4 + வெற்று-JS SPA · 141 ஸ்கேனர் அடாப்டர்கள் · 40 பாதை தொகுதிகள் · 19 UI மொழிகள் (SPA + தளம்) · 8561 யூனிட் சோதனைகள்.
+> தற்போதைய வெளியீடு: **v1.271.35** · Node ≥ 18 · Express 4 + வெற்று-JS SPA · 141 ஸ்கேனர் அடாப்டர்கள் · 40 பாதை தொகுதிகள் · 18 UI மொழிகள் (SPA + தளம்) · 9046 யூனிட் சோதனைகள்.
 >
 > _Неофициальный UI — не аффилирован с career-ops / santifer и не одобрен ими._
 
@@ -50,4 +50,4 @@ CLI по-прежнему отвечает за slash-команды и запо
 
 ## Языки
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

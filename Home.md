@@ -4,7 +4,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.271.16** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 141 scanner adapters · 40 route modules · 19 UI locales (SPA + landing) · 8561 unit tests.
+> Current release: **v1.271.35** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 141 scanner adapters · 40 route modules · 18 UI locales (SPA + landing) · 9046 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 
@@ -61,6 +61,6 @@ The CLI keeps owning slash-command modes and form-fill (via Playwright MCP); the
 
 ## Languages
 
-This Home page is available in: [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe)) · [हिन्दी](Home-(हिन्दी))
+This Home page is available in: [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe)) · [हिन्दी](Home-(हिन्दी))
 
 > The detailed reference pages (Architecture, API, Security, …) are maintained in **English** only.

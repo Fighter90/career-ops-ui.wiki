@@ -4,7 +4,7 @@
 
 **[career-ops](https://github.com/Fighter90/career-ops) AI जॉब-सर्च पाइपलाइन के लिए एक स्वच्छ, डॉक्स-शैली वाला वेब इंटरफ़ेस।** एक ही ब्राउज़र टैब से हर ऑफर को खोजें, मूल्यांकन करें, गहराई से जानें, आवेदन करें और ट्रैक करें।
 
-> वर्तमान रिलीज़: **v1.271.16** · Node ≥ 18 · Express 4 + वैनिला-JS SPA · 141 स्कैनर एडेप्टर · 40 रूट मॉड्यूल · 19 UI भाषाएं · 8561 यूनिट टेस्ट।
+> वर्तमान रिलीज़: **v1.271.35** · Node ≥ 18 · Express 4 + वैनिला-JS SPA · 141 स्कैनर एडेप्टर · 40 रूट मॉड्यूल · 18 UI भाषाएं · 9046 यूनिट टेस्ट।
 >
 > _अनौपचारिक UI — career-ops / santifer से संबद्ध नहीं और न ही उनके द्वारा अनुमोदित।_
 
@@ -50,4 +50,4 @@ CLI slash-कमांड मोड और फ़ॉर्म-फ़िलिं
 
 ## भाषाएं
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

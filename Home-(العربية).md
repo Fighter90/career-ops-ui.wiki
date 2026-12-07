@@ -4,7 +4,7 @@
 
 **واجهة ويب نظيفة بأسلوب التوثيق لخط أنابيب البحث عن عمل بالذكاء الاصطناعي [career-ops](https://github.com/Fighter90/career-ops).** ابحث، وقيِّم، وتعمّق في البحث، وقدِّم، وتتبَّع كل عرض عمل من علامة تبويب متصفح واحدة.
 
-> الإصدار الحالي: **v1.271.16** · Node ≥ 18 · Express 4 + تطبيق صفحة واحدة بجافاسكريبت خام · 141 محوِّل مسح · 40 وحدة مسارات · 19 لغة للواجهة · 8561 اختبار وحدة.
+> الإصدار الحالي: **v1.271.35** · Node ≥ 18 · Express 4 + تطبيق صفحة واحدة بجافاسكريبت خام · 141 محوِّل مسح · 40 وحدة مسارات · 18 لغة للواجهة · 9046 اختبار وحدة.
 >
 > _واجهة غير رسمية — غير تابعة لـ career-ops / santifer وغير معتمدة منهما._
 
@@ -50,4 +50,4 @@
 
 ## اللغات
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

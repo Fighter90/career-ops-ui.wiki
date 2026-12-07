@@ -4,7 +4,7 @@
 
 **AI 求職パイプライン [career-ops](https://github.com/Fighter90/career-ops) のためのクリーンなドキュメントスタイル Web インターフェース。** 1つのブラウザタブで、求人の検索・評価・深掘り調査・応募・追跡をすべて行えます。
 
-> 最新リリース: **v1.271.16** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 141 個 · ルートモジュール 40 個 · UI ロケール 19 言語 · ユニットテスト 8561 件。
+> 最新リリース: **v1.271.35** · Node ≥ 18 · Express 4 + バニラ JS SPA · スキャナーアダプター 141 個 · ルートモジュール 40 個 · UI ロケール 18 言語 · ユニットテスト 9046 件。
 >
 > _非公式 UI — career-ops / santifer とは提携しておらず、承認も受けていません。_
 
@@ -50,4 +50,4 @@
 
 ## 言語
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

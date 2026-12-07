@@ -4,7 +4,7 @@
 
 **Чистый веб-интерфейс в документационном стиле для AI-пайплайна поиска работы [career-ops](https://github.com/Fighter90/career-ops).** Ищите, оценивайте, исследуйте, откликайтесь и отслеживайте каждую вакансию в одной вкладке браузера.
 
-> Текущий релиз: **v1.271.16** · Node ≥ 18 · Express 4 + SPA на ванильном JS · 141 адаптеров сканера · 40 модуль маршрутов · 19 локалей интерфейса · 8561 юнит-тест.
+> Текущий релиз: **v1.271.35** · Node ≥ 18 · Express 4 + SPA на ванильном JS · 141 адаптеров сканера · 40 модуль маршрутов · 18 локалей интерфейса · 9046 юнит-тест.
 >
 > _Неофициальный UI — не аффилирован с career-ops / santifer и не одобрен ими._
 
@@ -50,4 +50,4 @@ CLI по-прежнему отвечает за slash-команды и запо
 
 ## Языки
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

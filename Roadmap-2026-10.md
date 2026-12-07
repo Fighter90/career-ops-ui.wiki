@@ -10,6 +10,10 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 
 ## Shipped
 
+## v1.271.35 (2026-12-07) — Ukrainian removed from the project
+
+**Ukrainian (uk) removed everywhere.** The SPA (language switcher, dictionary, help guide, LLM output language), the cvstart.org landing (no /uk/ pages, hreflang or sitemap entries), README.uk.md / CHANGELOG.uk.md and every translation link, and this wiki (Home-(Українська) deleted, sidebar and banners updated). The project now ships **18 locales**; a stored `uk` choice or a Ukrainian browser opens in English. Unit tests: 9046.
+
 ## v1.271.16 (2026-11-13) — the parent-sync wave: rexx-systems + the provider-fix tail
 
 **Shipped by a 6-agent swarm** (one agent per port unit, disjoint file ownership, worktrees + red→green; the orchestrator integrated the shared registry/gate files in one pass). **NEW rexx-systems source** — Rexx Systems career sites on employer-branded hosts, explicit `provider: rexx` pin (registry **141 = 136 EN + 5 RU · 136 adapters**); Lever salaryRange annualization (Ashby basis: hourly ×2080); workable/bamboohr listingIdentity (the smartrecruiters/join contract); avature drops javascript:/data:/mailto: links and advances past a page whose links were all dropped; gupy drops confidential pages by placeholder logo + confidencia tenant. Fork synced to upstream eaa74c4b (32 commits; divergences defended). Deliberate no-ports: modes/in+at market layers, dashboard Inbox (Go TUI), the greenhouse/ashby/lever non-board throw (web-ui's `_shape.mjs` has thrown since v1.242.0), seek_searches typo-key, pracecz test. Tests 8450 → **8561**; rexx coverage 98.5/93.1 with no exemption.
@@ -168,12 +172,12 @@ NEW **tes** source (UK & international teaching jobs; registry 139), cryptocurre
 
 1. Gates: `npm run test:ci` + `npm run test:e2e:browser` + `node evals/workflow/run.mjs` — all green before the PR.
 2. Ship train per `docs/sdd/HANDOFF.md`: PR → CI → squash-merge → tag → Release → publish-package → Pages → **resumecraft.ru deploy (`mode=deploy`) → `mode=verify`** → Playwright pass on prod → wiki refresh → `PROGRESS.md`.
-3. **Full regression after every release — both stands**: local `127.0.0.1:4317` and prod (resumecraft.ru), all views, ×19 locales, LLM providers (live via `remote-qa.yml -f live=true`), scanner (`-f scan=true`), plus an adversarial Playwright pass (creds via env, never committed).
+3. **Full regression after every release — both stands**: local `127.0.0.1:4317` and prod (resumecraft.ru), all views, ×18 locales, LLM providers (live via `remote-qa.yml -f live=true`), scanner (`-f scan=true`), plus an adversarial Playwright pass (creds via env, never committed).
 4. A `qa/QA-REGRESSION-PROMPT-vX.Y.Z.md` is written per release (previous one archived to `qa/archive/`).
-5. `CHANGELOG.md` + `CHANGELOG.<locale>.md` ×19 updated in the same release (one agent per locale; English is the source of truth; changelog parity + `locale-fanout-integrity` grader green).
+5. `CHANGELOG.md` + `CHANGELOG.<locale>.md` ×18 updated in the same release (one agent per locale; English is the source of truth; changelog parity + `locale-fanout-integrity` grader green).
 6. **A spec per phase/release in `docs/sdd/specs/`** (template `_TEMPLATE.md`), Verification filled with real output before merge.
-7. Wiki refreshed in the same release: Home ×19 banners, Scanner-Providers, Testing-and-QA / Release-Process counts, this Roadmap page.
-8. cvstart.org rebuilt after all 19 changelogs are final (`cd site && npm run build`; `grep -L 'X.Y.Z' site/src/content/changelog/*.md` prints nothing).
+7. Wiki refreshed in the same release: Home ×18 banners, Scanner-Providers, Testing-and-QA / Release-Process counts, this Roadmap page.
+8. cvstart.org rebuilt after all 18 changelogs are final (`cd site && npm run build`; `grep -L 'X.Y.Z' site/src/content/changelog/*.md` prints nothing).
 9. **Linear statuses move with the work**: In Progress when an agent starts, In Review when the PR is up, Done only when deployed and verified — with an evidence comment (counts, run links). Bugs found in regression become Linear issues immediately and are executed until done.
 10. **Every PR is merged into `main` once CI is green** — squash-merge, branch deleted, work continues from fresh `main`. No PR lingers open across sessions; a later finding is a new commit/PR on top of main, never a stranded branch.
 

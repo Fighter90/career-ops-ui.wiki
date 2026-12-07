@@ -4,7 +4,7 @@
 
 **Eine klare Weboberfläche im Dokumentationsstil für die KI-Jobsuche-Pipeline [career-ops](https://github.com/Fighter90/career-ops).** Suchen, bewerten, tiefgehend recherchieren, bewerben und jede Stelle verfolgen — alles in einem einzigen Browser-Tab.
 
-> Aktuelles Release: **v1.271.16** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 141 Scanner-Adapter · 40 Routenmodule · 19 UI-Sprachen · 8561 Unit-Tests.
+> Aktuelles Release: **v1.271.35** · Node ≥ 18 · Express 4 + Vanilla-JS-SPA · 141 Scanner-Adapter · 40 Routenmodule · 18 UI-Sprachen · 9046 Unit-Tests.
 >
 > _Inoffizielle Oberfläche — nicht mit career-ops / santifer verbunden und nicht von ihnen unterstützt._
 
@@ -50,4 +50,4 @@ Die CLI bleibt für Slash-Befehle und das Ausfüllen von Formularen zuständig; 
 
 ## Sprachen
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [简体中文](Home-(简体中文)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

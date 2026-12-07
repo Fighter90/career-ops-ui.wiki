@@ -4,7 +4,7 @@
 
 **为 AI 求职流水线 [career-ops](https://github.com/Fighter90/career-ops) 打造的简洁文档风格 Web 界面。** 在一个浏览器标签页中完成搜索、评估、深度调研、投递和追踪每一个职位。
 
-> 当前版本：**v1.271.16** · Node ≥ 18 · Express 4 + 原生 JS SPA · 141 个扫描适配器 · 40 个路由模块 · 19 种界面语言 · 8561 个单元测试。
+> 当前版本：**v1.271.35** · Node ≥ 18 · Express 4 + 原生 JS SPA · 141 个扫描适配器 · 40 个路由模块 · 18 种界面语言 · 9046 个单元测试。
 >
 > _非官方界面 — 与 career-ops / santifer 无隶属或背书关系。_
 
@@ -50,4 +50,4 @@ CLI 继续负责斜杠命令模式和表单填写；SPA 则在同一份数据之
 
 ## 语言
 
-[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Українська](Home-(Українська)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))
+[English](Home) · [Español](Home-(Español)) · [Português (Brasil)](Home-(Português-Brasil)) · [한국어](Home-(한국어)) · [日本語](Home-(日本語)) · [Русский](Home-(Русский)) · [繁體中文](Home-(繁體中文)) · [Français](Home-(Français)) · [Polski](Home-(Polski)) · [Dansk](Home-(Dansk)) · [العربية](Home-(العربية)) · [Deutsch](Home-(Deutsch)) · [Italiano](Home-(Italiano)) · [Türkçe](Home-(Türkçe))

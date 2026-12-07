@@ -1,6 +1,6 @@
 # Localization
 
-The UI ships in **18 locales**: `en, es, pt-BR, ko, ja, ru, zh-CN, zh-TW, fr, pl, uk, da, ar, de, it, tr, hi, ta`. No build step, no fetch — everything loads via `<script src>`.
+The UI ships in **18 locales**: `en, es, pt-BR, ko, ja, ru, zh-CN, zh-TW, fr, pl, da, ar, de, it, tr, hi, ta, vi`. No build step, no fetch — everything loads via `<script src>`.
 
 ## Architecture (per-locale split, I18N-SPLIT v1.60.0)
 
