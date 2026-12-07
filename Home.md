@@ -4,7 +4,7 @@
 
 **A clean, docs-style web interface for the [career-ops](https://github.com/Fighter90/career-ops) AI job-search pipeline.** Search, evaluate, deep-dive, apply, and track every offer from a single browser tab — instead of bouncing between an AI coding CLI, terminals, and markdown files.
 
-> Current release: **v1.271.35** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 141 scanner adapters · 40 route modules · 18 UI locales (SPA + landing) · 9046 unit tests.
+> Current release: **v1.271.36** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 141 scanner adapters · 41 route modules · 18 UI locales (SPA + landing) · 9058 unit tests.
 >
 > _Unofficial UI — not affiliated with or endorsed by career-ops / santifer._
 

@@ -4,7 +4,7 @@
 
 **En ren webgrænseflade i dokumentationsstil til AI-jobsøgningspipelinen [career-ops](https://github.com/Fighter90/career-ops).** Søg, evaluér, undersøg i dybden, ansøg og følg hvert jobopslag fra én enkelt browserfane.
 
-> Aktuel udgivelse: **v1.271.35** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 141 scanner-adaptere · 40 rutemoduler · 18 sprog i grænsefladen · 9046 enhedstests.
+> Aktuel udgivelse: **v1.271.36** · Node ≥ 18 · Express 4 + vanilla-JS SPA · 141 scanner-adaptere · 41 rutemoduler · 18 sprog i grænsefladen · 9058 enhedstests.
 >
 > _Uofficiel UI — ikke tilknyttet eller godkendt af career-ops / santifer._
 

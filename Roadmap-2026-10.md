@@ -10,6 +10,10 @@ Plan source: `docs/sdd/PLAN.md` (order) · `docs/sdd/BACKLOG.md` (items) ·
 
 ## Shipped
 
+## v1.271.36 (2026-12-07) — ★ interesting shortlist on the tracker
+
+**External PR #689 by @goldbillka.** A ★ toggle on every `#/tracker` row marks a vacancy as interesting; the «★ Interesting only» filter shows the starred rows across all pages (Funnel mode too). Marks live in `data/tracker-interesting.json` (`GET/POST /api/tracker/interesting`, rate-limited, file lock + atomic write). Route modules 40 → 41. Unit tests: 9058.
+
 ## v1.271.35 (2026-12-07) — Ukrainian removed from the project
 
 **Ukrainian (uk) removed everywhere.** The SPA (language switcher, dictionary, help guide, LLM output language), the cvstart.org landing (no /uk/ pages, hreflang or sitemap entries), README.uk.md / CHANGELOG.uk.md and every translation link, and this wiki (Home-(Українська) deleted, sidebar and banners updated). The project now ships **18 locales**; a stored `uk` choice or a Ukrainian browser opens in English. Unit tests: 9046.
